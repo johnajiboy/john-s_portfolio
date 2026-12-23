@@ -49,7 +49,7 @@ Home is one long scrolling page that follows the section flow of [Jumpcut](https
 | 1 | Opening | Headline, line, tools, See my work and Hire me on the left; a 16:9 frame on the right cycling the Selected work thumbnails |
 | 2 | Client names | Moving row of client names |
 | 3 | Selected work | Three featured YouTube videos, stacked on scroll |
-| 4 | More edits | Filtered grid of the other videos |
+| 4 | More edits | Filter pills, then the other 11 videos: a 3-column grid with a large first card on desktop, a snapping swipe row on phones |
 | 5 | From raw footage to final cut | Editing timeline with four steps: Story, Cut, Sound, Finish |
 | 6 | About | Photo in a rounded frame beside the heading and introduction |
 | 7 | Contact | Gradient card with Email John and Copy email; no form |
@@ -164,7 +164,7 @@ Palette:
 | Opening | Headline appears letter by letter; the frame jump-cuts between thumbnails every 2.5 seconds |
 | Client names | Names drift sideways in a row |
 | Selected work | The section holds in place while projects stack over each other like layers on a timeline |
-| More edits | Cards glide to new positions when the filter changes |
+| More edits | Cards cut in with alternating wipes and a playhead sweep; they glide to new places when the filter changes |
 | From raw footage to final cut | A playhead moves on scroll and lights up Story, Cut, Sound and Finish |
 | About | The photo is revealed by a wipe; text lights up word by word on scroll |
 | Contact | Copy email confirms with a short message |

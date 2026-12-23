@@ -43,7 +43,7 @@ Home, in order:
 1. Opening: text left; 16:9 rounded frame right cycling the 3 Selected work thumbnails (jump cut every 2.5s, click plays). Phones: text and buttons first, visible without scrolling
 2. Client names: moving row
 3. Selected work: stacked scroll scene with the 3 featured videos
-4. More edits: filtered grid
+4. More edits: filter pills (sliding aqua pill); desktop 3-column grid with the first card 2x2 and no holes, phones a snapping swipe row; cards wipe in from alternating sides with a playhead sweep, glide on filter change
 5. From raw footage to final cut: editing timeline, playhead lights up Story, Cut, Sound, Finish
 6. About: photo left in a rounded frame (max 380px, wipe on scroll), text right; photo above on phones. Text lights up word by word
 7. Contact: gradient card, Email John (prefilled) and Copy email, no form

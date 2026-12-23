@@ -1,6 +1,7 @@
 import { Opening } from "@/components/Opening";
 import { ClientRow } from "@/components/ClientRow";
 import { SelectedEdits } from "@/components/SelectedEdits";
+import { MoreEdits } from "@/components/MoreEdits";
 import { CopyEmail } from "@/components/CopyEmail";
 import Image from "next/image";
 import { RevealWipe } from "@/components/RevealWipe";
@@ -13,6 +14,7 @@ export default function Home() {
       <Opening />
       <ClientRow />
       <SelectedEdits />
+      <MoreEdits />
 
       <section id="about" data-marker="About" aria-labelledby="about-title" className="container-site">
         <div className="grid items-start gap-8 md:grid-cols-[minmax(0,380px)_minmax(0,1fr)] md:gap-14">
