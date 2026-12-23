@@ -138,19 +138,15 @@ html.lenis body {
 .marquee-track {
   animation: marquee 38s linear infinite;
 }
-.marquee[data-offscreen="true"] .marquee-track {
+/* Stops off screen, and while hovered or touched. */
+.marquee[data-offscreen="true"] .marquee-track,
+.marquee[data-held="true"] .marquee-track {
   animation-play-state: paused;
 }
 @keyframes marquee {
   to {
     transform: translate3d(-50%, 0, 0);
   }
-}
-
-/* "Pause motion" stops every moving row and glow. */
-html[data-motion="paused"] .glow,
-html[data-motion="paused"] .marquee-track {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

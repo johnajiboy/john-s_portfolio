@@ -16,7 +16,6 @@ Final wording for John Akinola's portfolio. Use it exactly as written, in this o
 - Line: Brand, corporate and promotional edits.
 - Tools: Premiere Pro / After Effects / DaVinci Resolve
 - Buttons: See my work / Hire me
-- Small button: Pause motion
 
 ## Client names (moving row)
 

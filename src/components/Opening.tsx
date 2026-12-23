@@ -5,13 +5,11 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 import photo from "../../public/images/john-photo.jpg";
 import { opening } from "@/lib/content";
-import { setMotionPaused, useMotionPaused } from "@/lib/motion";
 import { scrollToSection } from "@/lib/scroll";
 import { LetterHeadline } from "./LetterHeadline";
 
 /** Section 1: photo in a rounded frame (wipe reveal), text beside it. */
 export function Opening() {
-  const paused = useMotionPaused();
   const go = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (scrollToSection(id)) e.preventDefault();
   };
@@ -51,26 +49,6 @@ export function Opening() {
             {opening.secondary}
           </Link>
         </div>
-
-        <button
-          type="button"
-          aria-pressed={paused}
-          onClick={() => setMotionPaused(!paused)}
-          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-1 text-sm text-muted transition-colors hover:text-cream aria-pressed:text-aqua"
-        >
-          <span aria-hidden="true" className="grid size-7 place-items-center rounded-full border border-current">
-            {paused ? (
-              <svg viewBox="0 0 10 10" className="size-2.5 fill-current">
-                <path d="M2 1l7 4-7 4z" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 10 10" className="size-2.5 fill-current">
-                <path d="M2 1h2v8H2zM6 1h2v8H6z" />
-              </svg>
-            )}
-          </span>
-          {opening.pause}
-        </button>
       </div>
     </section>
   );

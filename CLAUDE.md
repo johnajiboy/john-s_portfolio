@@ -54,7 +54,7 @@ Also a Work page with all 14 videos and the same filters. Keep the site hidden f
 - Animate transform and opacity where possible, for smooth motion on iPhone
 - Clean up every GSAP animation when its component unmounts
 - Respect Reduce Motion, and stop moving rows when they are off screen
-- "Pause motion" stops every moving row and glow, and the choice is remembered
+- Moving rows stop when off screen and while hovered or touched
 - Opening: headline letter by letter, photo revealed by a wipe; Selected work keeps the stacked scroll
 - Text and buttons must work before and without animation
 

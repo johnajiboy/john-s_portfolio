@@ -4,7 +4,6 @@ import { Glows } from "@/components/Glows";
 import { Nav } from "@/components/Nav";
 import { Playhead } from "@/components/Playhead";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { motionBootScript } from "@/lib/motion";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -24,10 +23,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
-      </head>
+    <html lang="en" className={`${inter.variable} antialiased`}>
       <body className="min-h-svh font-sans">
         <a
           href="#main"

@@ -7,7 +7,7 @@ const GLOWS = [
   { color: "191 238 212", alpha: 0.2, size: "44vmax", top: "70vh", left: "62vw", d: "34s", x: "-8vw", y: "-12vh" },
 ];
 
-/** Soft coloured light behind the whole page. Paused by "Pause motion". */
+/** Soft coloured light behind the whole page. */
 export function Glows() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">

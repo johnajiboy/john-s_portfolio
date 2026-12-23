@@ -20,7 +20,6 @@ export const opening = {
   tools: "Premiere Pro / After Effects / DaVinci Resolve",
   primary: "See my work",
   secondary: "Hire me",
-  pause: "Pause motion",
 };
 
 export const clients = [

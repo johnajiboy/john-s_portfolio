@@ -46,7 +46,7 @@ Home is one long scrolling page that follows the section flow of [Jumpcut](https
 
 | Order | Section | What it shows |
 | --- | --- | --- |
-| 1 | Opening | Photo in a rounded frame beside name, headline, line, tools, See my work, Hire me and Pause motion |
+| 1 | Opening | Photo in a rounded frame beside name, headline, line, tools, See my work and Hire me |
 | 2 | Client names | Moving row of client names |
 | 3 | Selected work | Three featured YouTube videos, stacked on scroll |
 | 4 | More edits | Filtered grid of the other videos |
@@ -170,7 +170,7 @@ Palette:
 
 - Text and buttons are usable straight away; no animation blocks scrolling or tapping
 - Entrance animations play once and last no more than 0.8 seconds
-- "Pause motion" stops every moving row and glow and is remembered; moving rows also stop when off screen
+- Moving rows stop when off screen and while hovered or touched
 - Phones keep every section’s animation, with simpler versions of the stacked and dragged effects
 - If a device struggles, the heaviest effects switch off before the page slows down
 
