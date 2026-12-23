@@ -35,7 +35,7 @@ export function Opening() {
       <div className="flex flex-col gap-5">
         <LetterHeadline
           text={opening.headline}
-          className="text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.9] font-extrabold tracking-[-0.055em]"
+          className="text-[clamp(2.25rem,7vw,5.25rem)] leading-[0.9] font-extrabold tracking-[-0.055em]"
         />
         <p className="max-w-md text-xl leading-snug text-cream md:text-2xl">{opening.line}</p>
         <p className="text-sm text-muted">{opening.tools}</p>
