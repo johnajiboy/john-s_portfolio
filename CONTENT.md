@@ -19,6 +19,8 @@ Final wording for John Akinola's portfolio. Use it exactly as written, in this o
 
 ## Client names (moving row)
 
+Label: Brands I've edited for
+
 - Teesside Karting
 - Lagos State Employment Trust Fund
 - META x AEP

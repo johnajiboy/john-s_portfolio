@@ -23,15 +23,19 @@ export const opening = {
   secondary: "Start your edit",
 };
 
-export const clients = [
-  "Teesside Karting",
-  "Lagos State Employment Trust Fund",
-  "META x AEP",
-  "FATE Foundation",
-  "Playstack",
-  "WEPROCESS",
-  "Celebration Church",
-];
+export const clients = {
+  label: "Brands I've edited for",
+  // Each name opens that client's video.
+  names: [
+    { name: "Teesside Karting", id: "eaeRZyb3w98" },
+    { name: "Lagos State Employment Trust Fund", id: "r7p5Z3UCr-k" },
+    { name: "META x AEP", id: "RiQ3UHXzP4I" },
+    { name: "FATE Foundation", id: "vFztXs7hxUY" },
+    { name: "Playstack", id: "HmUzOaCy8eU" },
+    { name: "WEPROCESS", id: "W9me939oOBY" },
+    { name: "Celebration Church", id: "fEh4K1xMsts" },
+  ],
+};
 
 export const selectedWork = {
   heading: "Selected work",
