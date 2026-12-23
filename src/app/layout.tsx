@@ -6,6 +6,12 @@ import { Nav } from "@/components/Nav";
 import { Playhead } from "@/components/Playhead";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
+import { existsSync } from "node:fs";
+import path from "node:path";
+
+// Plays inside the footer's giant name once the file is added.
+const FOOTER_REEL = "/videos/footer-reel.mp4";
+const hasFooterReel = existsSync(path.join(process.cwd(), "public", FOOTER_REEL));
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
@@ -37,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <SmoothScroll />
         <main id="main" className="section-stack">{children}</main>
-        <Footer />
+        <Footer reel={hasFooterReel ? FOOTER_REEL : null} />
       </body>
     </html>
   );

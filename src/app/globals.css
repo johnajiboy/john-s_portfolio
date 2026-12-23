@@ -599,3 +599,35 @@ textarea.cf-input {
     transform: none;
   }
 }
+
+/* Footer name: the film behind the letters. Only the shown frame is visible
+   (hard cuts); it zooms and pans slowly. The whole film drifts with the cursor. */
+.fj-film {
+  --fx: 0%;
+  --fy: 0%;
+  transform: translate3d(var(--fx), var(--fy), 0) scale(1.1);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fj-frame {
+  opacity: 0;
+}
+.fj-frame.is-on {
+  opacity: 1;
+}
+.fj-film[data-running] .fj-frame.is-on {
+  animation: fj-zoom 1.5s linear both;
+}
+@keyframes fj-zoom {
+  from {
+    transform: scale(1.14) translate3d(calc(var(--pan) * -2%), 1%, 0);
+  }
+  to {
+    transform: scale(1.02) translate3d(calc(var(--pan) * 2%), -1%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fj-film {
+    transform: none;
+    transition: none;
+  }
+}

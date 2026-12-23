@@ -99,8 +99,8 @@ Small link: Copy email address
 
 ## Footer
 
-- Logo and line: Brand, corporate and promotional edits.
-- Menu column: Home / Work / About / Start your edit
+- Giant name: John (his edits play inside the letters)
+- Row below: logo, then menu links Home / Work / About / Start your edit
 - Icons, no visible text: Email, YouTube, Instagram, LinkedIn (links as in Contact)
 - Bottom line: © [current year] John Olubiyi Akinola. All rights reserved.
 

@@ -140,7 +140,8 @@ export const emailHref = (text: string) =>
   `mailto:${contact.email}?subject=${encodeURIComponent(contact.message.subject)}&body=${encodeURIComponent(text)}`;
 
 export const footer = {
-  line: "Brand, corporate and promotional edits.",
+  // Giant name; John's edits play inside the letters.
+  name: "John",
   menu: [
     { label: "Home", href: "/", section: null },
     { label: "Work", href: "/#work", section: "work" },

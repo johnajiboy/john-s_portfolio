@@ -48,7 +48,7 @@ Home, in order:
 6. About: photo left in a rounded frame (max 380px, wipe on scroll), heading and three paragraphs right; photo above on phones. Text lights up word by word on scroll (`LightUpText.tsx`, opacity only)
 7. Contact (`ContactForm.tsx`): gradient card, heading and line left, form right (stacked on phones). Pills for "What do you need?"; name, need and message required, errors beside fields; Send on WhatsApp (wa.me with the CONTENT.md message) and Send by email (mailto, same message); nothing sent to a server, draft kept in sessionStorage; Copy email address link. Fields 16px and never move or resize while typing
 
-Footer on every page (`Footer.tsx` in the layout): logo and line, menu, and Email, YouTube, Instagram and LinkedIn icons; then the copyright with the current year.
+Footer on every page (`Footer.tsx` in the layout, background `#07131D`): giant "John" (`FooterName.tsx`: page-colour cover with the word cut out as an SVG mask over the film; `public/videos/footer-reel.mp4` if present, otherwise bright YouTube thumbnails with slow zoom and pan, hard cut every 1.5s; lightened; loads when near, stops off screen; letters rise J-o-h-n once, film drifts with the cursor on desktop, Reduce Motion one still). Then a thin line and one row: logo, menu, Email/YouTube/Instagram/LinkedIn icons (phones: logo and icons, links below); then a small copyright line with the current year. 14–16px below the name.
 
 Also a Work page with all 14 videos and the same filters. Keep the site hidden from search until launch is approved.
 - `jumpcut.framer.website` is a reference for section order only; do not copy its design, wording or code

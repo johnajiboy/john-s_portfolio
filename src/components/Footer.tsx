@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { FooterName, revealName } from "./FooterName";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/scroll";
 import { contact, footer, mailtoHref } from "@/lib/content";
@@ -61,23 +62,19 @@ const ICONS: { key: keyof typeof footer.icons; href: string; svg: ReactNode }[] 
   },
 ];
 
-export function Footer() {
+export function Footer({ reel }: { reel: string | null }) {
   const root = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const year = useYear();
 
+  // The name rises letter by letter (FooterName), then the row fades up.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.from(".footer-col", {
-          y: 24,
-          opacity: 0,
-          duration: 0.6,
-          ease: "power2.out",
-          stagger: 0.12,
-          scrollTrigger: { trigger: root.current, start: "top 92%", once: true },
-        });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", once: true } });
+        revealName(tl, root.current);
+        tl.from(".footer-col", { y: 20, opacity: 0, duration: 0.55, ease: "power2.out", stagger: 0.1 }, "-=0.35");
       });
       return () => mm.revert();
     },
@@ -91,18 +88,20 @@ export function Footer() {
   };
 
   return (
-    <footer ref={root} className="text-[0.95rem]">
-      <div className="bg-panel">
-        <div className="container-site grid gap-10 py-12 md:grid-cols-3 md:gap-8 md:py-14">
-          <div className="footer-col flex flex-col items-start gap-3">
-            <Link href="/" onClick={go(null)} aria-label="Home" className="rounded-full">
-              <Logo size={48} />
-            </Link>
-            <p className="text-muted">{footer.line}</p>
-          </div>
+    <footer
+      ref={root}
+      className="relative overflow-x-clip bg-ink pt-4 text-[0.9375rem] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-40 before:bg-gradient-to-b before:from-transparent before:to-ink"
+    >
+      <div className="container-site">
+        <FooterName reel={reel} />
 
-          <nav aria-label="Footer" className="footer-col">
-            <ul className="flex flex-col items-start gap-1">
+        <div className="mt-8 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-6 gap-y-5 border-t border-cream/10 pt-6 [grid-template-areas:'logo_icons'_'menu_menu'] md:mt-10 md:grid-cols-[auto_minmax(0,1fr)_auto] md:[grid-template-areas:'logo_menu_icons']">
+          <Link href="/" onClick={go(null)} aria-label="Home" className="footer-col rounded-full [grid-area:logo]">
+            <Logo size={44} />
+          </Link>
+
+          <nav aria-label="Footer" className="footer-col [grid-area:menu]">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 md:justify-center">
               {footer.menu.map((l) => (
                 <li key={l.label}>
                   <Link
@@ -117,7 +116,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <ul className="footer-col flex items-start gap-3 md:justify-end">
+          <ul className="footer-col flex items-center justify-self-end gap-2 [grid-area:icons] md:gap-3">
             {ICONS.map((i) => (
               <li key={i.key}>
                 <a
@@ -132,10 +131,8 @@ export function Footer() {
             ))}
           </ul>
         </div>
-      </div>
 
-      <div className="border-t border-cream/10 bg-ink">
-        <p className="container-site pt-5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] text-sm text-muted">
+        <p className="footer-col pt-6 pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.75rem))] text-sm text-muted">
           {footer.copyright.symbol} {year ? `${year} ` : ""}
           {footer.copyright.owner}
         </p>

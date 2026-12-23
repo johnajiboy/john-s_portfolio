@@ -102,12 +102,14 @@ Home follows the general flow of [Jumpcut](https://jumpcut.framer.website/), a F
 
 ### Footer
 
-On every page, in normal text sizes:
+On every page, on the page background `#07131D`:
 
-- Logo and short line
-- Menu: Home, Work, About, Start your edit
-- Icons: Email, YouTube, Instagram, LinkedIn
-- Copyright, with the year updating automatically
+- A giant "John" in bold Inter, nearly the full container width, with John's edits playing inside the letters. Screen readers read "John" once
+- A thin line, then one row: logo left, menu links (Home, Work, About, Start your edit) in the middle, icons (Email, YouTube, Instagram, LinkedIn) right. Phones: logo and icons in one row, links under them
+- Small copyright line, with the year updating automatically
+- Everything below the name is 14 to 16px
+
+The film sits behind a cover in the background colour with "John" cut out of it as an SVG shape (no background-clip on video). If `public/videos/footer-reel.mp4` exists it plays muted, looped and inline with no controls; until then the YouTube thumbnails fill the letters, each with a slow zoom and pan, hard-cutting every 1.5 seconds and skipping dark ones. The film is lightened slightly so the name always reads. It loads only when the footer is near and stops off screen.
 
 ## Design
 
@@ -145,7 +147,7 @@ The whole site moves like an editing timeline: scrolling plays it forward, and s
 | From raw footage to final cut | A playhead moves on scroll and lights up Story, Cut, Sound and Finish |
 | About | Photo is revealed by a wipe; text lights up word by word on scroll |
 | Contact | Heading wipes in and fields cut in one after another (once). A thin timeline above the form has a clip per field: completing a field fills it with aqua and moves the playhead on. Labels float up, the active field glows and an underline draws across. Pills pop in; the chosen one fills with aqua and bounces. A live chat bubble shows the message as it is typed (beside the form on desktop, under it on phones). Errors shake once and slide in. One sweep of light crosses the send buttons when the required fields are done. On tap the button presses in, the arrow flies off and the bubble lifts away, then the app opens (under 0.4 seconds). Fields never move or resize while someone types |
-| Footer | Columns fade up one after another; icons lift on hover |
+| Footer | Letters of "John" rise one by one from behind a mask and the film starts (once); on desktop the film shifts slightly with the cursor; then logo, links and icons fade up one after another; icons lift on hover. Reduce Motion: one still image inside the letters |
 | Loading | Logo appears while a timecode counts up, then cuts to the page; 1.5 seconds at most, first visit only |
 
 Scrolling: on desktop, Lenis glides without feeling slow or floaty, and menu links reach their section in about 1 second with the heading clear of the menu. On iPhone, natural scrolling: no scroll-jacking or forced snapping. Anything off screen pauses, and nothing jumps as images load.
