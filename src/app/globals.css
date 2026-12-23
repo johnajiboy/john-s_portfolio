@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0f10;
+  --color-panel: #151b1d;
+  --color-cream: #f5ebd7;
+  --color-aqua: #5fe0d6;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  --nav-h: 4rem;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  overflow-x: clip;
+}
+
+/* Sections reached from the navigation stop below the fixed bar. */
+[data-marker] {
+  scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top));
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-aqua);
+  outline-offset: 3px;
+}
+
+/* Lenis (desktop smooth scrolling) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Buttons: fill with aqua on hover, press in on tap. */
+.btn {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn-primary {
+  background: var(--color-aqua);
+  color: var(--color-ink);
+}
+.btn-primary:hover {
+  background: var(--color-cream);
+}
+.btn-ghost {
+  border: 1px solid color-mix(in srgb, var(--color-cream) 35%, transparent);
+  color: var(--color-cream);
+}
+.btn-ghost:hover {
+  background: var(--color-aqua);
+  border-color: var(--color-aqua);
+  color: var(--color-ink);
+}
+
+/* Clearly marked gaps for content that has not been supplied yet. */
+.placeholder-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px dashed color-mix(in srgb, #ffb347 80%, transparent);
+  color: #ffcf8a;
+  border-radius: 4px;
+  padding: 0.05rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Opening headline: letters rise in one by one. Pure CSS, so the text
+   never waits for JavaScript. */
+.letter {
+  display: inline-block;
+  animation: letter-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: min(calc(var(--i) * 24ms + 120ms), 420ms);
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.45em, 0) rotate(4deg);
+  }
+}
+
+/* Placeholder video surface */
+.pv-drift {
+  background: linear-gradient(
+    100deg,
+    var(--color-panel) 0%,
+    var(--tone) 14%,
+    var(--color-panel) 30%,
+    var(--tone-2) 42%,
+    var(--color-panel) 50%,
+    var(--tone) 64%,
+    var(--color-panel) 80%,
+    var(--tone-2) 92%,
+    var(--color-panel) 100%
+  );
+  animation: pv-drift 14s linear infinite;
+  animation-play-state: paused;
+}
+[data-playing="true"] .pv-drift {
+  animation-play-state: running;
+}
+@keyframes pv-drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.pv-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 22px,
+    rgb(255 255 255 / 0.035) 22px 44px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    animation: fade-in 0.4s ease both;
+  }
+  .pv-drift {
+    animation: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
