@@ -3,15 +3,13 @@
 import Link from "next/link";
 import { useRef, useState, type MouseEvent } from "react";
 import { opening } from "@/lib/content";
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, MOTION_OK, WIDE } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/scroll";
 import { HeroReel } from "./HeroReel";
 import { StartButton } from "./StartButton";
 import { LetterHeadline } from "./LetterHeadline";
 
 const RATIO = 16 / 9;
-/** Room for the frame beside the headline. Same query as in globals.css. */
-const WIDE = "(min-width: 768px) and (min-height: 560px) and (min-aspect-ratio: 11/10)";
 
 /** Which shot the wide scene shows at a point in the scroll (null: the timer decides). */
 const cutAt = (p: number) => (p < 0.015 ? null : p < 0.18 ? 1 : p < 0.36 ? 2 : 0);

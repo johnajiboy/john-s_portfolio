@@ -7,14 +7,14 @@ export type Video = { title: string; type: string; id: string };
 export type FilteredVideo = Video & { filter: string };
 
 export const menu = {
-  home: "John Akinola",
+  home: "John Akinola", // read out for the logo, not shown
   work: "Work",
   about: "About",
   start: "Start your edit",
 };
 
 export const opening = {
-  headline: "Video Editor.",
+  headline: "John Akinola",
   line: "I turn raw footage into stories that inspire, educate and hold attention.",
   description:
     "Adverts, brand films, event highlights, logo animation and documentaries, for clients including Teesside Karting, FATE Foundation and the Lagos State Employment Trust Fund.",

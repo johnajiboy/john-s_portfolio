@@ -1,13 +1,22 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 /**
- * Wipes its content in when it scrolls into view. Content is visible by
- * default; it is only hidden once JavaScript knows it is below the fold.
+ * Wipes its content in when it scrolls into view, while anything inside marked
+ * .wipe-zoom settles from a zoom. Content is visible by default; it is only
+ * hidden once JavaScript knows it is below the fold.
  */
-export function RevealWipe({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+export function RevealWipe({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -20,15 +29,15 @@ export function RevealWipe({ children, className = "" }: { children: ReactNode; 
         el.dataset.wipe = "play";
         io.disconnect();
       },
-      { rootMargin: "0px 0px -15% 0px" },
+      { rootMargin: "0px 0px -12% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <span ref={ref} className={`block ${className}`} style={{ "--wipe-delay": `${delay}s` } as CSSProperties}>
       {children}
-    </div>
+    </span>
   );
 }

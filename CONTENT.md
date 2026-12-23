@@ -4,14 +4,14 @@ Final wording for John Akinola's portfolio. Use it exactly as written, in this o
 
 ## Menu
 
-- John Akinola (goes to the top of Home)
+- Logo, no visible text (goes to the top of Home; read out as "John Akinola")
 - Work
 - About
 - Start your edit
 
 ## Opening
 
-- Headline: Video Editor.
+- Headline: John Akinola
 - Line: I turn raw footage into stories that inspire, educate and hold attention.
 - Description: Adverts, brand films, event highlights, logo animation and documentaries, for clients including Teesside Karting, FATE Foundation and the Lagos State Employment Trust Fund.
 - Tools: Premiere Pro / After Effects / DaVinci Resolve

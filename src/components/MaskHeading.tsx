@@ -2,21 +2,23 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { Letters } from "./Letters";
 
-/** Section heading whose words slide up from behind a mask as it arrives. */
-export function MaskHeading({ text, className = "" }: { text: string; className?: string }) {
+/** Oversized section heading. Its letters rise from behind a mask as it arrives. */
+export function MaskHeading({ id, lines, className = "" }: { id: string; lines: string[]; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.from(".mask-word", {
-          yPercent: 110,
-          duration: 0.7,
-          ease: "power3.out",
-          stagger: 0.06,
-          scrollTrigger: { trigger: ref.current, start: "top 88%", once: true },
+        gsap.from(".mask-letter", {
+          yPercent: 125,
+          rotate: 8,
+          duration: 0.8,
+          ease: "expo.out",
+          stagger: 0.025,
+          scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
         });
       });
       return () => mm.revert();
@@ -25,10 +27,11 @@ export function MaskHeading({ text, className = "" }: { text: string; className?
   );
 
   return (
-    <h2 ref={ref} className={className}>
-      {text.split(" ").map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <span className="mask-word inline-block">{word}&nbsp;</span>
+    <h2 ref={ref} id={id} className={`display ${className}`}>
+      <span className="sr-only">{lines.join(" ")}</span>
+      {lines.map((line) => (
+        <span key={line} className="block">
+          <Letters text={line} />
         </span>
       ))}
     </h2>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
-import { FooterName, revealName } from "./FooterName";
+import { FooterName } from "./FooterName";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/scroll";
 import { contact, footer, mailtoHref } from "@/lib/content";
@@ -16,7 +16,7 @@ function useYear() {
   return useSyncExternalStore(noop, () => new Date().getFullYear(), () => null);
 }
 
-const icon = "size-5 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.7]";
+const icon = "size-6 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.7]";
 
 const ICONS: { key: keyof typeof footer.icons; href: string; svg: ReactNode }[] = [
   {
@@ -67,14 +67,15 @@ export function Footer({ reel }: { reel: string | null }) {
   const pathname = usePathname();
   const year = useYear();
 
-  // The name rises letter by letter (FooterName), then the row fades up.
+  // The rule draws across and the details fade up, then the name rises with the scroll (FooterName).
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", once: true } });
-        revealName(tl, root.current);
-        tl.from(".footer-col", { y: 20, opacity: 0, duration: 0.55, ease: "power2.out", stagger: 0.1 }, "-=0.35");
+        gsap
+          .timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", once: true } })
+          .from(".footer-rule", { scaleX: 0, duration: 0.8, ease: "expo.out" })
+          .from(".footer-item", { y: 24, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.06 }, 0.1);
       });
       return () => mm.revert();
     },
@@ -88,54 +89,54 @@ export function Footer({ reel }: { reel: string | null }) {
   };
 
   return (
-    <footer
-      ref={root}
-      className="relative overflow-x-clip bg-ink pt-4 text-[0.9375rem]"
-    >
-      <div className="container-site">
-        <FooterName reel={reel} />
+    <footer ref={root} className="overflow-x-clip bg-ink">
+      <div className="container-full pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-8">
+        <span aria-hidden="true" className="footer-rule block h-px origin-left bg-cream/20" />
 
-        <div className="mt-8 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-6 gap-y-5 border-t border-cream/10 pt-6 [grid-template-areas:'logo_icons'_'menu_menu'] md:mt-10 md:grid-cols-[auto_minmax(0,1fr)_auto] md:[grid-template-areas:'logo_menu_icons']">
-          <Link href="/" onClick={go(null)} aria-label="Home" className="footer-col rounded-full [grid-area:logo]">
-            <Logo size={44} />
+        <div className="grid grid-cols-[1fr_auto] gap-x-8 gap-y-10 pt-8 pb-14 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-x-[6vw] md:pt-12 md:pb-16">
+          <Link href="/" onClick={go(null)} aria-label="Home" className="footer-item self-start justify-self-start">
+            <Logo size={64} />
           </Link>
 
-          <nav aria-label="Footer" className="footer-col [grid-area:menu]">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1 md:justify-center">
-              {footer.menu.map((l) => (
-                <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    onClick={go(l.section)}
-                    className="inline-flex min-h-11 items-center text-muted transition-colors hover:text-aqua"
+          <div className="contents md:flex md:items-start md:justify-between md:gap-12">
+            <nav aria-label="Footer" className="order-3 col-span-2 md:order-none">
+              <ul className="flex flex-col md:grid md:grid-cols-[auto_auto] md:gap-x-16">
+                {footer.menu.map((l) => (
+                  <li key={l.label} className="footer-item">
+                    <Link
+                      href={l.href}
+                      onClick={go(l.section)}
+                      className="inline-flex min-h-11 items-center text-3xl leading-tight font-bold tracking-[-0.035em] transition-colors hover:text-aqua md:text-4xl"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <ul className="footer-item -mr-2.5 flex items-center self-start">
+              {ICONS.map((i) => (
+                <li key={i.key}>
+                  <a
+                    href={i.href}
+                    aria-label={footer.icons[i.key]}
+                    {...(i.key === "email" ? {} : { target: "_blank", rel: "noreferrer" })}
+                    className="grid size-11 place-items-center text-cream transition-colors hover:text-aqua md:size-12"
                   >
-                    {l.label}
-                  </Link>
+                    <span aria-hidden="true">{i.svg}</span>
+                  </a>
                 </li>
               ))}
             </ul>
-          </nav>
-
-          <ul className="footer-col flex items-center justify-self-end gap-2 [grid-area:icons] md:gap-3">
-            {ICONS.map((i) => (
-              <li key={i.key}>
-                <a
-                  href={i.href}
-                  aria-label={footer.icons[i.key]}
-                  {...(i.key === "email" ? {} : { target: "_blank", rel: "noreferrer" })}
-                  className="grid size-11 place-items-center rounded-full border border-cream/15 text-cream transition duration-200 hover:-translate-y-0.5 hover:border-aqua/60 hover:text-aqua"
-                >
-                  <span aria-hidden="true">{i.svg}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          </div>
         </div>
 
-        <p className="footer-col pt-6 pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.75rem))] text-sm text-muted">
+        <p className="footer-item mb-4 text-sm text-muted md:mb-6">
           {footer.copyright.symbol} {year ? `${year} ` : ""}
           {footer.copyright.owner}
         </p>
+        <FooterName reel={reel} />
       </div>
     </footer>
   );

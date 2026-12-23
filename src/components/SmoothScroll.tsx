@@ -6,7 +6,8 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { setLenis } from "@/lib/scroll";
 
 /**
- * Eased scrolling on desktop only. Touch devices (iPhone) keep their natural
+ * Keeps every scroll animation in step with the page, and eases scrolling on
+ * desktop only. Touch devices (iPhone) keep their natural
  * scrolling, and Reduce Motion turns it off.
  */
 export function SmoothScroll() {
@@ -40,6 +41,23 @@ export function SmoothScroll() {
     return () => {
       mq.removeEventListener("change", apply);
       stop();
+    };
+  }, []);
+
+  // Filtering videos changes the page height, which moves everything below it.
+  useEffect(() => {
+    let timer = 0;
+    let height = document.body.offsetHeight;
+    const ro = new ResizeObserver(() => {
+      if (document.body.offsetHeight === height) return;
+      height = document.body.offsetHeight;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(true), 150);
+    });
+    ro.observe(document.body);
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(timer);
     };
   }, []);
 

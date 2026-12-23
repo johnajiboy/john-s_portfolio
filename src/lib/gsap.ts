@@ -12,5 +12,5 @@ export { gsap, ScrollTrigger, useGSAP };
 
 /** Media queries shared by every scroll scene. */
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-export const DESKTOP_MOTION = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
-export const MOBILE_MOTION = "(max-width: 767px) and (prefers-reduced-motion: no-preference)";
+/** Room for the full-screen scroll scenes. Same query as in globals.css. */
+export const WIDE = "(min-width: 768px) and (min-height: 560px) and (min-aspect-ratio: 11/10)";

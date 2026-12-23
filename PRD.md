@@ -49,12 +49,12 @@ Version 1 succeeds when:
 
 ### Menu
 
-A floating, frosted menu stays at the top of every page: logo emblem and "John Akinola" on the left, then Work, About and the main "Start your edit" button.
+A floating, frosted menu stays at the top of every page, centred and only as wide as its contents: the logo emblem, then Work, About and the main "Start your edit" button.
 
-- **Logo and name:** go to the top of Home. There is no separate Home button in the menu.
+- **Logo:** goes to the top of Home. There is no separate Home button in the menu.
 - **Work:** opens the Work page. Until that is built, it scrolls to Selected work.
 - **About and Start your edit:** scroll to those sections on Home, from any page
-- **On phones:** the logo, name and Start your edit stay visible (on very narrow phones the name is hidden so the button fits on one line); the other links sit in a menu
+- **On phones:** the logo and Start your edit stay visible; the other links sit in a menu
 
 ### Home
 
@@ -64,13 +64,13 @@ Home follows the general flow of [Jumpcut](https://jumpcut.framer.website/), a F
 | --- | --- | --- |
 | 1 | Opening | Oversized headline across the full width with a 16:9 frame set into it, switching between the Selected work thumbnails; line beside the second word; description, tools, See my work and Start your edit along the bottom (buttons visible without scrolling on an iPhone 13) |
 | 2 | Client names | Moving row of client names |
-| 3 | Selected work | Three featured YouTube videos, stacked on scroll |
+| 3 | Selected work | Three featured YouTube videos on a film strip that runs sideways on scroll; a list on phones and upright tablets |
 | 4 | More edits | Filters and the other 11 videos: a grid with a large first card on desktop, a swipe row on phones |
 | 5 | From raw footage to final cut | Editing timeline with four steps: Story, Cut, Sound, Finish |
 | 6 | About | Photo beside the heading and three paragraphs |
-| 7 | Contact | Gradient card: heading and line on the left, the form on the right (stacked on phones) |
+| 7 | Contact | Flat, full width: heading, then the line and the letter the form writes on the left, a ruled form on the right (stacked on phones) |
 
-- The name appears once at the top, beside the logo. It is not repeated in the opening.
+- The name is the opening headline. It is not shown in the menu.
 - On phones, the opening text and buttons come before the video frame and are visible without scrolling
 - A section with no text in `CONTENT.md` is not shown
 
@@ -104,12 +104,11 @@ Home follows the general flow of [Jumpcut](https://jumpcut.framer.website/), a F
 
 On every page, on the page background `#07131D`:
 
-- A giant "John" in bold Inter, nearly the full container width, with John's edits playing inside the letters. Screen readers read "John" once
-- A thin line, then one row: logo left, menu links (Home, Work, About, Start your edit) in the middle, icons (Email, YouTube, Instagram, LinkedIn) right. Phones: logo and icons in one row, links under them
+- A thin line, then the logo, large menu links (Home, Work, About, Start your edit) and plain icons (Email, YouTube, Instagram, LinkedIn). Phones: logo and icons in one row, links under them
 - Small copyright line, with the year updating automatically
-- Everything below the name is 14 to 16px
+- A giant solid "John" in extra-bold Inter across the full width closes the page. Screen readers read "John" once
 
-The film sits behind a cover in the background colour with "John" cut out of it as an SVG shape (no background-clip on video). If `public/videos/footer-reel.mp4` exists it plays muted, looped and inline with no controls; until then the YouTube thumbnails fill the letters, each with a slow zoom and pan, hard-cutting every 1.5 seconds and skipping dark ones. The film is lightened slightly so the name always reads. It loads only when the footer is near and stops off screen.
+Moving a mouse over the name clears the solid letters and plays John's edits inside them. The film sits behind a cover in the background colour with "John" cut out of it as an SVG shape (no background-clip on video). If `public/videos/footer-reel.mp4` exists it plays muted, looped and inline with no controls; until then the YouTube thumbnails fill the letters, cutting every 1.5 seconds and skipping dark ones. It loads only when the footer is near, and never on touch screens, where the name stays solid.
 
 ## Design
 
@@ -124,13 +123,12 @@ The look is dark and cinematic: flat deep navy surfaces and pale aqua accents, w
 | Secondary text | `#A9C0CC` |
 | Accent and links | `#9FE0EA` |
 | Main button | `#A9E3E8` with `#10273A` text |
-| Contact card | Radial gradient, `#1D6A86` top right to `#10273A` |
+| Contact and footer | Flat page background, no gradient |
 
 - **Font:** Inter, with large, tight, bold headings
-- **Shapes:** 36px rounded cards and pill-shaped buttons
-- **Width:** one shared container for the menu, sections, contact card and footer (the opening alone runs the full width); 20px sides on phones, 32px on desktop
-- **Space between sections:** 112px on desktop, 72px on phones
-- **Heading to content:** 48px on desktop, 32px on phones
+- **Shapes:** 16px rounded pictures and pill-shaped buttons
+- **Width:** sections and footer run the full width with 20px sides on phones, 32px on desktop; only the floating menu is narrower
+- **Space between sections:** 176px on desktop, 104px on phones
 
 ## Animation
 
@@ -139,15 +137,15 @@ The whole site moves like an editing timeline: scrolling plays it forward, and s
 | Where | Animation |
 | --- | --- |
 | Whole page | Aqua playhead line at the top tracks scrolling, with a marker for each section |
-| Opening | Headline fills the first screen, one word per line, letters rising from behind a mask, with the 16:9 frame set beside "Video". Scrolling holds the stage, parts the two words, grows the frame to full screen and cuts through the three shots (GSAP ScrollTrigger on Lenis). Before scrolling the frame jump-cuts every 2.5 seconds. Phones and upright tablets: native scrolling, words part and the frame opens to the screen edges. Reduce Motion: the same layout, still |
-| Client names | Names drift sideways in a row |
-| Selected work | The section holds in place while videos stack over each other like timeline layers |
-| More edits | Cards wipe in from alternating sides with a playhead sweep, then glide to new places when the filter changes |
+| Opening | Headline fills the first screen, one word per line, letters rising from behind a mask, with the 16:9 frame set beside "John". Scrolling holds the stage, parts the two words, grows the frame to full screen and cuts through the three shots (GSAP ScrollTrigger on Lenis). Before scrolling the frame jump-cuts every 2.5 seconds. Phones and upright tablets: native scrolling, words part and the frame opens to the screen edges. Reduce Motion: the same layout, still |
+| Client names | Large names drift sideways in a row, faster while the page scrolls |
+| Selected work | The stage holds while a film strip runs sideways: heading, then each video. Frames grow towards the middle, pictures drift inside them and titles rise letter by letter. Phones: frames grow as they scroll up |
+| More edits | Pictures wipe in as they arrive, then cards glide to new places when the filter changes |
 | From raw footage to final cut | A playhead moves on scroll and lights up Story, Cut, Sound and Finish |
-| About | Photo is revealed by a wipe; text lights up word by word on scroll |
-| Contact | Heading wipes in and fields cut in one after another (once). A thin timeline above the form has a clip per field: completing a field fills it with aqua and moves the playhead on. Labels float up, the active field glows and an underline draws across. Pills pop in; the chosen one fills with aqua and bounces. A live chat bubble shows the message as it is typed (beside the form on desktop, under it on phones). Errors shake once and slide in. One sweep of light crosses the send buttons when the required fields are done. On tap the button presses in, the arrow flies off and the bubble lifts away, then the app opens (under 0.4 seconds). Fields never move or resize while someone types |
+| About | Photo is revealed by a wipe and drifts slightly on scroll; text lights up word by word on scroll |
+| Contact | Heading letters rise, lines draw across and rows fade up (once). An aqua line draws under the row in use. The letter beside the form has ruled blanks that fill in as the visitor types. Errors turn the line coral. Rows never move or resize while someone types |
 | Cursor | Desktop with a mouse: a small original video camera (cream body, aqua lens, blinking red light, lens tip is the click point) follows the mouse exactly and tilts as it moves; grows with an aqua lens glow over buttons and links; becomes a viewfinder with a play icon over videos; snaps with closing brackets on click; fades out when leaving the window. Normal cursor in form fields, over paragraphs, over YouTube players and on /admin; none on touch screens or with Reduce Motion |
-| Footer | Letters of "John" rise one by one from behind a mask and the film starts (once); on desktop the film shifts slightly with the cursor; then logo, links and icons fade up one after another; icons lift on hover. Reduce Motion: one still image inside the letters |
+| Footer | The line draws across and details fade up; the solid letters of "John" rise one after another with the last of the scroll. Moving a mouse over the name plays the edits inside the letters. Reduce Motion: one still image inside the letters |
 | Loading | Logo appears while a timecode counts up, then cuts to the page; 1.5 seconds at most, first visit only |
 
 Scrolling: on desktop, Lenis glides without feeling slow or floaty, and menu links reach their section in about 1 second with the heading clear of the menu. On iPhone, natural scrolling: no scroll-jacking or forced snapping. Anything off screen pauses, and nothing jumps as images load.

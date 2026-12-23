@@ -3,11 +3,10 @@ import { ClientRow } from "@/components/ClientRow";
 import { SelectedEdits } from "@/components/SelectedEdits";
 import { MoreEdits } from "@/components/MoreEdits";
 import { ContactForm } from "@/components/ContactForm";
-import Image from "next/image";
-import { RevealWipe } from "@/components/RevealWipe";
-import photo from "../../public/images/john-photo.jpg";
-import { about, menu } from "@/lib/content";
+import { AboutPhoto } from "@/components/AboutPhoto";
 import { LightUpText } from "@/components/LightUpText";
+import { MaskHeading } from "@/components/MaskHeading";
+import { about } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -17,33 +16,23 @@ export default function Home() {
       <SelectedEdits />
       <MoreEdits />
 
-      <section id="about" data-marker="About" aria-labelledby="about-title" className="container-site">
-        <div className="grid items-start gap-8 md:grid-cols-[minmax(0,380px)_minmax(0,1fr)] md:gap-14">
-          <RevealWipe className="w-full max-w-[380px] overflow-hidden rounded-[var(--radius-card)] border border-cream/10 bg-panel">
-            <Image
-              src={photo}
-              alt={menu.home}
-              placeholder="blur"
-              sizes="(min-width: 768px) 380px, 100vw"
-              className="h-auto w-full"
-            />
-          </RevealWipe>
-          <div>
-            <h2 id="about-title" className="heading-gap text-[clamp(2rem,4.5vw,3.75rem)] leading-[0.98] font-extrabold tracking-[-0.05em]">
-              {about.heading}
-            </h2>
-            <LightUpText
-              paragraphs={about.paragraphs}
-              className="flex flex-col gap-5 text-lg leading-relaxed text-cream md:text-xl"
-            />
-          </div>
+      <section id="about" data-marker="About" aria-labelledby="about-title" className="container-full">
+        <MaskHeading
+          id="about-title"
+          lines={[about.heading]}
+          className="mb-10 text-[clamp(4rem,12.5vw,18rem)] md:mb-16"
+        />
+        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-[6vw]">
+          <AboutPhoto />
+          <LightUpText
+            paragraphs={about.paragraphs}
+            className="flex max-w-[52rem] flex-col gap-[1.1em] text-[clamp(1.25rem,2vw,2.25rem)] leading-[1.36] tracking-[-0.015em]"
+          />
         </div>
       </section>
 
-      <section id="hire" data-marker="Contact" aria-labelledby="hire-title" className="container-site">
-        <div className="rounded-[var(--radius-card)] border border-cream/10 bg-[radial-gradient(120%_120%_at_100%_0%,#1D6A86_0%,#10273A_60%)] px-5 py-10 md:px-12 md:py-14">
-          <ContactForm />
-        </div>
+      <section id="hire" data-marker="Contact" aria-labelledby="hire-title" className="container-full">
+        <ContactForm />
       </section>
     </>
   );

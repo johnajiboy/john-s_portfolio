@@ -17,17 +17,20 @@ export function YouTubeThumb({ id, sizes }: { id: string; sizes: string }) {
   const onLoad = (e: SyntheticEvent<HTMLImageElement>) => {
     if (e.currentTarget.naturalWidth <= 120) next();
   };
+  // The smaller sizes are 4:3 with black bars above and below; hang those outside the frame.
   return (
-    <Image
-      src={src}
-      alt=""
-      fill
-      unoptimized
-      sizes={sizes}
-      onLoad={onLoad}
-      onError={next}
-      className="object-cover"
-    />
+    <span className={`absolute inset-x-0 ${size ? "inset-y-[-17%]" : "inset-y-0"}`}>
+      <Image
+        src={src}
+        alt=""
+        fill
+        unoptimized
+        sizes={sizes}
+        onLoad={onLoad}
+        onError={next}
+        className="object-cover"
+      />
+    </span>
   );
 }
 

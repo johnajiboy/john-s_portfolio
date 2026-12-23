@@ -37,16 +37,15 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-50 pt-[calc(env(safe-area-inset-top)+0.75rem)]"
     >
       <div className="container-site">
-      <div className="rounded-[28px] border border-cream/10 bg-panel/85 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.6)] backdrop-blur-md md:backdrop-blur-xl md:backdrop-saturate-150">
-      <nav aria-label="Main" className="flex h-14 items-center justify-between gap-2 pr-2 pl-2 md:pl-3">
+      <div className="mx-auto w-fit rounded-[28px] border border-cream/10 bg-panel/85 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.6)] backdrop-blur-md md:backdrop-blur-xl md:backdrop-saturate-150">
+      <nav aria-label="Main" className="flex h-14 items-center gap-4 px-2 md:gap-6">
         <Link
           href="/"
           onClick={go(null)}
-          className="flex min-h-11 items-center gap-2.5 rounded-full pr-2 text-[0.95rem] font-semibold tracking-tight"
+          aria-label={menu.home}
+          className="grid size-11 place-items-center rounded-full"
         >
           <Logo />
-          {/* On very narrow phones the name is read out but hidden, so the button fits on one line. */}
-          <span className="max-[400px]:sr-only">{menu.home}</span>
         </Link>
 
         <div className="flex items-center gap-1 md:gap-2">
