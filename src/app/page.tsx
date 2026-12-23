@@ -2,11 +2,11 @@ import { Opening } from "@/components/Opening";
 import { ClientRow } from "@/components/ClientRow";
 import { SelectedEdits } from "@/components/SelectedEdits";
 import { MoreEdits } from "@/components/MoreEdits";
-import { CopyEmail } from "@/components/CopyEmail";
+import { ContactForm } from "@/components/ContactForm";
 import Image from "next/image";
 import { RevealWipe } from "@/components/RevealWipe";
 import photo from "../../public/images/john-photo.jpg";
-import { about, contact, menu } from "@/lib/content";
+import { about, menu } from "@/lib/content";
 import { LightUpText } from "@/components/LightUpText";
 
 export default function Home() {
@@ -41,14 +41,8 @@ export default function Home() {
       </section>
 
       <section id="hire" data-marker="Contact" aria-labelledby="hire-title" className="container-site">
-        <div className="rounded-[var(--radius-card)] border border-cream/10 bg-[radial-gradient(120%_120%_at_100%_0%,#1D6A86_0%,#10273A_60%)] px-6 py-10 md:px-12 md:py-14">
-          <h2 id="hire-title" className="heading-gap text-[clamp(1.75rem,4vw,3.25rem)] leading-[0.95] font-extrabold tracking-[-0.045em]">
-            {contact.heading[0]}
-            <br />
-            {contact.heading[1]}
-          </h2>
-          <p className="mb-6 max-w-[34rem] text-lg text-muted">{contact.line}</p>
-          <CopyEmail />
+        <div className="rounded-[var(--radius-card)] border border-cream/10 bg-[radial-gradient(120%_120%_at_100%_0%,#1D6A86_0%,#10273A_60%)] px-5 py-10 md:px-12 md:py-14">
+          <ContactForm />
         </div>
       </section>
     </>

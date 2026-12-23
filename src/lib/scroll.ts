@@ -8,10 +8,7 @@ export function setLenis(instance: Lenis | null) {
   lenis = instance;
 }
 
-function navOffset() {
-  const nav = document.querySelector<HTMLElement>("[data-site-nav]");
-  return nav ? nav.offsetHeight : 0;
-}
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
  * Scrolls to the top (null) or to a section id, using Lenis on desktop and
@@ -24,7 +21,9 @@ export function scrollToSection(id: string | null) {
   if (id && !target) return false;
 
   if (lenis) {
-    lenis.scrollTo(target ?? 0, { offset: target ? -navOffset() : 0 });
+    // About one second to any section. Lenis applies the CSS scroll-margin-top
+    // (menu height plus 24px), so headings land clear of the menu.
+    lenis.scrollTo(target ?? 0, { duration: 1, easing: easeInOutCubic });
   } else if (target) {
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   } else {

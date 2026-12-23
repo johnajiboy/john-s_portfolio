@@ -168,7 +168,7 @@ export function SelectedEdits() {
                     </div>
                     <div className="flex flex-col items-start gap-1.5 border-t border-cream/10 px-5 py-4 md:absolute md:flex-row md:items-center md:justify-between md:gap-3 md:inset-x-0 md:bottom-0 md:border-0 md:bg-gradient-to-t md:from-ink/95 md:to-transparent md:px-8 md:pt-16 md:pb-7">
                       <span className="min-w-0 text-base leading-snug font-bold tracking-tight md:truncate md:text-2xl">{p.title}</span>
-                      <span className="shrink-0 rounded-full bg-raised/80 px-3 py-1.5 text-xs text-muted backdrop-blur">{p.type}</span>
+                      <span className="shrink-0 rounded-full bg-raised px-3 py-1.5 text-xs text-muted">{p.type}</span>
                     </div>
                   </button>
                 </li>

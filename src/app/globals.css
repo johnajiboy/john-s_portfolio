@@ -18,7 +18,7 @@
 }
 
 :root {
-  --nav-h: 4rem;
+  --nav-h: 5.75rem; /* menu (68px) plus 24px, so headings land clear of it */
   color-scheme: dark;
 }
 
@@ -308,5 +308,294 @@ html.lenis body {
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+
+/* Second style of the main button (Send by email). */
+.btn-start-ghost {
+  background: transparent;
+  color: var(--color-cream);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-cream) 35%, transparent);
+}
+.btn-start-ghost .btn-start-arrow {
+  background: color-mix(in srgb, var(--color-cream) 12%, transparent);
+  color: var(--color-cream);
+}
+/* Tapped send button: presses in and the arrow flies off. */
+.btn-start[data-fly] {
+  --press: 0.95;
+}
+.btn-start[data-fly] .btn-start-arrow svg {
+  transform: translate3d(260%, -30%, 0) !important;
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.5, 0, 0.9, 0.4),
+    opacity 0.28s;
+}
+
+/* Contact form */
+.cf-box {
+  position: relative;
+  border-radius: 18px;
+  background: rgb(7 19 29 / 0.5);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-cream) 14%, transparent);
+}
+/* Soft glow on the active field (opacity only). */
+.cf-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px rgb(159 224 234 / 0.55),
+    0 0 26px rgb(159 224 234 / 0.22);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.cf-box:focus-within::before {
+  opacity: 1;
+}
+.cf-box:has([aria-invalid="true"]) {
+  box-shadow: inset 0 0 0 1px rgb(255 168 150 / 0.7);
+}
+.cf-input {
+  display: block;
+  width: 100%;
+  resize: none;
+  border-radius: inherit;
+  background: transparent;
+  padding: 1.6rem 1rem 0.6rem;
+  font-size: 1rem; /* 16px: iPhone does not zoom in */
+  line-height: 1.5;
+  color: var(--color-cream);
+  outline: none;
+}
+textarea.cf-input {
+  height: 9.5rem; /* fixed: never grows while typing */
+}
+.cf-label {
+  position: absolute;
+  top: 1.05rem;
+  left: 1rem;
+  right: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  color: var(--color-muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s;
+}
+.cf-input:focus + .cf-label,
+.cf-input:not(:placeholder-shown) + .cf-label {
+  transform: translate3d(0, -0.62rem, 0) scale(0.76);
+}
+.cf-input:focus + .cf-label {
+  color: var(--color-aqua);
+}
+/* Underline that draws across the active field. */
+.cf-underline {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0;
+  left: 1.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-aqua);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.cf-box:focus-within .cf-underline {
+  transform: scaleX(1);
+}
+/* Space for an error is always there, so fields never move. */
+.cf-error-row {
+  min-height: 1.75rem;
+  padding: 0.3rem 0 0.25rem 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.cf-error {
+  display: inline-block;
+  color: #ffb4a3;
+  animation: cf-error-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes cf-error-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+}
+
+/* "What do you need?" pills */
+.cf-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 0 1rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-cream) 25%, transparent);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cf-pill-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-button);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cf-pill:has(:checked) {
+  color: var(--color-panel);
+  animation: cf-bounce 0.42s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+.cf-pill:has(:checked) .cf-pill-fill {
+  opacity: 1;
+  transform: scale(1);
+}
+.cf-pill:has(:focus-visible) {
+  outline: 2px solid var(--color-aqua);
+  outline-offset: 3px;
+}
+@keyframes cf-bounce {
+  40% {
+    transform: scale(1.08);
+  }
+  70% {
+    transform: scale(0.97);
+  }
+}
+
+/* Timeline above the form: clips fill with aqua, the playhead moves on. */
+.cf-clip-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-aqua);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.cf-clip-fill.is-done {
+  transform: scaleX(1);
+}
+.cf-playhead-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cf-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--color-cream);
+}
+.cf-playhead::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 10px;
+  height: 8px;
+  background: var(--color-cream);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* One sweep of light across the send buttons once the form is ready. */
+.cf-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.cf-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: translate3d(-120%, 0, 0);
+}
+.cf-send[data-ready] .cf-sweep::after {
+  animation: cf-sweep 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.1s both;
+}
+.cf-send + .cf-send[data-ready] .cf-sweep::after {
+  animation-delay: 0.3s;
+}
+@keyframes cf-sweep {
+  to {
+    transform: translate3d(360%, 0, 0);
+  }
+}
+
+/* Live chat bubble */
+.cf-bubble {
+  width: fit-content;
+  min-width: 5rem;
+  max-width: min(100%, 26rem);
+  max-height: 22rem;
+  overflow: auto;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-cream) 10%, transparent);
+  padding: 0.85rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition:
+    transform 0.3s cubic-bezier(0.5, 0, 0.8, 0.5),
+    opacity 0.3s;
+}
+.cf-bubble.is-leaving {
+  transform: translate3d(0, -32px, 0) scale(0.96);
+  opacity: 0;
+}
+.cf-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-muted);
+  animation: cf-dot 1.1s ease-in-out infinite;
+}
+@keyframes cf-dot {
+  50% {
+    opacity: 0.25;
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-pill:has(:checked),
+  .cf-dot,
+  .cf-send[data-ready] .cf-sweep::after {
+    animation: none;
+  }
+  .cf-label,
+  .cf-underline,
+  .cf-clip-fill,
+  .cf-playhead-track,
+  .cf-pill-fill {
+    transition: opacity 0.2s;
+  }
+  .cf-bubble.is-leaving {
+    transform: none;
   }
 }

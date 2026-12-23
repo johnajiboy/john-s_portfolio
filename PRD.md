@@ -11,7 +11,7 @@ All wording comes from `CONTENT.md`. If the two files disagree about text, `CONT
 | Part | Status |
 | --- | --- |
 | Opening, client names, Selected work, More edits | Built |
-| About photo and text (lights up word by word), contact card, footer | Built |
+| About photo and text (lights up word by word), contact form, footer | Built |
 | From raw footage to final cut | To build |
 | Work page | To build |
 | Page title and description from `CONTENT.md` | To build |
@@ -39,7 +39,7 @@ Version 1 succeeds when:
 
 | Version 1 | Later | Not planned |
 | --- | --- | --- |
-| One-page Home and a Work page | Contact form with enquiries saved in the admin | Online payments |
+| One-page Home and a Work page | Enquiries saved in the admin | Online payments |
 | YouTube links and direct video uploads | Pricing and testimonials | Client logins |
 | Admin for videos and Home text | Separate page for each project | Comments or likes |
 | Page, scroll and hover animation | Automatic import from the YouTube channel | Blog |
@@ -68,7 +68,7 @@ Home follows the general flow of [Jumpcut](https://jumpcut.framer.website/), a F
 | 4 | More edits | Filters and the other 11 videos: a grid with a large first card on desktop, a swipe row on phones |
 | 5 | From raw footage to final cut | Editing timeline with four steps: Story, Cut, Sound, Finish |
 | 6 | About | Photo beside the heading and three paragraphs |
-| 7 | Contact | Gradient card with Email John and Copy email |
+| 7 | Contact | Gradient card: heading and line on the left, the form on the right (stacked on phones) |
 
 - The name appears once at the top, beside the logo. It is not repeated in the opening.
 - On phones, the opening text and buttons come before the video frame and are visible without scrolling
@@ -89,9 +89,12 @@ Home follows the general flow of [Jumpcut](https://jumpcut.framer.website/), a F
 
 ### Contact
 
-- **Email John:** opens an email with the subject and questions already filled in
-- **Copy email:** copies the address and confirms it
-- There is no contact form in version 1
+- A form writes the visitor's message for them: Your name, What do you need? (a row of tappable pills), When do you need it? (optional), Link (optional), Tell me about it
+- Required: name, need and message. Clear errors beside the fields; nothing typed is ever lost, including after going to WhatsApp or Mail and coming back (kept in the browser tab only)
+- **Send on WhatsApp** opens https://wa.me/447562926497 with the message from `CONTENT.md` filled in; **Send by email** opens the email app with the same message and the subject "Video project". Text is safely encoded
+- Nothing is saved or sent to a server, and no "Sent" message is shown
+- **Copy email address** is a small link that confirms with "Copied"
+- Field text is at least 16px so iPhones don't zoom in
 
 ### Main button
 
@@ -141,9 +144,11 @@ The whole site moves like an editing timeline: scrolling plays it forward, and s
 | More edits | Cards wipe in from alternating sides with a playhead sweep, then glide to new places when the filter changes |
 | From raw footage to final cut | A playhead moves on scroll and lights up Story, Cut, Sound and Finish |
 | About | Photo is revealed by a wipe; text lights up word by word on scroll |
-| Contact | Copy email confirms with a short message |
+| Contact | Heading wipes in and fields cut in one after another (once). A thin timeline above the form has a clip per field: completing a field fills it with aqua and moves the playhead on. Labels float up, the active field glows and an underline draws across. Pills pop in; the chosen one fills with aqua and bounces. A live chat bubble shows the message as it is typed (beside the form on desktop, under it on phones). Errors shake once and slide in. One sweep of light crosses the send buttons when the required fields are done. On tap the button presses in, the arrow flies off and the bubble lifts away, then the app opens (under 0.4 seconds). Fields never move or resize while someone types |
 | Footer | Columns fade up one after another; icons lift on hover |
 | Loading | Logo appears while a timecode counts up, then cuts to the page; 1.5 seconds at most, first visit only |
+
+Scrolling: on desktop, Lenis glides without feeling slow or floaty, and menu links reach their section in about 1 second with the heading clear of the menu. On iPhone, natural scrolling: no scroll-jacking or forced snapping. Anything off screen pauses, and nothing jumps as images load.
 
 Rules:
 

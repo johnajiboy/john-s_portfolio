@@ -46,7 +46,7 @@ Home, in order:
 4. More edits: filter pills (sliding aqua pill); desktop 3-column grid with the first card 2x2 and no holes, phones a snapping swipe row; cards wipe in from alternating sides with a playhead sweep, glide on filter change
 5. From raw footage to final cut: editing timeline, playhead lights up Story, Cut, Sound, Finish
 6. About: photo left in a rounded frame (max 380px, wipe on scroll), heading and three paragraphs right; photo above on phones. Text lights up word by word on scroll (`LightUpText.tsx`, opacity only)
-7. Contact: gradient card, Email John (prefilled) and Copy email, no form
+7. Contact (`ContactForm.tsx`): gradient card, heading and line left, form right (stacked on phones). Pills for "What do you need?"; name, need and message required, errors beside fields; Send on WhatsApp (wa.me with the CONTENT.md message) and Send by email (mailto, same message); nothing sent to a server, draft kept in sessionStorage; Copy email address link. Fields 16px and never move or resize while typing
 
 Footer on every page (`Footer.tsx` in the layout): logo and line, menu, and Email, YouTube, Instagram and LinkedIn icons; then the copyright with the current year.
 
@@ -62,6 +62,8 @@ Also a Work page with all 14 videos and the same filters. Keep the site hidden f
 - Moving rows stop when off screen and while hovered or touched
 - Opening: headline letter by letter, thumbnails switch by jump cut (first only with Reduce Motion); Selected work keeps the stacked scroll
 - Text and buttons must work before and without animation
+- Contact form plays like a timeline: heading wipes in, fields cut in once; a clip per field fills with aqua as it is completed and the playhead moves on; floating labels, glow and drawn underline on the active field; pills pop in and bounce when chosen; live chat bubble of the message; errors shake once; one light sweep over the send buttons when ready; on tap press, arrow flies off, bubble lifts, app opens within 0.4s; no "Sent"
+- Scrolling: desktop Lenis (lerp 0.12), menu links take about 1s and land headings clear of the menu; iPhone keeps native scrolling, no snapping or scroll-jacking. Avoid backdrop blur over moving content
 
 ## Security
 

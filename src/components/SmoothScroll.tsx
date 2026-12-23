@@ -17,7 +17,9 @@ export function SmoothScroll() {
 
     const start = () => {
       if (lenis) return;
-      lenis = new Lenis({ lerp: 0.1 });
+      // Glides without feeling floaty: a slightly quicker catch-up than the
+      // default, normal wheel speed, and touchpads keep their own momentum.
+      lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
