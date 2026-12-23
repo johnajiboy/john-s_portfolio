@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import photo from "../../public/images/john-photo.jpg";
-import { opening } from "@/lib/content";
+import { menu, opening } from "@/lib/content";
 import { scrollToSection } from "@/lib/scroll";
 import { LetterHeadline } from "./LetterHeadline";
 
@@ -24,7 +24,7 @@ export function Opening() {
       <div className="wipe-in relative mx-auto aspect-[742/902] w-full max-w-[22rem] overflow-hidden rounded-[var(--radius-card)] border border-cream/10 bg-panel shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] md:max-w-none">
         <Image
           src={photo}
-          alt={opening.name}
+          alt={menu.home}
           priority
           placeholder="blur"
           sizes="(min-width: 768px) 40vw, 22rem"
@@ -33,7 +33,6 @@ export function Opening() {
       </div>
 
       <div className="flex flex-col gap-5">
-        <p className="text-lg font-semibold text-aqua">{opening.name}</p>
         <LetterHeadline
           text={opening.headline}
           className="text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.9] font-extrabold tracking-[-0.055em]"

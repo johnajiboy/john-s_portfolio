@@ -14,7 +14,6 @@ export const menu = {
 };
 
 export const opening = {
-  name: "John Akinola",
   headline: "Video Editor.",
   line: "Brand, corporate and promotional edits.",
   tools: "Premiere Pro / After Effects / DaVinci Resolve",
@@ -85,10 +84,26 @@ export const contact = {
   copyButton: "Copy email",
   instagram: "https://www.instagram.com/johnolubiyi.mp4/",
   linkedin: "https://www.linkedin.com/in/limitlessjohn120",
+  youtube: "https://www.youtube.com/@johnolubiyi",
+  copied: "Copied",
   mail: {
     subject: "Video project",
     body: "Hi John,\n\nWhat I need:\nHow long it should be:\nWhen I need it:\nBudget:\n",
   },
+};
+
+export const footer = {
+  line: "Brand, corporate and promotional edits.",
+  menu: [
+    { label: "Home", href: "/", section: null },
+    { label: "Work", href: "/#work", section: "work" },
+    { label: "About", href: "/#about", section: "about" },
+    { label: "Hire me", href: "/#hire", section: "hire" },
+  ],
+  // Screen reader labels for the icon links.
+  icons: { email: "Email", youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn" },
+  // "© [current year] John Olubiyi Akinola. All rights reserved."
+  copyright: { symbol: "©", owner: "John Olubiyi Akinola. All rights reserved." },
 };
 
 export const seo = {

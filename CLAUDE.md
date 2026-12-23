@@ -45,6 +45,8 @@ Home, in order:
 6. About: text lights up word by word
 7. Contact: gradient card, Email John (prefilled) and Copy email, no form
 
+Footer on every page (`Footer.tsx` in the layout): logo and line, menu, and Email, YouTube, Instagram and LinkedIn icons; then the copyright with the current year.
+
 Also a Work page with all 14 videos and the same filters. Keep the site hidden from search until launch is approved.
 - `jumpcut.framer.website` is a reference for section order only; do not copy its design, wording or code
 - Logo: `public/brand/`. Photo of Akinola: `public/images/`. Use the files as supplied; do not redraw or edit them (the CSS crop and blend of the logo is allowed)

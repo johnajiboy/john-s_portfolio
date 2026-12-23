@@ -52,7 +52,9 @@ Home is one long scrolling page that follows the section flow of [Jumpcut](https
 | 4 | More edits | Filtered grid of the other videos |
 | 5 | From raw footage to final cut | Editing timeline with four steps: Story, Cut, Sound, Finish |
 | 6 | About | Heading and introduction |
-| 7 | Contact | Gradient card with Email John, Copy email and social links; no form |
+| 7 | Contact | Gradient card with Email John and Copy email; no form |
+
+Every page ends with a footer: logo and line, menu, and Email, YouTube, Instagram and LinkedIn icons, then the copyright with the current year.
 
 All wording comes from `CONTENT.md`.
 
@@ -81,7 +83,7 @@ All wording comes from `CONTENT.md`.
 
 - The Contact section of Home (`/#hire`), with no form
 - "Email John" opens a prefilled email; "Copy email" copies the address and confirms it
-- Instagram and LinkedIn links
+- Email, YouTube, Instagram and LinkedIn are icons in the footer
 
 ## Admin page
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Glows } from "@/components/Glows";
+import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { Playhead } from "@/components/Playhead";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <SmoothScroll />
         <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

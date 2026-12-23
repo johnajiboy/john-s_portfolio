@@ -11,7 +11,6 @@ Final wording for John Akinola's portfolio. Use it exactly as written, in this o
 
 ## Opening
 
-- Name: John Akinola
 - Headline: Video Editor.
 - Line: Brand, corporate and promotional edits.
 - Tools: Premiere Pro / After Effects / DaVinci Resolve
@@ -81,6 +80,14 @@ Let's talk.
 - Email: olubiyiakinola@gmail.com
 - Instagram: https://www.instagram.com/johnolubiyi.mp4/
 - LinkedIn: https://www.linkedin.com/in/limitlessjohn120
+- YouTube: https://www.youtube.com/@johnolubiyi
+
+## Footer
+
+- Logo and line: Brand, corporate and promotional edits.
+- Menu column: Home / Work / About / Hire me
+- Icons, no visible text: Email, YouTube, Instagram, LinkedIn (links as in Contact)
+- Bottom line: © [current year] John Olubiyi Akinola. All rights reserved.
 
 ## Email that opens from "Email John"
 
