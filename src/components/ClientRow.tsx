@@ -2,19 +2,15 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { clients, moreEdits, selectedWork, type Video } from "@/lib/content";
+import type { SiteContent, Video } from "@/lib/content";
 import { VideoModal } from "./VideoPlayer";
-
-const ALL: Video[] = [...selectedWork.videos, ...moreEdits.videos];
-const videoFor = (c: { name: string; id: string }): Video =>
-  ALL.find((v) => v.id === c.id) ?? { title: c.name, type: "", id: c.id };
 
 /**
  * Section 2: large client names drifting sideways under a still label, faster
- * while the page is scrolling. Each name opens that client's video. Stops off
+ * while the page is scrolling. A name opens that client's video when it has one. Stops off
  * screen, while hovered or touched, and while a name has keyboard focus.
  */
-export function ClientRow() {
+export function ClientRow({ clients }: { clients: SiteContent["clients"] }) {
   const row = useRef<HTMLDivElement>(null);
   const stops = useRef({ away: true, held: false, focus: false });
   const drift = useRef<gsap.core.Tween | null>(null);
@@ -61,15 +57,19 @@ export function ClientRow() {
       className="flex shrink-0 items-center motion-reduce:shrink motion-reduce:flex-wrap"
     >
       {clients.names.map((c) => (
-        <li key={c.id}>
-          <button
-            type="button"
-            tabIndex={copy ? -1 : undefined}
-            onClick={() => setOpen(videoFor(c))}
-            className="cr-name"
-          >
-            {c.name}
-          </button>
+        <li key={c.name}>
+          {c.video ? (
+            <button
+              type="button"
+              tabIndex={copy ? -1 : undefined}
+              onClick={() => setOpen(c.video)}
+              className="cr-name"
+            >
+              {c.name}
+            </button>
+          ) : (
+            <span className="cr-name">{c.name}</span>
+          )}
         </li>
       ))}
     </ul>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { contact, emailHref, whatsappHref, writeMessage, type Enquiry } from "@/lib/content";
+import { contact, mailtoHref, whatsappHref, writeMessage, type Enquiry, type SiteContent } from "@/lib/content";
 import { ButtonArrow, magnetic } from "./StartButton";
 import { CopyEmail } from "./CopyEmail";
 import { MaskHeading } from "./MaskHeading";
@@ -35,6 +35,7 @@ function Letter({ fields }: { fields: Enquiry }) {
   ];
   return (
     <div aria-hidden="true" className="cf-letter">
+      <p className="font-semibold text-cream">{contact.letterLabel}</p>
       <p>
         {before}
         <Blank value={fields.name} />
@@ -55,7 +56,7 @@ function Letter({ fields }: { fields: Enquiry }) {
 }
 
 /** Contact: heading, a ruled form that writes the message, and send buttons. */
-export function ContactForm() {
+export function ContactForm({ details }: { details: SiteContent["contact"] }) {
   const root = useRef<HTMLDivElement>(null);
   const [fields, setFields] = useState<Enquiry>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<Required, boolean>>>({});
@@ -91,7 +92,7 @@ export function ContactForm() {
       return;
     }
     const message = writeMessage(fields);
-    window.location.assign(via === "whatsapp" ? whatsappHref(message) : emailHref(message));
+    window.location.assign(via === "whatsapp" ? whatsappHref(details.whatsapp, message) : mailtoHref(details.email, message));
   };
 
   // Coming into view: the rules draw across one after another and each row fades up.
@@ -148,15 +149,15 @@ export function ContactForm() {
 
   return (
     <div ref={root}>
-      <MaskHeading id="hire-title" lines={contact.heading} className="mb-10 text-[clamp(3.4rem,12.5vw,18rem)] md:mb-20" />
+      <MaskHeading id="hire-title" lines={details.heading} className="mb-[var(--h2-gap)]" />
 
       <div className="grid gap-x-[6vw] gap-y-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <div className="contents lg:block">
-          <p className="max-w-[26rem] text-xl leading-snug text-balance md:text-2xl">{contact.line}</p>
+          <p className="max-w-[26rem] text-xl leading-snug text-balance md:text-2xl">{details.line}</p>
           {/* What the form writes (screen readers use the form itself). */}
           <div className="order-3 flex flex-col items-start gap-6 lg:mt-12">
             <Letter fields={fields} />
-            <CopyEmail />
+            <CopyEmail email={details.email} />
           </div>
         </div>
 

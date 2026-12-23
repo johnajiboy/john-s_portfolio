@@ -1,14 +1,12 @@
 "use client";
 
-import { useRef, useState, type FocusEvent } from "react";
+import { useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK, WIDE } from "@/lib/gsap";
 import { scrollToY } from "@/lib/scroll";
 import { selectedWork, type Video } from "@/lib/content";
 import { Letters } from "./Letters";
 import { MaskHeading } from "./MaskHeading";
 import { VideoModal, YouTubeThumb } from "./VideoPlayer";
-
-const projects = selectedWork.videos;
 
 /**
  * Section 3. Wide screens: the stage holds (CSS sticky) while scrolling runs a
@@ -17,7 +15,7 @@ const projects = selectedWork.videos;
  * Phones and upright tablets: a plain list, each frame growing as it scrolls
  * up. Reduce Motion: the list, still.
  */
-export function SelectedEdits() {
+export function SelectedEdits({ projects }: { projects: Video[] }) {
   const root = useRef<HTMLElement>(null);
   const panRef = useRef<ScrollTrigger | null>(null);
   const [playing, setPlaying] = useState<Video | null>(null);
@@ -77,7 +75,7 @@ export function SelectedEdits() {
       });
       return () => mm.revert();
     },
-    { scope: root },
+    { scope: root, dependencies: [projects.length], revertOnUpdate: true },
   );
 
   /** Keyboard focus runs the strip to that project, so it is never off screen. */
@@ -92,37 +90,39 @@ export function SelectedEdits() {
   };
 
   return (
-    <section id="work" ref={root} data-marker={selectedWork.heading} aria-labelledby="work-title" className="sw">
+    <section id="work" ref={root} data-marker={selectedWork.heading} aria-labelledby="work-title" className="sw" style={{ "--extra": projects.length - 3 } as CSSProperties}>
       <div className="sw-stage">
         <div className="sw-strip">
           <MaskHeading id="work-title" lines={selectedWork.heading.split(" ")} className="sw-heading" />
           <ul className="sw-list">
             {projects.map((p) => (
               <li key={p.id} className="sw-card">
-                <button
-                  type="button"
-                  onClick={() => setPlaying(p)}
-                  onFocus={reach}
-                  aria-label={`Play ${p.title}, ${p.type}`}
-                  className="group block w-full text-left"
-                >
-                  <span className="sw-frame">
-                    <span className="sw-image">
-                      <YouTubeThumb id={p.id} sizes="(min-width: 768px) 70vw, 100vw" />
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setPlaying(p)}
+                    onFocus={reach}
+                    aria-label={`Play ${p.title}, ${p.type}`}
+                    className="group block w-full text-left"
+                  >
+                    <span className="sw-frame">
+                      <span className="sw-image">
+                        <YouTubeThumb id={p.id} sizes="(min-width: 768px) 70vw, 100vw" />
+                      </span>
+                      <span aria-hidden="true" className="play-dot absolute top-1/2 left-1/2 -mt-8 -ml-8 size-16 md:-mt-10 md:-ml-10 md:size-20">
+                        <svg viewBox="0 0 10 10">
+                          <path d="M2 1l7 4-7 4z" />
+                        </svg>
+                      </span>
                     </span>
-                    <span aria-hidden="true" className="play-dot absolute top-1/2 left-1/2 -mt-8 -ml-8 size-16 md:-mt-10 md:-ml-10 md:size-20">
-                      <svg viewBox="0 0 10 10">
-                        <path d="M2 1l7 4-7 4z" />
-                      </svg>
+                    <span className="sw-caption">
+                      <span className="sw-name">
+                        <Letters text={p.title} />
+                      </span>
+                      <span className="text-muted">{p.type}</span>
                     </span>
-                  </span>
-                  <span className="sw-caption">
-                    <span className="sw-name">
-                      <Letters text={p.title} />
-                    </span>
-                    <span className="text-muted">{p.type}</span>
-                  </span>
-                </button>
+                  </button>
+                </h3>
               </li>
             ))}
           </ul>

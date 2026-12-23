@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { contact } from "@/lib/content";
 
 /** Copies the email address and confirms with "Copied" for two seconds. */
-export function CopyEmail() {
+export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -15,11 +15,11 @@ export function CopyEmail() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(contact.email);
+      await navigator.clipboard.writeText(email);
     } catch {
       // The clipboard API needs HTTPS; fall back for local network testing.
       const field = document.createElement("textarea");
-      field.value = contact.email;
+      field.value = email;
       field.setAttribute("readonly", "");
       field.style.cssText = "position:fixed;opacity:0";
       document.body.appendChild(field);

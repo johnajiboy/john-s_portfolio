@@ -6,7 +6,7 @@ import { useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "r
 import { FooterName } from "./FooterName";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/scroll";
-import { contact, footer, mailtoHref } from "@/lib/content";
+import { footer, mailtoHref, type SiteContent, type Video } from "@/lib/content";
 import { Logo } from "./Logo";
 
 const noop = () => () => {};
@@ -18,10 +18,9 @@ function useYear() {
 
 const icon = "size-6 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.7]";
 
-const ICONS: { key: keyof typeof footer.icons; href: string; svg: ReactNode }[] = [
+const ICONS: { key: keyof typeof footer.icons; svg: ReactNode }[] = [
   {
     key: "email",
-    href: mailtoHref,
     svg: (
       <svg viewBox="0 0 24 24" className={icon}>
         <rect x="3" y="5" width="18" height="14" rx="3" />
@@ -31,7 +30,6 @@ const ICONS: { key: keyof typeof footer.icons; href: string; svg: ReactNode }[] 
   },
   {
     key: "youtube",
-    href: contact.youtube,
     svg: (
       <svg viewBox="0 0 24 24" className={icon}>
         <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
@@ -41,7 +39,6 @@ const ICONS: { key: keyof typeof footer.icons; href: string; svg: ReactNode }[] 
   },
   {
     key: "instagram",
-    href: contact.instagram,
     svg: (
       <svg viewBox="0 0 24 24" className={icon}>
         <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
@@ -52,7 +49,6 @@ const ICONS: { key: keyof typeof footer.icons; href: string; svg: ReactNode }[] 
   },
   {
     key: "linkedin",
-    href: contact.linkedin,
     svg: (
       <svg viewBox="0 0 24 24" className={icon}>
         <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
@@ -62,7 +58,10 @@ const ICONS: { key: keyof typeof footer.icons; href: string; svg: ReactNode }[] 
   },
 ];
 
-export function Footer({ reel }: { reel: string | null }) {
+type Props = { reel: string | null; contact: SiteContent["contact"]; videos: Video[] };
+
+export function Footer({ reel, contact, videos }: Props) {
+  const href = { ...contact, email: mailtoHref(contact.email) };
   const root = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const year = useYear();
@@ -119,7 +118,7 @@ export function Footer({ reel }: { reel: string | null }) {
               {ICONS.map((i) => (
                 <li key={i.key}>
                   <a
-                    href={i.href}
+                    href={href[i.key]}
                     aria-label={footer.icons[i.key]}
                     {...(i.key === "email" ? {} : { target: "_blank", rel: "noreferrer" })}
                     className="grid size-11 place-items-center text-cream transition-colors hover:text-aqua md:size-12"
@@ -136,7 +135,7 @@ export function Footer({ reel }: { reel: string | null }) {
           {footer.copyright.symbol} {year ? `${year} ` : ""}
           {footer.copyright.owner}
         </p>
-        <FooterName reel={reel} />
+        <FooterName reel={reel} videos={videos} />
       </div>
     </footer>
   );

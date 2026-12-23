@@ -29,8 +29,8 @@ export function MaskHeading({ id, lines, className = "" }: { id: string; lines: 
   return (
     <h2 ref={ref} id={id} className={`display ${className}`}>
       <span className="sr-only">{lines.join(" ")}</span>
-      {lines.map((line) => (
-        <span key={line} className="block">
+      {lines.map((line, i) => (
+        <span key={i} className="block">
           <Letters text={line} />
         </span>
       ))}

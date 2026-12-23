@@ -79,7 +79,9 @@ Heading, on two lines:
 Got footage?
 Let's talk.
 
-Line: Tell me what you're making. Your message is written for you, ready to send.
+Line: Tell me about your project, then send it to me on WhatsApp or by email.
+
+Label above the message as it fills in: Your message
 
 Form fields:
 

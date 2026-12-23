@@ -2,9 +2,9 @@
 
 Updated 23 December 2026
 
-An animated, dark-themed portfolio that shows John Olubiyi Akinola's video editing and turns visitors into enquiries. Videos will be added and edited from a private admin page, without touching code.
+An animated, dark-themed portfolio that shows John Olubiyi Akinola's video editing and turns visitors into enquiries. Videos and text are edited from a private admin page, without touching code.
 
-All wording comes from `CONTENT.md`. If the two files disagree about text, `CONTENT.md` wins.
+All starting wording comes from `CONTENT.md`. If the two files disagree about text, `CONTENT.md` wins. Once the admin is connected, what is saved there is what the site shows.
 
 ## Status
 
@@ -15,7 +15,7 @@ All wording comes from `CONTENT.md`. If the two files disagree about text, `CONT
 | From raw footage to final cut | To build |
 | Work page | To build |
 | Page title and description from `CONTENT.md` | To build |
-| Admin page with YouTube links | To build |
+| Admin page with YouTube links | Built and tested against a local stand-in; waiting for a Supabase project (README, "Connect the admin") |
 | Video file uploads | To build |
 | Loading sequence and final polish | To build |
 
@@ -106,9 +106,9 @@ On every page, on the page background `#07131D`:
 
 - A thin line, then the logo, large menu links (Home, Work, About, Start your edit) and plain icons (Email, YouTube, Instagram, LinkedIn). Phones: logo and icons in one row, links under them
 - Small copyright line, with the year updating automatically
-- A giant solid "John" in extra-bold Inter across the full width closes the page. Screen readers read "John" once
+- A giant "John" in extra-bold Inter across the full width closes the page. Screen readers read "John" once
 
-Moving a mouse over the name clears the solid letters and plays John's edits inside them. The film sits behind a cover in the background colour with "John" cut out of it as an SVG shape (no background-clip on video). If `public/videos/footer-reel.mp4` exists it plays muted, looped and inline with no controls; until then the YouTube thumbnails fill the letters, cutting every 1.5 seconds and skipping dark ones. It loads only when the footer is near, and never on touch screens, where the name stays solid.
+John's edits always play inside the letters, on phones and computers, with no hover or tap needed. The film sits behind a cover in the background colour with "John" cut out of it as an SVG shape (no background-clip on video). If `public/videos/footer-reel.mp4` exists it plays muted, looped and inline with no controls; until then the YouTube thumbnails fill the letters, cutting every 1.5 seconds and skipping dark ones. It loads only when the footer is near and stops while off screen. Until a picture has loaded, the letters are solid cream.
 
 ## Design
 
@@ -145,7 +145,7 @@ The whole site moves like an editing timeline: scrolling plays it forward, and s
 | About | Photo is revealed by a wipe and drifts slightly on scroll; text lights up word by word on scroll |
 | Contact | Heading letters rise, lines draw across and rows fade up (once). An aqua line draws under the row in use. The letter beside the form has ruled blanks that fill in as the visitor types. Errors turn the line coral. Rows never move or resize while someone types |
 | Cursor | Desktop with a mouse: a small original video camera (cream body, aqua lens, blinking red light, lens tip is the click point) follows the mouse exactly and tilts as it moves; grows with an aqua lens glow over buttons and links; becomes a viewfinder with a play icon over videos; snaps with closing brackets on click; fades out when leaving the window. Normal cursor in form fields, over paragraphs, over YouTube players and on /admin; none on touch screens or with Reduce Motion |
-| Footer | The line draws across and details fade up; the solid letters of "John" rise one after another with the last of the scroll. Moving a mouse over the name plays the edits inside the letters. Reduce Motion: one still image inside the letters |
+| Footer | The line draws across and details fade up; the letters of "John" rise one after another with the last of the scroll, with the edits always playing inside them. Reduce Motion: one still image inside the letters |
 | Loading | Logo appears while a timecode counts up, then cuts to the page; 1.5 seconds at most, first visit only |
 
 Scrolling: on desktop, Lenis glides without feeling slow or floaty, and menu links reach their section in about 1 second with the heading clear of the menu. On iPhone, natural scrolling: no scroll-jacking or forced snapping. Anything off screen pauses, and nothing jumps as images load.
@@ -161,7 +161,16 @@ Rules:
 
 ## Admin page
 
-The admin lives at `/admin`, needs a login and works on a phone. It is not linked from the public site. There is no public sign-up: accounts are created by invitation only.
+The admin lives at `/admin`, needs a login and works on a phone. It is not linked from the public site. There is no public sign-up: accounts are created by invitation only, in the Supabase dashboard.
+
+It has three pages, Videos, Filters and Home text, in the same style as the contact form: flat background, thin ruled lines, large plain headings and pill buttons, with no boxes, gradients or glows.
+
+- **Order:** drag a row by its handle, or focus the handle and use the arrow keys. It saves at once.
+- **Selected work:** 1 to 6 videos. The opening and the film strip adjust to the number.
+- **Headline:** exactly two words. The size adjusts to their length.
+- **A filter that is removed:** its videos stay on the site, under All only.
+- **Leaving with unsaved changes:** the admin asks first.
+- **Passwords:** at least 12 characters. A reset link works once, in the browser that asked for it, and signs out every other device.
 
 ### Add a YouTube video
 
@@ -189,7 +198,7 @@ Files must be H.264 video with AAC audio, because iPhone HEVC recordings do not 
 | Videos | Add, edit, replace, drag to reorder, unpublish and delete |
 | Selected work | Choose which videos are featured, and their order |
 | Filters | Add, rename, reorder and remove |
-| Home text | Opening, client names, process, About and contact |
+| Home text | Opening, client names, About and contact. Process text joins when that section is built |
 | Photo and links | About photo, email address and social links |
 
 Acceptance rules:
@@ -219,12 +228,13 @@ Acceptance rules:
 
 | Table | Main fields |
 | --- | --- |
-| `videos` | title, type, filter_id, source (`youtube` or `upload`), youtube_id, video_key, cover_url, featured, featured_position, position, status, published_at |
-| `filters` | name, slug, position |
-| `clients` | name, position |
-| `process_steps` | title, description, position |
-| `site_content` | headline, line, tools, about_heading, about_text, photo_url, contact_heading, email, social_links |
+| `videos` | youtube_id, title, type, filter_id, featured, position, status, published_at |
+| `filters` | name, position |
+| `clients` | name, video_id, position |
+| `site_content` | One row: opening, client label, About, photo, contact wording, email, WhatsApp number and social links |
 | `admins` | user_id, name, created_at |
+
+Phase 4 adds the upload fields to `videos` (source, file and cover), and phase 2 adds the process steps. The tables, access rules and functions are in `supabase/schema.sql`. The About photo is kept in Supabase storage.
 
 ## Quality requirements
 
@@ -251,7 +261,7 @@ Acceptance rules:
 
 1. **Home, top half:** done. Menu, opening, client names, Selected work, More edits, contact card and footer.
 2. **Home, the rest:** process timeline, About text animation, Work page, page title and description.
-3. **Admin with YouTube:** login, videos and Home text. Done when a pasted link becomes a published video, and a signed-out visitor cannot open or use any admin feature.
+3. **Admin with YouTube:** built; still to be tried with a real Supabase project. Login, videos and Home text. Done when a pasted link becomes a published video, and a signed-out visitor cannot open or use any admin feature.
 4. **Video uploads:** done when a 500 MB MP4 uploads and plays on iPhone and Windows.
 5. **Polish and launch:** loading sequence, timing, Reduce Motion, speed and accessibility.
 

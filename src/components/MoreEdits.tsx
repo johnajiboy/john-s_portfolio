@@ -2,12 +2,12 @@
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { moreEdits, type Video } from "@/lib/content";
+import { moreEdits, type FilteredVideo, type Video } from "@/lib/content";
 import { MaskHeading } from "./MaskHeading";
 import { RevealWipe } from "./RevealWipe";
 import { VideoModal, YouTubeThumb } from "./VideoPlayer";
 
-type Filter = (typeof moreEdits.filters)[number];
+const ALL = moreEdits.filters[0];
 
 /**
  * Desktop grid spans (6-column grid): the first card is 2x2 "cards" wide and
@@ -23,13 +23,13 @@ function spanFor(i: number, n: number) {
 }
 
 /** Section 4: filtered grid (desktop) / swipe row (phones) of the other edits. */
-export function MoreEdits() {
+export function MoreEdits({ videos: every, filters: names }: { videos: FilteredVideo[]; filters: string[] }) {
   const listRef = useRef<HTMLUListElement>(null);
-  const [filter, setFilter] = useState<Filter>("All");
+  const [filter, setFilter] = useState(ALL);
   const [playing, setPlaying] = useState<Video | null>(null);
 
-  const videos = filter === "All" ? moreEdits.videos : moreEdits.videos.filter((v) => v.filter === filter);
-  const filters = moreEdits.filters.filter((f) => f === "All" || moreEdits.videos.some((v) => v.filter === f));
+  const videos = filter === ALL ? every : every.filter((v) => v.filter === filter);
+  const filters = [ALL, ...names.filter((f) => every.some((v) => v.filter === f))];
 
   // Phones: the centre card is full size and bright, its neighbours smaller and dimmer.
   useEffect(() => {
@@ -70,7 +70,7 @@ export function MoreEdits() {
     };
   }, [filter]);
 
-  const choose = (f: Filter) => {
+  const choose = (f: string) => {
     setFilter(f);
     listRef.current?.scrollTo({ left: 0 });
   };
@@ -78,8 +78,8 @@ export function MoreEdits() {
   return (
     <section id="more-edits" data-marker={moreEdits.heading} aria-labelledby="more-edits-title" className="container-full">
       <MotionConfig reducedMotion="user">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 md:mb-12">
-          <MaskHeading id="more-edits-title" lines={[moreEdits.heading]} className="text-[clamp(4rem,12.5vw,18rem)]" />
+        <div className="mb-[var(--h2-gap)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <MaskHeading id="more-edits-title" lines={[moreEdits.heading]} />
           <div
             role="group"
             aria-label={moreEdits.heading}
@@ -123,7 +123,7 @@ export function MoreEdits() {
                   transition={{ type: "spring", stiffness: 260, damping: 34, opacity: { duration: 0.25 } }}
                   className={`w-[82%] shrink-0 snap-center md:w-auto ${spanFor(i, videos.length)}`}
                 >
-                  <div className="me-focus h-full origin-center">
+                  <h3 className="me-focus h-full origin-center">
                     <button
                       type="button"
                       onClick={() => setPlaying(v)}
@@ -148,11 +148,11 @@ export function MoreEdits() {
                       <span
                         className={`flex flex-col gap-x-6 gap-y-0.5 pt-3.5 leading-snug md:pt-4 ${large ? "md:flex-row md:items-baseline md:justify-between" : ""}`}
                       >
-                        <span className={`font-bold tracking-[-0.02em] ${large ? "text-lg md:text-3xl" : "text-lg"}`}>{v.title}</span>
+                        <span className="me-name">{v.title}</span>
                         <span className="text-[0.9375rem] text-muted">{v.type}</span>
                       </span>
                     </button>
-                  </div>
+                  </h3>
                 </motion.li>
               );
             })}

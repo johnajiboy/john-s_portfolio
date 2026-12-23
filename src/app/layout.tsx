@@ -1,17 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { CameraCursor } from "@/components/CameraCursor";
-import { Nav } from "@/components/Nav";
-import { Playhead } from "@/components/Playhead";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
-import { existsSync } from "node:fs";
-import path from "node:path";
-
-// Plays inside the footer's giant name once the file is added.
-const FOOTER_REEL = "/videos/footer-reel.mp4";
-const hasFooterReel = existsSync(path.join(process.cwd(), "public", FOOTER_REEL));
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
@@ -38,12 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Playhead />
-        <Nav />
-        <SmoothScroll />
-        <main id="main" className="section-stack">{children}</main>
-        <Footer reel={hasFooterReel ? FOOTER_REEL : null} />
-        <CameraCursor />
+        {children}
       </body>
     </html>
   );

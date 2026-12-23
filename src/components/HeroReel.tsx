@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { selectedWork, type Video } from "@/lib/content";
+import type { Video } from "@/lib/content";
 import { VideoModal, YouTubeThumb } from "./VideoPlayer";
-
-// The last video opens and closes the scene: its still is the sharpest at full screen.
-const videos = [...selectedWork.videos.slice(-1), ...selectedWork.videos.slice(0, -1)];
 
 /**
  * Opening frame: the Selected work thumbnails, switching with a jump cut every
@@ -13,7 +10,10 @@ const videos = [...selectedWork.videos.slice(-1), ...selectedWork.videos.slice(0
  * plays the one showing. Reduce Motion shows only the first. Stops while off
  * screen or in a background tab.
  */
-export function HeroReel({ cut }: { cut: number | null }) {
+export function HeroReel({ shots, cut }: { shots: Video[]; cut: number | null }) {
+  // The last video opens and closes the scene: its still is the sharpest at full screen.
+  const videos = [...shots.slice(-1), ...shots.slice(0, -1)];
+  const count = videos.length;
   const ref = useRef<HTMLButtonElement>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState<Video | null>(null);
@@ -21,13 +21,13 @@ export function HeroReel({ cut }: { cut: number | null }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || scrubbed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || scrubbed || count < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer = 0;
     let visible = true;
     const run = () => {
       window.clearInterval(timer);
       if (visible && !document.hidden) {
-        timer = window.setInterval(() => setIndex((i) => (i + 1) % videos.length), 2500);
+        timer = window.setInterval(() => setIndex((i) => (i + 1) % count), 2500);
       }
     };
     const io = new IntersectionObserver(([e]) => {
@@ -41,9 +41,9 @@ export function HeroReel({ cut }: { cut: number | null }) {
       io.disconnect();
       document.removeEventListener("visibilitychange", run);
     };
-  }, [scrubbed]);
+  }, [scrubbed, count]);
 
-  const shown = cut ?? index;
+  const shown = (cut ?? index) % count;
   const current = videos[shown];
 
   return (

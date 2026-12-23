@@ -1,10 +1,31 @@
 /**
- * All site text, copied word for word from CONTENT.md. Change wording there
- * first, then here. Nothing on the site should be written anywhere else.
+ * All site text, copied word for word from CONTENT.md. The parts an admin can
+ * change (`starting` at the end of this file) come from the database once it is
+ * connected; everything else is changed in CONTENT.md first, then here.
  */
 
+/** `id` is the YouTube id. */
 export type Video = { title: string; type: string; id: string };
 export type FilteredVideo = Video & { filter: string };
+
+/** Everything that can be changed from the admin page. */
+export type SiteContent = {
+  opening: { headline: string; line: string; description: string; tools: string };
+  clients: { label: string; names: { name: string; video: Video | null }[] };
+  selected: Video[];
+  more: FilteredVideo[];
+  filters: string[];
+  about: { heading: string; paragraphs: string[]; photo: { src: string; width: number; height: number } | null };
+  contact: {
+    heading: string[];
+    line: string;
+    email: string;
+    whatsapp: string; // digits only, with the country code
+    youtube: string;
+    instagram: string;
+    linkedin: string;
+  };
+};
 
 export const menu = {
   home: "John Akinola", // read out for the logo, not shown
@@ -85,7 +106,8 @@ export const about = {
 
 export const contact = {
   heading: ["Got footage?", "Let's talk."],
-  line: "Tell me what you're making. Your message is written for you, ready to send.",
+  line: "Tell me about your project, then send it to me on WhatsApp or by email.",
+  letterLabel: "Your message", // above the letter the form writes
   fields: {
     name: "Your name",
     need: "What do you need?",
@@ -99,7 +121,7 @@ export const contact = {
   emailButton: "Send by email",
   copyLink: "Copy email address",
   copied: "Copied",
-  whatsapp: "https://wa.me/447562926497",
+  whatsapp: "447562926497", // +44 7562 926497
   email: "olubiyiakinola@gmail.com",
   instagram: "https://www.instagram.com/johnolubiyi.mp4/",
   linkedin: "https://www.linkedin.com/in/limitlessjohn120",
@@ -139,9 +161,9 @@ export function writeMessage(f: Enquiry) {
     .join("\n\n");
 }
 
-export const whatsappHref = (text: string) => `${contact.whatsapp}?text=${encodeURIComponent(text)}`;
-export const emailHref = (text: string) =>
-  `mailto:${contact.email}?subject=${encodeURIComponent(contact.message.subject)}&body=${encodeURIComponent(text)}`;
+export const whatsappHref = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+export const mailtoHref = (email: string, text?: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(contact.message.subject)}${text ? `&body=${encodeURIComponent(text)}` : ""}`;
 
 export const footer = {
   // Giant name; John's edits play inside the letters.
@@ -163,6 +185,29 @@ export const seo = {
   description: "John Akinola is a video editor making brand, corporate and promotional edits.",
 };
 
-export const mailtoHref = `mailto:${contact.email}?subject=${encodeURIComponent(contact.message.subject)}`;
+const everyVideo: Video[] = [...selectedWork.videos, ...moreEdits.videos];
 
-export const youtubeUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+/**
+ * What the site shows until the database is connected, and what the database
+ * starts with (supabase/setup.sql is written from this by `npm run db:setup`).
+ */
+export const starting: SiteContent = {
+  opening: { headline: opening.headline, line: opening.line, description: opening.description, tools: opening.tools },
+  clients: {
+    label: clients.label,
+    names: clients.names.map((c) => ({ name: c.name, video: everyVideo.find((v) => v.id === c.id) ?? null })),
+  },
+  selected: selectedWork.videos,
+  more: moreEdits.videos,
+  filters: moreEdits.filters.filter((f) => f !== "All"),
+  about: { heading: about.heading, paragraphs: about.paragraphs, photo: null },
+  contact: {
+    heading: contact.heading,
+    line: contact.line,
+    email: contact.email,
+    whatsapp: contact.whatsapp,
+    youtube: contact.youtube,
+    instagram: contact.instagram,
+    linkedin: contact.linkedin,
+  },
+};

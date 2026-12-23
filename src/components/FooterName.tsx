@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { footer, moreEdits, selectedWork } from "@/lib/content";
+import { footer, type Video } from "@/lib/content";
 import { YouTubeThumb } from "./VideoPlayer";
 
 // Thumbnails too dark to read through the letters (average brightness under
 // 60 of 255 when measured): Teesside Karting, META x AEP, Playstack, Trust The Process.
 const DARK = new Set(["eaeRZyb3w98", "RiQ3UHXzP4I", "HmUzOaCy8eU", "dL0_FF3NuM4"]);
-const FILM = [...selectedWork.videos, ...moreEdits.videos].map((v) => v.id).filter((id) => !DARK.has(id));
 const CUT_MS = 1500;
 
 // "John" in Inter ExtraBold at 1000 units. Each letter has a fixed slot (its
@@ -24,9 +23,10 @@ const LETTERS = [
   { ch: "n", x: 1697, adv: 635 },
 ];
 
-function Word({ fill }: { fill: string }) {
+/** The word, black: what the mask cuts out of the cover. */
+function Word() {
   return (
-    <g fill={fill} fontSize="1000" fontWeight="800" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+    <g fill="black" fontSize="1000" fontWeight="800" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
       {LETTERS.map((l) => (
         <g key={l.ch} className="fj-letter">
           <text x={l.x} y={BASE} textLength={l.adv} lengthAdjust="spacingAndGlyphs">
@@ -39,24 +39,29 @@ function Word({ fill }: { fill: string }) {
 }
 
 /**
- * Giant "John" in solid type, rising with the last of the scroll. With a mouse
- * moving over it the solid letters clear and John's edits play inside them: a cover in
- * the page colour with the word cut out (an SVG mask) sits over the film.
+ * Giant "John" with John's edits always playing inside the letters, which rise
+ * with the last of the scroll. A cover in the page colour with the word cut out
+ * (an SVG mask) sits over the film. Until a picture has loaded, the letters are
+ * solid cream. Loads when the footer is near, stops while off screen.
  */
-export function FooterName({ reel }: { reel: string | null }) {
+export function FooterName({ reel, videos }: { reel: string | null; videos: Video[] }) {
+  const ids = videos.map((v) => v.id);
+  const bright = ids.filter((id) => !DARK.has(id));
+  const shots = bright.length ? bright : ids;
+  const count = shots.length;
   const box = useRef<HTMLDivElement>(null);
   const film = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
   const [still, setStill] = useState(false);
-  const [live, setLive] = useState(false);
-  const [frame, setFrame] = useState(0);
+  const [cuts, setCuts] = useState(0);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.from(".fj-solid .fj-letter", {
+        gsap.from(".fj-letter", {
           y: H,
           ease: "power2.out",
           stagger: 0.16,
@@ -68,31 +73,35 @@ export function FooterName({ reel }: { reel: string | null }) {
     { scope: box },
   );
 
-  // Only a mouse can play the film, so only then is it loaded, once the footer is near.
   useEffect(() => {
     const el = box.current;
-    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!el) return;
     setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const io = new IntersectionObserver(
+    const nearby = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         setNear(true);
-        io.disconnect();
+        nearby.disconnect();
       },
       { rootMargin: "600px 0px" },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    const inView = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    nearby.observe(el);
+    inView.observe(el);
+    return () => {
+      nearby.disconnect();
+      inView.disconnect();
+    };
   }, []);
 
-  const running = live && !still;
+  const running = near && onScreen && !still;
 
   // Hard cut to the next thumbnail every 1.5 seconds.
   useEffect(() => {
-    if (!running || reel) return;
-    const t = window.setInterval(() => setFrame((f) => (f + 1) % FILM.length), CUT_MS);
+    if (!running || reel || count < 2) return;
+    const t = window.setInterval(() => setCuts((c) => c + 1), CUT_MS);
     return () => window.clearInterval(t);
-  }, [running, reel]);
+  }, [running, reel, count]);
 
   useEffect(() => {
     const v = video.current;
@@ -103,10 +112,7 @@ export function FooterName({ reel }: { reel: string | null }) {
 
   // The film drifts a little with the cursor.
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    // The mouse itself has to move: scrolling the name under it does not count.
-    if (e.pointerType !== "mouse" || !near || (!live && !e.movementX && !e.movementY)) return;
-    setLive(true);
-    if (still || !film.current) return;
+    if (e.pointerType !== "mouse" || still || !film.current) return;
     const r = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - r.left) / r.width - 0.5) * -2;
     const y = ((e.clientY - r.top) / r.height - 0.5) * -2;
@@ -115,20 +121,13 @@ export function FooterName({ reel }: { reel: string | null }) {
   };
 
   return (
-    <div
-      ref={box}
-      data-live={live || undefined}
-      onPointerLeave={() => setLive(false)}
-      onPointerMove={onMove}
-      className="fj relative w-full"
-      style={{ aspectRatio: `${W} / ${H}` }}
-    >
+    <div ref={box} onPointerMove={onMove} className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>
       <p className="sr-only">{footer.name}</p>
 
-      {near && (
-        <div aria-hidden="true" className="fj-screen absolute inset-0">
-          {/* Inset by a pixel so no edge peeks out around the cover. */}
-          <div className="absolute inset-px overflow-hidden bg-raised">
+      <div aria-hidden="true">
+        {/* Inset by a pixel so no edge peeks out around the cover. */}
+        <div className="absolute inset-px overflow-hidden bg-cream">
+          {near && (
             <div ref={film} className="fj-film absolute inset-0" data-running={running || undefined}>
               {reel && !still ? (
                 <video
@@ -142,38 +141,30 @@ export function FooterName({ reel }: { reel: string | null }) {
                   className="absolute inset-0 size-full object-cover"
                 />
               ) : (
-                (still ? FILM.slice(0, 1) : FILM).map((id, i) => (
+                // Only the pictures already shown and the next two are fetched.
+                shots.slice(0, still ? 1 : cuts + 3).map((id, i) => (
                   <div
                     key={id}
-                    className={`fj-frame absolute inset-0 ${i === frame ? "is-on" : ""}`}
+                    className={`fj-frame absolute inset-0 ${i === (still ? 0 : cuts % count) ? "is-on" : ""}`}
                     style={{ "--pan": i % 2 ? "-1" : "1" } as CSSProperties}
                   >
                     <YouTubeThumb id={id} sizes="100vw" />
                   </div>
                 ))
               )}
+              {/* Lightens the film a little so the name always reads. */}
+              <div className="absolute inset-0 bg-cream/15" />
             </div>
-            {/* Lightens the film a little so the name always reads. */}
-            <div className="absolute inset-0 bg-cream/15" />
-          </div>
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full">
-            <mask id="footer-name-cut" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-              <rect width={W} height={H} fill="white" />
-              <Word fill="black" />
-            </mask>
-            <rect width={W} height={H} fill="#07131D" mask="url(#footer-name-cut)" />
-          </svg>
+          )}
         </div>
-      )}
-
-      <svg
-        aria-hidden="true"
-        viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="none"
-        className="fj-solid absolute inset-0 size-full overflow-hidden"
-      >
-        <Word fill="var(--color-cream)" />
-      </svg>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full">
+          <mask id="footer-name-cut" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+            <rect width={W} height={H} fill="white" />
+            <Word />
+          </mask>
+          <rect width={W} height={H} fill="#07131D" mask="url(#footer-name-cut)" />
+        </svg>
+      </div>
     </div>
   );
 }

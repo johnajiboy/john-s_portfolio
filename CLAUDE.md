@@ -6,7 +6,7 @@ Animated, dark-themed portfolio for a video editor, with a private admin page.
 ## Stack
 
 - Next.js (App Router), TypeScript, Tailwind CSS, hosted on Vercel
-- Supabase: database, admin login, access rules
+- Supabase: database, admin login, access rules, About photo
 - Cloudflare R2: uploaded videos
 - GSAP with ScrollTrigger: scroll scenes
 - Motion for React: cards, filters, page changes
@@ -23,12 +23,13 @@ Animated, dark-themed portfolio for a video editor, with a private admin page.
 
 ## Design
 
-- Dark version of John's light design. All text comes from `CONTENT.md`, word for word, kept in `src/lib/content.ts`; hide any section with no text there
+- Dark version of John's light design. All starting text comes from `CONTENT.md`, word for word, kept in `src/lib/content.ts`; once Supabase is connected the site shows what the admin saved (`getSite()` in `src/lib/site.ts`), so sections take their content as props, never import it. Hide any section with no text
 - Background `#07131D`, cards `#10273A`, raised panels `#17364C`
 - Text `#F3F8F9`, secondary text `#A9C0CC`, accent and links `#9FE0EA`
 - Main button `#A9E3E8` with `#10273A` text: "Start your edit" (never "Hire me"), an aqua pill with an arrow in a dark circle (`StartButton.tsx`, `.btn-start`); arrow slides through, slight pull to the cursor and aqua glow on hover, presses in on tap; smaller in the menu, one line at 360px
 - No gradients anywhere on the page: contact, footer, cards and captions are flat; captions sit under pictures, not over them
 - Flat `#07131D` page background: no gradient or glows behind the page
+- Heading scale (`--h2`, `--h2-gap`, `--h3`, `--h3-small` in `globals.css`): h1 is the name in the opening; h2 is every section heading, one size and one gap below; h3 is every video title, large in Selected work and small on the cards. Never set a heading size on one section alone
 - Inter; oversized, tight, extra-bold headings (`.display`, `MaskHeading.tsx`) whose letters rise from behind a mask; floating dark menu; 16px rounded pictures; pill buttons
 - Logo: crop `jhn-logo.webp` to its emblem with CSS and blend out the black; never redraw it
 - Videos: YouTube thumbnails with a fallback size; play in a pop-up that loads YouTube only on click
@@ -46,13 +47,23 @@ Home, in order:
 4. More edits: heading left, filter pills right (sliding aqua pill); desktop 3-column grid with the first card 2x2 and no holes, phones a snapping swipe row; pictures wipe in as they arrive (`RevealWipe.tsx`), glide on filter change
 5. From raw footage to final cut: editing timeline, playhead lights up Story, Cut, Sound, Finish
 6. About: full-width heading, then photo left (wipes in, drifts slightly on scroll) and three large paragraphs right; photo above on phones. Text lights up word by word on scroll (`LightUpText.tsx`, opacity only)
-7. Contact (`ContactForm.tsx`): full-width heading, then the line and the letter the form writes on the left, a ruled form on the right (label left, answer right; stacked on phones). The letter has ruled blanks that fill in as the visitor types. Pills for "What do you need?"; name, need and message required, errors beside labels; Send on WhatsApp (wa.me with the CONTENT.md message) and Send by email (mailto, same message); nothing sent to a server, draft kept in sessionStorage; Copy email address link. Fields over 16px and rows never move or resize while typing
+7. Contact (`ContactForm.tsx`): full-width heading, then the line and the letter the form writes on the left, a ruled form on the right (label left, answer right; stacked on phones). The letter is labelled "Your message" and has ruled blanks that fill in as the visitor types. Pills for "What do you need?"; name, need and message required, errors beside labels; Send on WhatsApp (wa.me with the CONTENT.md message) and Send by email (mailto, same message); nothing sent to a server, draft kept in sessionStorage; Copy email address link. Fields over 16px and rows never move or resize while typing
 
-Footer on every page (`Footer.tsx` in the layout, flat `#07131D`): a thin line, then logo, large menu links and plain Email/YouTube/Instagram/LinkedIn icons, a small copyright line with the current year, and a full-width solid "John" (`FooterName.tsx`) closing the page. Its letters rise J-o-h-n with the last of the scroll. Moving a mouse over the name clears the solid letters and plays the edits inside them (`public/videos/footer-reel.mp4` if present, otherwise bright YouTube thumbnails cut every 1.5s); touch screens keep it solid and never load the film; Reduce Motion one still
+Footer on every page (`Footer.tsx` in the layout, flat `#07131D`): a thin line, then logo, large menu links and plain Email/YouTube/Instagram/LinkedIn icons, a small copyright line with the current year, and a full-width "John" (`FooterName.tsx`) closing the page. Its letters rise J-o-h-n with the last of the scroll. The edits always play inside the letters, on phones and computers, with no hover or tap needed (`public/videos/footer-reel.mp4` if present, otherwise bright YouTube thumbnails cut every 1.5s); loads when the footer is near, stops off screen, solid cream until a picture has loaded; Reduce Motion one still
 
 Also a Work page with all 14 videos and the same filters. Keep the site hidden from search until launch is approved.
 - `jumpcut.framer.website` is a reference for section order only; do not copy its design, wording or code
 - Logo: `public/brand/`. Photo of Akinola: `public/images/`. Use the files as supplied; do not redraw or edit them (a CSS crop and shield-shaped mask of the logo is allowed)
+
+## Admin
+
+- `/admin` (`src/app/admin`, `src/components/admin`): Videos, Filters, Home text, login and password reset. Same language as the contact form: flat, ruled rows (`.cf-row`), large plain headings, pills; no boxes, gradients or glows; errors in coral beside the field
+- Sign in, reset and new password (`(open)/layout.tsx`, `.ad-enter`): one calm form column in the middle of the page, no picture. Labels above ruled fields, Show button on passwords, full-width pill, message in the space above it so nothing moves
+- Without the two Supabase values the site uses `content.ts` and `/admin` says "Almost ready". Setup steps are in `README.md`
+- Every page calls `requireAdmin()` and every action calls `getAdmin()` first (`src/lib/admin.ts`); `src/proxy.ts` is only the first gate. The database rules check again
+- Actions return a `Result`, check everything on the server, and call `updateTag(SITE_TAG)` so changes show at once
+- Database: `supabase/schema.sql` is the source; `npm run db:setup` writes `setup.sql` (schema plus starting content). New tables need row level security and explicit grants
+- The public site must keep working with 1 to 6 Selected work videos, any number of More edits, longer headlines, and the database down
 
 ## Animation
 

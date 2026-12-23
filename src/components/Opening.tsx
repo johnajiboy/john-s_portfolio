@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type MouseEvent } from "react";
-import { opening } from "@/lib/content";
+import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { opening as fixed, type SiteContent, type Video } from "@/lib/content";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK, WIDE } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/scroll";
 import { HeroReel } from "./HeroReel";
@@ -12,7 +12,27 @@ import { LetterHeadline } from "./LetterHeadline";
 const RATIO = 16 / 9;
 
 /** Which shot the wide scene shows at a point in the scroll (null: the timer decides). */
-const cutAt = (p: number) => (p < 0.015 ? null : p < 0.18 ? 1 : p < 0.36 ? 2 : 0);
+const cutAt = (p: number, shots: number) =>
+  p < 0.015 ? null : p < 0.36 && shots > 1 ? 1 + Math.floor((p / 0.36) * (shots - 1)) : 0;
+
+// Width of each letter in the headline's type (Inter 800, tight), in hundredths of an em.
+const SMALL = [53, 58, 54, 58, 55, 35, 58, 58, 23, 23, 54, 23, 87, 58, 56, 58, 58, 36, 52, 33, 58, 56, 81, 54, 56, 53];
+const CAPITAL = [71, 61, 69, 67, 55, 53, 70, 69, 23, 53, 68, 51, 89, 71, 72, 60, 73, 61, 61, 62, 67, 71, 100, 71, 70, 62];
+const ems = (word: string) =>
+  Array.from(word.normalize("NFD").replace(/\p{M}/gu, "")).reduce(
+    (w, ch) => w + (SMALL[ch.charCodeAt(0) - 97] ?? CAPITAL[ch.charCodeAt(0) - 65] ?? 62) / 100,
+    0,
+  );
+
+/**
+ * Shrinks a headline that is longer than "John Akinola", which the sizes in
+ * globals.css are set for: 3.05em leaves room for the frame beside the first
+ * word, and 3.38em fills the width.
+ */
+const fitFor = (headline: string) => {
+  const [first = "", second = ""] = headline.split(" ");
+  return Math.max(1, ems(first) / 3.05, ems(second) / 3.38);
+};
 
 /**
  * Section 1. Wide screens: the headline fills the screen with the video frame set
@@ -21,7 +41,8 @@ const cutAt = (p: number) => (p < 0.015 ? null : p < 0.18 ? 1 : p < 0.36 ? 2 : 0
  * then the frame, which opens to the screen edges as it scrolls up. Reduce
  * Motion: the same layout, still.
  */
-export function Opening() {
+export function Opening({ opening, shots }: { opening: SiteContent["opening"]; shots: Video[] }) {
+  const count = shots.length;
   const root = useRef<HTMLElement>(null);
   const [cut, setCut] = useState<number | null>(null);
 
@@ -64,8 +85,8 @@ export function Opening() {
               end: "bottom bottom",
               scrub: true, // Lenis already smooths the scroll position
               invalidateOnRefresh: true,
-              onUpdate: (self) => setCut(cutAt(self.progress)),
-              onRefresh: (self) => setCut(cutAt(self.progress)),
+              onUpdate: (self) => setCut(cutAt(self.progress, count)),
+              onRefresh: (self) => setCut(cutAt(self.progress, count)),
             },
           })
           .fromTo(
@@ -130,7 +151,7 @@ export function Opening() {
 
       return () => mm.revert();
     },
-    { scope: root },
+    { scope: root, dependencies: [count], revertOnUpdate: true },
   );
 
   const go = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
@@ -140,7 +161,7 @@ export function Opening() {
   return (
     <section id="top" ref={root} data-marker="Opening" aria-label="Introduction" className="hero">
       <div className="hero-stage">
-        <div className="hero-grid">
+        <div className="hero-grid" style={{ "--fit": fitFor(opening.headline).toFixed(3) } as CSSProperties}>
           <LetterHeadline text={opening.headline} className="hero-title" />
           <p className="hero-copy hero-line">{opening.line}</p>
           <div className="hero-copy hero-foot">
@@ -150,13 +171,13 @@ export function Opening() {
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-3">
               <Link href="/#work" onClick={go("work")} className="btn btn-ghost min-h-12">
-                {opening.primary}
+                {fixed.primary}
               </Link>
-              <StartButton>{opening.secondary}</StartButton>
+              <StartButton>{fixed.secondary}</StartButton>
             </div>
           </div>
           <div className="hero-slot">
-            <HeroReel cut={cut} />
+            <HeroReel shots={shots} cut={cut} />
           </div>
         </div>
       </div>

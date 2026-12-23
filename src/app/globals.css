@@ -15,8 +15,19 @@
 }
 
 :root {
+  /* Heading scale. h1: the name (--h, in the opening). h2: every section heading.
+     h3: video titles, large in Selected work and small on the cards. */
+  --h2: max(min(14.5vw, 6rem), min(12.5vw, 18rem));
+  --h2-gap: 40px; /* under every section heading; 64px from 768px */
+  --h3: clamp(1.75rem, 3.2vw, 4rem);
+  --h3-small: 1.25rem;
   --nav-h: 5.75rem; /* menu (68px) plus 24px, so headings land clear of it */
   color-scheme: dark;
+}
+@media (min-width: 768px) {
+  :root {
+    --h2-gap: 64px;
+  }
 }
 
 html {
@@ -84,8 +95,9 @@ html.lenis body {
   }
 }
 
-/* Oversized headings, set like the opening. */
+/* Section headings (h2), set like the opening. One size everywhere. */
 .display {
+  font-size: var(--h2);
   font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.06em;
@@ -252,7 +264,8 @@ html.lenis body {
 
 /* Opening. --h is the headline size. Stacked (phones, upright tablets):
    "Akinola" (3.38em) fills the width. Wide: "Akinola" and the line beside it
-   do (4.5em), unless the window is short. The wide query is repeated in Opening.tsx. */
+   do (4.5em), unless the window is short. --fit is above 1 when an admin
+   writes a longer headline. The wide query is repeated in Opening.tsx. */
 .hero-stage {
   position: relative;
   overflow: clip;
@@ -260,7 +273,7 @@ html.lenis body {
 }
 .hero-grid {
   --pad: 20px;
-  --h: min((100cqw - 2 * var(--pad)) / 3.38, 34svh);
+  --h: min((100cqw - 2 * var(--pad)) / (3.38 * var(--fit, 1)), 34svh / var(--fit, 1));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   padding: calc(env(safe-area-inset-top) + 6.25rem) var(--pad) 0;
@@ -271,14 +284,19 @@ html.lenis body {
   font-weight: 800;
   letter-spacing: -0.06em;
 }
-/* Each word is its own mask, a little wider than the letters so none are cut. */
+/* Each word is its own mask, a little larger than the letters so none are cut
+   (g and y hang below the line). The margin takes the room back. */
 .hero-word {
   display: block;
   width: fit-content;
-  margin: 0 -0.05em;
-  padding: 0.03em 0.1em 0.03em 0.05em;
+  margin: 0 -0.05em -0.21em;
+  padding: 0.03em 0.1em 0.24em 0.05em;
   overflow: clip;
   white-space: nowrap;
+}
+/* Room for a tail above the second word. */
+.hero-word[data-tail]:not(:last-child) {
+  margin-bottom: -0.1em;
 }
 .hero-line {
   margin-top: 1.25rem;
@@ -376,7 +394,7 @@ html.lenis body {
     min-height: 100svh;
   }
   .hero-grid {
-    --h: min((100cqw - 2 * var(--pad)) / 4.5, (100svh - 285px) / 1.72);
+    --h: min((100cqw - 2 * var(--pad)) / (4.5 * var(--fit, 1)), (100svh - 285px) / 1.72);
     min-height: 100svh;
     grid-template-rows: auto 1fr;
     padding: 7rem var(--pad) 2.25rem;
@@ -451,7 +469,7 @@ html.lenis body {
 }
 @keyframes letter-in {
   from {
-    transform: translate3d(0, 115%, 0) rotate(8deg);
+    transform: translate3d(0, 145%, 0) rotate(8deg);
   }
 }
 
@@ -510,8 +528,7 @@ html.lenis body {
   padding-inline: 20px;
 }
 .sw-heading {
-  margin-bottom: 40px;
-  font-size: clamp(4.5rem, 23vw, 14rem);
+  margin-bottom: var(--h2-gap);
 }
 .sw-list {
   display: grid;
@@ -535,11 +552,20 @@ html.lenis body {
   gap: 0.375rem 2rem;
   padding-top: 1rem;
 }
-.sw-name {
-  font-size: clamp(1.75rem, 3.2vw, 4rem);
+/* Video titles (h3). */
+.sw-name,
+.me-name {
   font-weight: 800;
+}
+.sw-name {
+  font-size: var(--h3);
   line-height: 1;
   letter-spacing: -0.045em;
+}
+.me-name {
+  font-size: var(--h3-small);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 @media (min-width: 768px) {
   .sw-stage {
@@ -555,7 +581,7 @@ html.lenis body {
    tall as the strip is long, so it moves about as far as the page scrolls. */
 @media (min-width: 768px) and (min-height: 560px) and (min-aspect-ratio: 11/10) and (prefers-reduced-motion: no-preference) {
   .sw {
-    height: calc(100svh + 175vw);
+    height: calc(100svh + 165vw + var(--extra, 0) * 68vw); /* 3 videos, plus or minus */
     margin-top: -6rem; /* the stage has its own room above the heading */
     scroll-margin-top: 0;
   }
@@ -576,7 +602,7 @@ html.lenis body {
   .sw-heading {
     flex: none;
     margin: 0;
-    font-size: min(17.5vw, 38svh);
+    font-size: min(var(--h2), 38svh); /* two lines still fit a short window */
   }
   .sw-list {
     display: flex;
@@ -589,16 +615,16 @@ html.lenis body {
     flex: none;
     width: var(--w);
   }
-  .sw-card:nth-child(1) {
+  .sw-card:nth-child(odd) {
     --fh: min(58svh, 38vw);
   }
-  .sw-card:nth-child(2) {
+  .sw-card:nth-child(even):not(:last-child) {
     --fh: min(42svh, 28vw);
     align-self: flex-end;
     padding-bottom: 7svh;
   }
   /* Room after the last one, so the strip ends with it in the middle. */
-  .sw-card:nth-child(3) {
+  .sw-card:last-child {
     --fh: min(62svh, 41vw);
     margin-right: calc((100vw - var(--w)) / 2 - 32px);
   }
@@ -788,23 +814,9 @@ html.lenis body {
   width: 100%;
 }
 
-/* Footer name: solid letters that clear while a mouse is over them, showing the
-   film behind. Only the shown frame is visible (hard cuts); it zooms and pans
-   slowly. The whole film drifts with the cursor. */
-.fj-solid {
-  transition: opacity 0.45s;
-}
-.fj-screen {
-  visibility: hidden;
-  transition: visibility 0s 0.45s;
-}
-.fj[data-live] .fj-solid {
-  opacity: 0;
-}
-.fj[data-live] .fj-screen {
-  visibility: visible;
-  transition-delay: 0s;
-}
+/* Footer name: the film behind the cut-out letters. Only the shown frame is
+   visible (hard cuts); it zooms and pans slowly. The whole film drifts with the
+   cursor. */
 .fj-film {
   --fx: 0%;
   --fy: 0%;

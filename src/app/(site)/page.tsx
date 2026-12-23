@@ -6,24 +6,25 @@ import { ContactForm } from "@/components/ContactForm";
 import { AboutPhoto } from "@/components/AboutPhoto";
 import { LightUpText } from "@/components/LightUpText";
 import { MaskHeading } from "@/components/MaskHeading";
-import { about } from "@/lib/content";
+import { starting } from "@/lib/content";
+import { getSite } from "@/lib/site";
 
-export default function Home() {
+export default async function Home() {
+  const { opening, clients, selected, more, filters, about, contact } = await getSite();
+  // The opening frame always needs a video to show, even if none is in Selected work.
+  const shots = [selected, more.slice(0, 3), starting.selected].find((list) => list.length)!;
+
   return (
     <>
-      <Opening />
-      <ClientRow />
-      <SelectedEdits />
-      <MoreEdits />
+      <Opening opening={opening} shots={shots} />
+      {clients.names.length > 0 && <ClientRow clients={clients} />}
+      {selected.length > 0 && <SelectedEdits projects={selected} />}
+      {more.length > 0 && <MoreEdits videos={more} filters={filters} />}
 
       <section id="about" data-marker="About" aria-labelledby="about-title" className="container-full">
-        <MaskHeading
-          id="about-title"
-          lines={[about.heading]}
-          className="mb-10 text-[clamp(4rem,12.5vw,18rem)] md:mb-16"
-        />
+        <MaskHeading id="about-title" lines={[about.heading]} className="mb-[var(--h2-gap)]" />
         <div className="grid items-start gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-[6vw]">
-          <AboutPhoto />
+          <AboutPhoto photo={about.photo} />
           <LightUpText
             paragraphs={about.paragraphs}
             className="flex max-w-[52rem] flex-col gap-[1.1em] text-[clamp(1.25rem,2vw,2.25rem)] leading-[1.36] tracking-[-0.015em]"
@@ -32,7 +33,7 @@ export default function Home() {
       </section>
 
       <section id="hire" data-marker="Contact" aria-labelledby="hire-title" className="container-full">
-        <ContactForm />
+        <ContactForm details={contact} />
       </section>
     </>
   );
