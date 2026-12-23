@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Playhead />
         <Nav />
         <SmoothScroll />
-        <main id="main">{children}</main>
+        <main id="main" className="section-stack">{children}</main>
         <Footer />
       </body>
     </html>

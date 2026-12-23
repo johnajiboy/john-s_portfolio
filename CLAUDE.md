@@ -36,20 +36,23 @@ Animated, dark-themed portfolio for a video editor, with a private admin page.
 
 ## Sections
 
+Spacing: one container (`.container-site`: max-w-6xl, 20px sides on phones, 32px on desktop) for menu, sections, contact card and footer. 112px between sections on desktop, 72px on phones; heading to content 48px / 32px.
+
+
 Home, in order:
-1. Opening: photo in a rounded frame left (first on phones), text right
+1. Opening: text left; 16:9 rounded frame right cycling the 3 Selected work thumbnails (jump cut every 2.5s, click plays). Phones: text and buttons first, visible without scrolling
 2. Client names: moving row
 3. Selected work: stacked scroll scene with the 3 featured videos
 4. More edits: filtered grid
 5. From raw footage to final cut: editing timeline, playhead lights up Story, Cut, Sound, Finish
-6. About: text lights up word by word
+6. About: photo left in a rounded frame (max 380px, wipe on scroll), text right; photo above on phones. Text lights up word by word
 7. Contact: gradient card, Email John (prefilled) and Copy email, no form
 
 Footer on every page (`Footer.tsx` in the layout): logo and line, menu, and Email, YouTube, Instagram and LinkedIn icons; then the copyright with the current year.
 
 Also a Work page with all 14 videos and the same filters. Keep the site hidden from search until launch is approved.
 - `jumpcut.framer.website` is a reference for section order only; do not copy its design, wording or code
-- Logo: `public/brand/`. Photo of Akinola: `public/images/`. Use the files as supplied; do not redraw or edit them (the CSS crop and blend of the logo is allowed)
+- Logo: `public/brand/`. Photo of Akinola: `public/images/`. Use the files as supplied; do not redraw or edit them (a CSS crop and shield-shaped mask of the logo is allowed)
 
 ## Animation
 
@@ -57,7 +60,7 @@ Also a Work page with all 14 videos and the same filters. Keep the site hidden f
 - Clean up every GSAP animation when its component unmounts
 - Respect Reduce Motion, and stop moving rows when they are off screen
 - Moving rows stop when off screen and while hovered or touched
-- Opening: headline letter by letter, photo revealed by a wipe; Selected work keeps the stacked scroll
+- Opening: headline letter by letter, thumbnails switch by jump cut (first only with Reduce Motion); Selected work keeps the stacked scroll
 - Text and buttons must work before and without animation
 
 ## Security

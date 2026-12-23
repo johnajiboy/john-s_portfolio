@@ -55,6 +55,36 @@ html.lenis body {
   overflow: clip;
 }
 
+/* One shared container: menu, sections, contact card and footer line up. */
+.container-site {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+/* Space between sections, and from a heading to its content. */
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding-bottom: 72px;
+}
+.heading-gap {
+  margin-bottom: 32px;
+}
+@media (min-width: 768px) {
+  .container-site {
+    padding-inline: 32px;
+  }
+  .section-stack {
+    gap: 112px;
+    padding-bottom: 112px;
+  }
+  .heading-gap {
+    margin-bottom: 48px;
+  }
+}
+
 /* Buttons: fill with aqua on hover, press in on tap. */
 .btn {
   display: inline-flex;
@@ -121,6 +151,21 @@ html.lenis body {
   }
 }
 
+/* Wipe that waits until the element scrolls into view (set by RevealWipe). */
+[data-wipe="pending"] {
+  clip-path: inset(0 100% 0 0 round var(--radius-card));
+}
+[data-wipe="play"] {
+  animation: wipe-in 0.8s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+/* Opening frame: a quick jump cut between thumbnails. */
+@keyframes jump-cut {
+  from {
+    transform: scale(1.06);
+  }
+}
+
 /* Soft moving glows behind the page (transform only, no blur filter). */
 .glow {
   position: absolute;
@@ -155,6 +200,10 @@ html.lenis body {
   }
   .wipe-in {
     animation: fade-in 0.4s ease both;
+  }
+  [data-wipe] {
+    clip-path: none;
+    animation: none;
   }
   .glow,
   .marquee-track {

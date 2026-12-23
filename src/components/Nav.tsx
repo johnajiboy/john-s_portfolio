@@ -33,9 +33,10 @@ export function Nav() {
   return (
     <header
       data-site-nav
-      className="fixed inset-x-0 top-0 z-50 px-[max(0.75rem,env(safe-area-inset-left))] pt-[calc(env(safe-area-inset-top)+0.75rem)]"
+      className="fixed inset-x-0 top-0 z-50 pt-[calc(env(safe-area-inset-top)+0.75rem)]"
     >
-      <div className="mx-auto max-w-5xl rounded-[28px] border border-cream/10 bg-panel/55 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-saturate-150">
+      <div className="container-site">
+      <div className="rounded-[28px] border border-cream/10 bg-panel/55 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-saturate-150">
       <nav aria-label="Main" className="flex h-14 items-center justify-between gap-2 pr-2 pl-2 md:pl-3">
         <Link
           href="/"
@@ -109,6 +110,7 @@ export function Nav() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
       </div>
     </header>
   );

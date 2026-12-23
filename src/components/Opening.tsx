@@ -1,14 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { MouseEvent } from "react";
-import photo from "../../public/images/john-photo.jpg";
-import { menu, opening } from "@/lib/content";
+import { opening } from "@/lib/content";
 import { scrollToSection } from "@/lib/scroll";
+import { HeroReel } from "./HeroReel";
 import { LetterHeadline } from "./LetterHeadline";
 
-/** Section 1: photo in a rounded frame (wipe reveal), text beside it. */
+/** Section 1: text on the left, the Selected work reel on the right. Phones: text first. */
 export function Opening() {
   const go = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (scrollToSection(id)) e.preventDefault();
@@ -19,25 +18,14 @@ export function Opening() {
       id="top"
       data-marker="Opening"
       aria-label="Introduction"
-      className="mx-auto grid min-h-svh max-w-6xl items-center gap-8 px-5 pt-[calc(env(safe-area-inset-top)+6.5rem)] pb-14 md:grid-cols-[5fr_6fr] md:gap-14 md:px-8 md:pt-28"
+      className="container-site grid items-center gap-10 pt-[calc(env(safe-area-inset-top)+6.25rem)] md:min-h-[min(100svh,56rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12 md:pt-28"
     >
-      <div className="wipe-in relative mx-auto aspect-[742/902] w-full max-w-[22rem] overflow-hidden rounded-[var(--radius-card)] border border-cream/10 bg-panel shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] md:max-w-none">
-        <Image
-          src={photo}
-          alt={menu.home}
-          priority
-          placeholder="blur"
-          sizes="(min-width: 768px) 40vw, 22rem"
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4 md:gap-5">
         <LetterHeadline
           text={opening.headline}
           className="text-[clamp(2.25rem,7vw,5.25rem)] leading-[0.9] font-extrabold tracking-[-0.055em]"
         />
-        <p className="max-w-md text-xl leading-snug text-cream md:text-2xl">{opening.line}</p>
+        <p className="text-xl leading-snug text-cream md:whitespace-nowrap">{opening.line}</p>
         <p className="text-sm text-muted">{opening.tools}</p>
 
         <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -49,6 +37,8 @@ export function Opening() {
           </Link>
         </div>
       </div>
+
+      <HeroReel />
     </section>
   );
 }

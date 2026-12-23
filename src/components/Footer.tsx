@@ -93,7 +93,7 @@ export function Footer() {
   return (
     <footer ref={root} className="text-[0.95rem]">
       <div className="bg-panel">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3 md:gap-8 md:px-8 md:py-14">
+        <div className="container-site grid gap-10 py-12 md:grid-cols-3 md:gap-8 md:py-14">
           <div className="footer-col flex flex-col items-start gap-3">
             <Link href="/" onClick={go(null)} aria-label="Home" className="rounded-full">
               <Logo size={48} />
@@ -135,7 +135,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-cream/10 bg-ink">
-        <p className="mx-auto max-w-6xl px-5 pt-5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] text-sm text-muted md:px-8">
+        <p className="container-site pt-5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] text-sm text-muted">
           {footer.copyright.symbol} {year ? `${year} ` : ""}
           {footer.copyright.owner}
         </p>

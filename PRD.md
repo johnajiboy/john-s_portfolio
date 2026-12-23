@@ -46,13 +46,15 @@ Home is one long scrolling page that follows the section flow of [Jumpcut](https
 
 | Order | Section | What it shows |
 | --- | --- | --- |
-| 1 | Opening | Photo in a rounded frame beside name, headline, line, tools, See my work and Hire me |
+| 1 | Opening | Headline, line, tools, See my work and Hire me on the left; a 16:9 frame on the right cycling the Selected work thumbnails |
 | 2 | Client names | Moving row of client names |
 | 3 | Selected work | Three featured YouTube videos, stacked on scroll |
 | 4 | More edits | Filtered grid of the other videos |
 | 5 | From raw footage to final cut | Editing timeline with four steps: Story, Cut, Sound, Finish |
-| 6 | About | Heading and introduction |
+| 6 | About | Photo in a rounded frame beside the heading and introduction |
 | 7 | Contact | Gradient card with Email John and Copy email; no form |
+
+All content shares one container (max 6xl, 20px sides on phones, 32px on desktop), with 112px between sections on desktop and 72px on phones.
 
 Every page ends with a footer: logo and line, menu, and Email, YouTube, Instagram and LinkedIn icons, then the copyright with the current year.
 
@@ -159,12 +161,12 @@ Palette:
 
 | Section | Animation |
 | --- | --- |
-| Opening | Headline appears letter by letter; the photo is revealed by a wipe |
+| Opening | Headline appears letter by letter; the frame jump-cuts between thumbnails every 2.5 seconds |
 | Client names | Names drift sideways in a row |
 | Selected work | The section holds in place while projects stack over each other like layers on a timeline |
 | More edits | Cards glide to new positions when the filter changes |
 | From raw footage to final cut | A playhead moves on scroll and lights up Story, Cut, Sound and Finish |
-| About | Text lights up word by word on scroll |
+| About | The photo is revealed by a wipe; text lights up word by word on scroll |
 | Contact | Copy email confirms with a short message |
 | Work page | Cards glide to new positions when a filter changes, and preview silently on hover |
 

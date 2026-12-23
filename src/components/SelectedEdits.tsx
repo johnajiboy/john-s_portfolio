@@ -9,6 +9,8 @@ import { VideoModal, YouTubeThumb } from "./VideoPlayer";
 
 const projects = selectedWork.videos;
 const n = projects.length;
+/** Where the stack pins on desktop: just under the floating menu. */
+const STICK_TOP = 96;
 
 /**
  * Section 3. Desktop: the section holds (CSS sticky) while projects stack
@@ -45,8 +47,10 @@ export function SelectedEdits() {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: stackRef.current,
-            start: "top top",
-            end: "bottom bottom",
+            start: `top top+=${STICK_TOP}`,
+            // Ends when the pinned stage lets go (bottom of the stack area).
+            end: () => `bottom top+=${STICK_TOP + (el.querySelector<HTMLElement>(".edit-stage")?.offsetHeight ?? 0)}`,
+            invalidateOnRefresh: true,
             scrub: 0.5,
             onUpdate: (self) => {
               setActive(Math.min(n - 1, Math.round(self.progress * (n - 1))));
@@ -95,7 +99,7 @@ export function SelectedEdits() {
       aria-labelledby="work-title"
       className="relative"
     >
-      <header className="mx-auto max-w-6xl px-5 pt-24 pb-10 md:px-8 md:pt-32">
+      <header className="container-site heading-gap">
         <div id="work-title">
           <MaskHeading
             text={selectedWork.heading}
@@ -104,13 +108,11 @@ export function SelectedEdits() {
         </div>
       </header>
 
-      <div
-        ref={stackRef}
-        className="md:motion-safe:h-[calc(var(--n)*85svh)]"
-        style={{ "--n": n } as CSSProperties}
-      >
-        <div className="md:motion-safe:sticky md:motion-safe:top-0 md:motion-safe:flex md:motion-safe:h-svh md:motion-safe:items-center">
-          <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 md:px-8 md:motion-safe:grid-cols-[minmax(13rem,1fr)_3fr] md:motion-safe:items-center">
+      {/* Desktop: the stage pins under the menu while the spacer below it
+          scrolls past, so there is no empty space above or after the cards. */}
+      <div ref={stackRef} className="relative">
+        <div className="edit-stage md:motion-safe:sticky" style={{ top: STICK_TOP }}>
+          <div className="container-site grid gap-8 md:motion-safe:grid-cols-[minmax(13rem,1fr)_3fr] md:motion-safe:items-center">
             {/* Timeline track list (desktop scene only) */}
             <div className="hidden md:motion-safe:block" aria-hidden="true">
               <div className="mb-3 flex justify-end font-mono text-[0.65rem] tracking-widest">
@@ -139,7 +141,7 @@ export function SelectedEdits() {
             </div>
 
             {/* Card stack */}
-            <ul className="relative flex flex-col gap-6 md:motion-safe:mx-auto md:motion-safe:block md:motion-safe:aspect-video md:motion-safe:w-[min(100%,calc(68svh*16/9))]">
+            <ul className="relative flex flex-col gap-6 md:motion-safe:mx-auto md:motion-safe:block md:motion-safe:aspect-video md:motion-safe:w-[min(100%,calc(62svh*16/9))]">
               {projects.map((p, i) => (
                 <li
                   key={p.id}
@@ -164,8 +166,8 @@ export function SelectedEdits() {
                         </svg>
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-3 border-t border-cream/10 px-5 py-4 md:absolute md:inset-x-0 md:bottom-0 md:border-0 md:bg-gradient-to-t md:from-ink/95 md:to-transparent md:px-8 md:pt-16 md:pb-7">
-                      <span className="min-w-0 truncate text-base font-bold tracking-tight md:text-2xl">{p.title}</span>
+                    <div className="flex flex-col items-start gap-1.5 border-t border-cream/10 px-5 py-4 md:absolute md:flex-row md:items-center md:justify-between md:gap-3 md:inset-x-0 md:bottom-0 md:border-0 md:bg-gradient-to-t md:from-ink/95 md:to-transparent md:px-8 md:pt-16 md:pb-7">
+                      <span className="min-w-0 text-base leading-snug font-bold tracking-tight md:truncate md:text-2xl">{p.title}</span>
                       <span className="shrink-0 rounded-full bg-raised/80 px-3 py-1.5 text-xs text-muted backdrop-blur">{p.type}</span>
                     </div>
                   </button>
@@ -174,9 +176,10 @@ export function SelectedEdits() {
             </ul>
           </div>
         </div>
+        {/* Scroll distance for the stacking scene (desktop only). */}
+        <div aria-hidden="true" className="hidden md:motion-safe:block" style={{ height: `${(n - 1) * 70}svh` }} />
       </div>
 
-      <div className="h-16 md:h-24" />
       <VideoModal video={playing} onClose={() => setPlaying(null)} />
     </section>
   );
