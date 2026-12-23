@@ -1,12 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0f10;
-  --color-panel: #151b1d;
-  --color-cream: #f5ebd7;
-  --color-aqua: #5fe0d6;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-ink: #07131d;
+  --color-panel: #10273a;
+  --color-raised: #17364c;
+  --color-cream: #f3f8f9;
+  --color-muted: #a9c0cc;
+  --color-aqua: #9fe0ea;
+  --color-button: #a9e3e8;
+  --color-glow-aqua: #a9e3e8;
+  --color-glow-sand: #ffe9c6;
+  --color-glow-blue: #b5d3f0;
+  --color-glow-mint: #bfeed4;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-card: 36px;
 }
 
 :root {
@@ -19,8 +27,8 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* No body background: the glows sit between the page colour (html) and content. */
 body {
-  background: var(--color-ink);
   color: var(--color-cream);
   overflow-x: clip;
 }
@@ -70,8 +78,8 @@ html.lenis body {
   transform: scale(0.96);
 }
 .btn-primary {
-  background: var(--color-aqua);
-  color: var(--color-ink);
+  background: var(--color-button);
+  color: var(--color-panel);
 }
 .btn-primary:hover {
   background: var(--color-cream);
@@ -81,24 +89,9 @@ html.lenis body {
   color: var(--color-cream);
 }
 .btn-ghost:hover {
-  background: var(--color-aqua);
-  border-color: var(--color-aqua);
-  color: var(--color-ink);
-}
-
-/* Clearly marked gaps for content that has not been supplied yet. */
-.placeholder-tag {
-  display: inline-flex;
-  align-items: center;
-  border: 1px dashed color-mix(in srgb, #ffb347 80%, transparent);
-  color: #ffcf8a;
-  border-radius: 4px;
-  padding: 0.05rem 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  background: var(--color-button);
+  border-color: var(--color-button);
+  color: var(--color-panel);
 }
 
 /* Opening headline: letters rise in one by one. Pure CSS, so the text
@@ -115,44 +108,60 @@ html.lenis body {
   }
 }
 
-/* Placeholder video surface */
-.pv-drift {
-  background: linear-gradient(
-    100deg,
-    var(--color-panel) 0%,
-    var(--tone) 14%,
-    var(--color-panel) 30%,
-    var(--tone-2) 42%,
-    var(--color-panel) 50%,
-    var(--tone) 64%,
-    var(--color-panel) 80%,
-    var(--tone-2) 92%,
-    var(--color-panel) 100%
-  );
-  animation: pv-drift 14s linear infinite;
+/* Photo wipe reveal */
+.wipe-in {
+  animation: wipe-in 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.1s both;
+}
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 100% 0 0 round var(--radius-card));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-card));
+  }
+}
+
+/* Soft moving glows behind the page (transform only, no blur filter). */
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  will-change: transform;
+  animation: glow-drift var(--d, 26s) ease-in-out infinite alternate;
+}
+@keyframes glow-drift {
+  to {
+    transform: translate3d(var(--x, 8vw), var(--y, 6vh), 0) scale(1.15);
+  }
+}
+
+/* Moving row */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee[data-offscreen="true"] .marquee-track {
   animation-play-state: paused;
 }
-[data-playing="true"] .pv-drift {
-  animation-play-state: running;
-}
-@keyframes pv-drift {
+@keyframes marquee {
   to {
     transform: translate3d(-50%, 0, 0);
   }
 }
-.pv-stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 22px,
-    rgb(255 255 255 / 0.035) 22px 44px
-  );
+
+/* "Pause motion" stops every moving row and glow. */
+html[data-motion="paused"] .glow,
+html[data-motion="paused"] .marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .letter {
     animation: fade-in 0.4s ease both;
   }
-  .pv-drift {
+  .wipe-in {
+    animation: fade-in 0.4s ease both;
+  }
+  .glow,
+  .marquee-track {
     animation: none;
   }
 }

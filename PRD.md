@@ -33,9 +33,9 @@ Everything in the first column ships in version 1.
 
 ## Public site
 
-Every page has the same navigation: the logo on the left, then Home, Work, About and a highlighted Hire me button. It stays at the top while scrolling.
+Every page has the same floating, frosted navigation: the logo emblem and "John Akinola" on the left, then Work, About and a highlighted Hire me button. It stays at the top while scrolling.
 
-- **Logo and Home:** go to the top of the Home page
+- **Logo and name:** go to the top of the Home page
 - **Work:** opens the full Work page
 - **About and Hire me:** scroll smoothly to those sections on Home, from any page
 - **On phones:** the logo and Hire me stay visible, and the other links sit in a menu
@@ -46,22 +46,19 @@ Home is one long scrolling page that follows the section flow of [Jumpcut](https
 
 | Order | Section | What it shows |
 | --- | --- | --- |
-| 1 | Opening | Availability badge, headline, one-line description, View work button and social icons over the showreel |
-| 2 | Reel strip | Moving row of short, silent clips from recent edits |
-| 3 | Selected edits | Four to six featured projects with category labels, then See all work |
-| 4 | Short-form | Row of vertical videos that play on tap |
-| 5 | Thumbnails | Moving gallery of thumbnail designs |
-| 6 | About | Introduction, photo and editing tools, then Hire me |
-| 7 | Services | Numbered cards with a description and what is included, then Hire me |
-| 8 | Process | Five steps: brief, footage, edit, review, delivery |
-| 9 | FAQ | Questions that open to show the answer |
-| 10 | Hire me | Contact form beside the email address |
-| 11 | Footer | Logo, quick links, email and social links |
+| 1 | Opening | Photo in a rounded frame beside name, headline, line, tools, See my work, Hire me and Pause motion |
+| 2 | Client names | Moving row of client names |
+| 3 | Selected work | Three featured YouTube videos, stacked on scroll |
+| 4 | More edits | Filtered grid of the other videos |
+| 5 | From raw footage to final cut | Editing timeline with four steps: Story, Cut, Sound, Finish |
+| 6 | About | Heading and introduction |
+| 7 | Contact | Gradient card with Email John, Copy email and social links; no form |
+
+All wording comes from `CONTENT.md`.
 
 - Every section can be shown, hidden and reordered from the admin, except the opening, Hire me and footer
 - A section with no content is hidden automatically
-- The reel strip uses short uploaded clips, because a row of YouTube players would slow the page
-- A still image replaces the showreel if autoplay is blocked
+- Videos show YouTube thumbnails and play in a pop-up; YouTube loads only on click
 
 ### Work
 
@@ -75,18 +72,16 @@ Home is one long scrolling page that follows the section flow of [Jumpcut](https
 
 ### About
 
-- Section 6 of Home, with its own link at `/#about`
+- Section 6 of Home, with its own link at `/#about`; text from `CONTENT.md`
 - Photo, short introduction, editing tools and social links
 - Optional CV or showreel link
 - All text and images editable from the admin
 
 ### Hire me
 
-- Section 10 of Home, with these form fields: name, email, project type (from the Services list), deadline, budget range (optional), footage or reference link (optional), message
-- Clear error beside any field that needs fixing, with nothing typed being lost
-- Success message after sending, with the expected reply time
-- Email address and social links for people who prefer not to use the form
-- Short privacy note saying what is stored and why
+- The Contact section of Home (`/#hire`), with no form
+- "Email John" opens a prefilled email; "Copy email" copies the address and confirms it
+- Instagram and LinkedIn links
 
 ## Admin page
 
@@ -132,16 +127,21 @@ Acceptance rules:
 
 ## Design and animation
 
-The look is dark and cinematic, with the aqua and cream from Akinola’s thumbnails as accents. The whole site moves like an editing timeline: scrolling plays it forward, and sections change with cuts, wipes and zooms.
+The look is dark and cinematic, with deep navy surfaces, soft moving glows (aqua, sand, blue, mint) and pale aqua accents. The whole site moves like an editing timeline: scrolling plays it forward, and sections change with cuts, wipes and zooms.
 
-Proposed starting palette:
+Palette:
 
 | Use | Colour |
 | --- | --- |
-| Background | Near-black `#0B0F10` |
-| Cards and panels | Charcoal `#151B1D` |
-| Main text | Cream `#F5EBD7` |
-| Buttons, links and highlights | Aqua `#5FE0D6` |
+| Background | `#07131D` |
+| Cards | `#10273A` |
+| Raised panels | `#17364C` |
+| Main text | `#F3F8F9` |
+| Secondary text | `#A9C0CC` |
+| Accent and links | `#9FE0EA` |
+| Main button | `#A9E3E8` with `#10273A` text |
+| Contact card | Radial gradient, `#1D6A86` top right to `#10273A` |
+| Background glows | Aqua `#A9E3E8`, sand `#FFE9C6`, blue `#B5D3F0`, mint `#BFEED4` |
 
 ### Motion across the site
 
@@ -157,24 +157,20 @@ Proposed starting palette:
 
 | Section | Animation |
 | --- | --- |
-| Opening | Headline appears letter by letter over the showreel; on scroll, the showreel shrinks into a framed player |
-| Reel strip | Clips drift sideways, speed up with scrolling and can be dragged |
-| Selected edits | The section holds in place while projects stack over each other like layers on a timeline |
-| Short-form | Phone-shaped cards fan out from a pile, and the centre card plays silently |
-| Thumbnails | Two rows drift in opposite directions; cards tilt towards the cursor |
-| About | Introduction lights up word by word on scroll; the photo is revealed by a wipe; tool icons pop in one by one |
-| Services | Each card slides over the last, and its number rolls into place |
-| Process | A line draws itself down the page and lights up each step as it passes |
-| FAQ | Answers slide open and the plus sign turns into a minus |
-| Hire me | Fields rise in one by one; after sending, the button turns into a tick |
-| Footer | His name fills the width of the screen, letter by letter |
+| Opening | Headline appears letter by letter; the photo is revealed by a wipe |
+| Client names | Names drift sideways in a row |
+| Selected work | The section holds in place while projects stack over each other like layers on a timeline |
+| More edits | Cards glide to new positions when the filter changes |
+| From raw footage to final cut | A playhead moves on scroll and lights up Story, Cut, Sound and Finish |
+| About | Text lights up word by word on scroll |
+| Contact | Copy email confirms with a short message |
 | Work page | Cards glide to new positions when a filter changes, and preview silently on hover |
 
 ### Motion rules
 
 - Text and buttons are usable straight away; no animation blocks scrolling or tapping
 - Entrance animations play once and last no more than 0.8 seconds
-- Moving rows have a pause button and stop when off screen
+- "Pause motion" stops every moving row and glow and is remembered; moving rows also stop when off screen
 - Phones keep every section’s animation, with simpler versions of the stacked and dragged effects
 - If a device struggles, the heaviest effects switch off before the page slows down
 

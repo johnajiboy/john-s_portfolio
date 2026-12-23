@@ -1,0 +1,82 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import type { Video } from "@/lib/content";
+import { setScrollLocked } from "@/lib/scroll";
+
+/** YouTube thumbnail: full size first, then the smaller size YouTube always has. */
+export function YouTubeThumb({ id, sizes }: { id: string; sizes: string }) {
+  const [fallback, setFallback] = useState(false);
+  const src = `https://i.ytimg.com/vi/${id}/${fallback ? "hqdefault" : "maxresdefault"}.jpg`;
+  // A missing full-size thumbnail can come back as a tiny grey stand-in.
+  const onLoad = (e: SyntheticEvent<HTMLImageElement>) => {
+    if (!fallback && e.currentTarget.naturalWidth <= 120) setFallback(true);
+  };
+  return (
+    <Image
+      src={src}
+      alt=""
+      fill
+      unoptimized
+      sizes={sizes}
+      onLoad={onLoad}
+      onError={() => setFallback(true)}
+      className="object-cover"
+    />
+  );
+}
+
+/** Pop-up player. YouTube only loads once a video is opened. */
+export function VideoModal({ video, onClose }: { video: Video | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog || !video) return;
+    dialog.showModal();
+    setScrollLocked(true);
+    return () => {
+      setScrollLocked(false);
+      if (dialog.open) dialog.close();
+    };
+  }, [video]);
+
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      aria-label={video?.title}
+      className="m-auto w-[min(92vw,calc(80svh*16/9))] max-w-none overflow-visible bg-transparent p-0 text-cream backdrop:bg-ink/85 backdrop:backdrop-blur-sm open:animate-[fade-in_0.25s_ease]"
+    >
+      {video && (
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-4">
+            <p className="truncate text-sm">
+              <span className="font-semibold">{video.title}</span>
+              <span className="text-muted"> · {video.type}</span>
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close video"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-raised text-lg"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+          <div className="relative aspect-video overflow-hidden rounded-[24px] bg-black">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`}
+              title={video.title}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full"
+            />
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}

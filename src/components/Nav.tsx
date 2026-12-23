@@ -6,25 +6,16 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type MouseEvent } from "react";
 import { Logo } from "./Logo";
 import { scrollToSection } from "@/lib/scroll";
+import { menu } from "@/lib/content";
 
 const LINKS = [
-  { label: "Home", href: "/", section: null },
-  { label: "Work", href: "/work", section: undefined },
-  { label: "About", href: "/#about", section: "about" },
+  { label: menu.work, href: "/#work", section: "work" },
+  { label: menu.about, href: "/#about", section: "about" },
 ] as const;
 
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -33,30 +24,26 @@ export function Nav() {
   }, [open]);
 
   /** On Home, glide to the section; from other pages, the link loads /#id. */
-  const go = (section: string | null | undefined) => (e: MouseEvent<HTMLAnchorElement>) => {
+  const go = (section: string | null) => (e: MouseEvent<HTMLAnchorElement>) => {
     setOpen(false);
-    if (section === undefined || pathname !== "/") return;
+    if (pathname !== "/") return;
     if (scrollToSection(section)) e.preventDefault();
   };
 
   return (
     <header
       data-site-nav
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
-        scrolled || open ? "bg-ink/80 backdrop-blur-md" : "bg-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 px-[max(0.75rem,env(safe-area-inset-left))] pt-[calc(env(safe-area-inset-top)+0.75rem)]"
     >
-      <nav
-        aria-label="Main"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] md:px-8"
-      >
+      <div className="mx-auto max-w-5xl rounded-[28px] border border-cream/10 bg-panel/55 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-saturate-150">
+      <nav aria-label="Main" className="flex h-14 items-center justify-between gap-2 pr-2 pl-2 md:pl-3">
         <Link
           href="/"
           onClick={go(null)}
-          aria-label="John Olubiyi Akinola, home"
-          className="flex min-h-11 items-center rounded-md"
+          className="flex min-h-11 items-center gap-2.5 rounded-full pr-2 text-[0.95rem] font-semibold tracking-tight"
         >
           <Logo />
+          {menu.home}
         </Link>
 
         <div className="flex items-center gap-1 md:gap-2">
@@ -66,8 +53,7 @@ export function Nav() {
                 <Link
                   href={l.href}
                   onClick={go(l.section)}
-                  aria-current={l.href === pathname ? "page" : undefined}
-                  className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-cream/75 transition-colors hover:text-cream aria-[current=page]:text-cream"
+                  className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-muted transition-colors hover:text-cream"
                 >
                   {l.label}
                 </Link>
@@ -76,7 +62,7 @@ export function Nav() {
           </ul>
 
           <Link href="/#hire" onClick={go("hire")} className="btn btn-primary">
-            Hire me
+            {menu.hire}
           </Link>
 
           <button
@@ -107,7 +93,7 @@ export function Nav() {
             transition={{ duration: 0.2 }}
             className="border-t border-cream/10 md:hidden"
           >
-            <ul className="flex flex-col px-[max(1rem,env(safe-area-inset-left))] py-2">
+            <ul className="flex flex-col px-5 py-2">
               {LINKS.map((l) => (
                 <li key={l.label}>
                   <Link
@@ -123,6 +109,7 @@ export function Nav() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </header>
   );
 }

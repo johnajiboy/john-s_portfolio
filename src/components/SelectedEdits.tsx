@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useRef, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { gsap, ScrollTrigger, useGSAP, DESKTOP_MOTION } from "@/lib/gsap";
 import { scrollToY } from "@/lib/scroll";
-import { placeholderProjects as projects } from "@/lib/placeholder-projects";
+import { selectedWork, type Video } from "@/lib/content";
 import { MaskHeading } from "./MaskHeading";
-import { VideoSurface } from "./VideoSurface";
+import { VideoModal, YouTubeThumb } from "./VideoPlayer";
 
+const projects = selectedWork.videos;
 const n = projects.length;
 
 /**
@@ -19,6 +19,7 @@ export function SelectedEdits() {
   const root = useRef<HTMLElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
+  const [playing, setPlaying] = useState<Video | null>(null);
 
   useGSAP(
     () => {
@@ -88,23 +89,19 @@ export function SelectedEdits() {
 
   return (
     <section
-      id="selected-edits"
+      id="work"
       ref={root}
-      data-marker="Selected edits"
-      aria-labelledby="selected-edits-title"
-      className="relative bg-ink"
+      data-marker={selectedWork.heading}
+      aria-labelledby="work-title"
+      className="relative"
     >
-      <header className="mx-auto flex max-w-7xl flex-col gap-3 px-5 pt-24 pb-10 md:px-8 md:pt-32">
-        <p className="font-mono text-xs tracking-widest text-aqua">03 · SELECTED EDITS</p>
-        <div id="selected-edits-title">
+      <header className="mx-auto max-w-6xl px-5 pt-24 pb-10 md:px-8 md:pt-32">
+        <div id="work-title">
           <MaskHeading
-            text="Selected edits"
-            className="text-[clamp(2.25rem,6vw,5rem)] leading-none font-semibold tracking-[-0.03em]"
+            text={selectedWork.heading}
+            className="text-[clamp(2.5rem,7vw,5.5rem)] leading-none font-extrabold tracking-[-0.05em]"
           />
         </div>
-        <p className="text-sm text-cream/60">
-          Four to six featured projects. <span className="placeholder-tag">Placeholder projects</span>
-        </p>
       </header>
 
       <div
@@ -113,14 +110,13 @@ export function SelectedEdits() {
         style={{ "--n": n } as CSSProperties}
       >
         <div className="md:motion-safe:sticky md:motion-safe:top-0 md:motion-safe:flex md:motion-safe:h-svh md:motion-safe:items-center">
-          <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 md:px-8 md:motion-safe:grid-cols-[minmax(13rem,1fr)_3fr] md:motion-safe:items-center">
+          <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 md:px-8 md:motion-safe:grid-cols-[minmax(13rem,1fr)_3fr] md:motion-safe:items-center">
             {/* Timeline track list (desktop scene only) */}
             <div className="hidden md:motion-safe:block" aria-hidden="true">
-              <div className="mb-3 flex justify-between font-mono text-[0.65rem] tracking-widest text-cream/40">
-                <span>TIMELINE</span>
+              <div className="mb-3 flex justify-end font-mono text-[0.65rem] tracking-widest">
                 <span className="edit-timecode text-aqua">00:00:00:00</span>
               </div>
-              <div className="relative mb-4 h-6 border-b border-cream/15 bg-[repeating-linear-gradient(90deg,rgb(245_235_215/0.2)_0_1px,transparent_1px_12px)] bg-[length:100%_40%] bg-bottom bg-no-repeat">
+              <div className="relative mb-4 h-6 border-b border-cream/15 bg-[repeating-linear-gradient(90deg,rgb(243_248_249/0.2)_0_1px,transparent_1px_12px)] bg-[length:100%_40%] bg-bottom bg-no-repeat">
                 <div className="edit-playhead absolute inset-y-0 left-0 w-full">
                   <span className="absolute -top-1 bottom-0 left-0 w-0.5 -translate-x-1/2 bg-aqua shadow-[0_0_10px_var(--color-aqua)]" />
                 </div>
@@ -132,7 +128,7 @@ export function SelectedEdits() {
                       type="button"
                       tabIndex={-1}
                       onClick={() => seek(i)}
-                      className="edit-track group flex w-full items-center gap-3 rounded-md border border-cream/10 bg-panel/60 px-3 py-2 text-left text-xs text-cream/50 transition-colors data-[active]:border-aqua/60 data-[active]:bg-aqua/10 data-[active]:text-cream"
+                      className="edit-track group flex w-full items-center gap-3 rounded-full border border-cream/10 bg-panel/60 px-4 py-2 text-left text-xs text-muted transition-colors data-[active]:border-aqua/60 data-[active]:bg-aqua/10 data-[active]:text-cream"
                     >
                       <span className="font-mono text-cream/40 group-data-[active]:text-aqua">V{i + 1}</span>
                       <span className="truncate">{p.title}</span>
@@ -150,30 +146,29 @@ export function SelectedEdits() {
                   className="edit-card origin-top will-change-transform max-md:motion-safe:sticky max-md:motion-safe:top-[calc(5rem+env(safe-area-inset-top)+var(--i)*0.75rem)] md:motion-safe:absolute md:motion-safe:inset-0"
                   style={{ "--i": i, zIndex: i + 1 } as CSSProperties}
                 >
-                  <Link
-                    href="/work"
+                  <button
+                    type="button"
+                    onClick={() => setPlaying(p)}
                     onFocus={() => seek(i)}
-                    className="group relative block overflow-hidden rounded-2xl border border-cream/10 bg-panel shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.8)]"
+                    aria-label={`Play ${p.title}, ${p.type}`}
+                    className="group relative block w-full overflow-hidden rounded-[var(--radius-card)] border border-cream/10 bg-panel text-left shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.7)]"
                   >
                     <div className="relative aspect-video">
-                      {p.aspect === "9:16" ? (
-                        <div className="absolute inset-0 grid place-items-center bg-[#0e1314]">
-                          <VideoSurface label={`${p.title} (9:16)`} tone={i} className="h-full aspect-[9/16]" />
-                        </div>
-                      ) : (
-                        <VideoSurface label={`${p.title} (16:9)`} tone={i} className="absolute inset-0" />
-                      )}
-                    </div>
-                    <div className="flex items-center justify-between gap-3 border-t border-cream/10 px-4 py-3 md:absolute md:inset-x-0 md:bottom-0 md:border-0 md:bg-gradient-to-t md:from-ink/95 md:to-transparent md:px-6 md:pt-16 md:pb-5">
-                      <div className="flex min-w-0 items-baseline gap-3">
-                        <span className="font-mono text-xs text-aqua">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="truncate text-base font-medium md:text-xl">{p.title}</span>
-                      </div>
-                      <span className="shrink-0 rounded-full border border-cream/20 px-2.5 py-1 text-[0.7rem] text-cream/70">
-                        {p.category} <span className="text-[#ffcf8a]">(placeholder)</span>
+                      <YouTubeThumb id={p.id} sizes="(min-width: 768px) 70vw, 100vw" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-button/90 text-panel shadow-lg transition-transform duration-300 group-hover:scale-110 md:size-20"
+                      >
+                        <svg viewBox="0 0 10 10" className="ml-1 size-5 fill-current md:size-6">
+                          <path d="M2 1l7 4-7 4z" />
+                        </svg>
                       </span>
                     </div>
-                  </Link>
+                    <div className="flex items-center justify-between gap-3 border-t border-cream/10 px-5 py-4 md:absolute md:inset-x-0 md:bottom-0 md:border-0 md:bg-gradient-to-t md:from-ink/95 md:to-transparent md:px-8 md:pt-16 md:pb-7">
+                      <span className="min-w-0 truncate text-base font-bold tracking-tight md:text-2xl">{p.title}</span>
+                      <span className="shrink-0 rounded-full bg-raised/80 px-3 py-1.5 text-xs text-muted backdrop-blur">{p.type}</span>
+                    </div>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -181,11 +176,8 @@ export function SelectedEdits() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl justify-center px-5 py-16 md:px-8 md:py-24">
-        <Link href="/work" className="btn btn-ghost">
-          See all work <span aria-hidden="true">→</span>
-        </Link>
-      </div>
+      <div className="h-16 md:h-24" />
+      <VideoModal video={playing} onClose={() => setPlaying(null)} />
     </section>
   );
 }

@@ -1,134 +1,76 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import { gsap, useGSAP, DESKTOP_MOTION, MOBILE_MOTION } from "@/lib/gsap";
+import type { MouseEvent } from "react";
+import photo from "../../public/images/john-photo.jpg";
+import { opening } from "@/lib/content";
+import { setMotionPaused, useMotionPaused } from "@/lib/motion";
+import { scrollToSection } from "@/lib/scroll";
 import { LetterHeadline } from "./LetterHeadline";
-import { VideoSurface } from "./VideoSurface";
 
-/**
- * Section 1: availability badge, headline, description, View work and
- * socials over the showreel. On scroll the showreel shrinks into a framed
- * player. The scene uses CSS sticky (no GSAP pinning) so iPhone scrolling
- * stays native and smooth.
- */
+/** Section 1: photo in a rounded frame (wipe reveal), text beside it. */
 export function Opening() {
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      const scrub = () => ({
-        trigger: root.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.4,
-        invalidateOnRefresh: true,
-      });
-
-      // Desktop: the whole frame scales down into a rounded player.
-      mm.add(DESKTOP_MOTION, () => {
-        gsap
-          .timeline({ scrollTrigger: scrub(), defaults: { ease: "none" } })
-          .to(".opening-copy", { yPercent: -18, opacity: 0, duration: 0.45 }, 0)
-          .to(".opening-scrim", { opacity: 0, duration: 0.5 }, 0)
-          .to(".opening-frame", { scale: 0.72, borderRadius: 22, duration: 1 }, 0)
-          .fromTo(".opening-caption", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
-      });
-
-      // Phones: crop the tall frame down to a 16:9 player.
-      mm.add(MOBILE_MOTION, () => {
-        const insetY = () => {
-          const h = (window.innerWidth * 0.9 * 9) / 16;
-          return Math.max(0, ((1 - h / window.innerHeight) / 2) * 100);
-        };
-        gsap
-          .timeline({ scrollTrigger: scrub(), defaults: { ease: "none" } })
-          .to(".opening-copy", { yPercent: -12, opacity: 0, duration: 0.45 }, 0)
-          .to(".opening-scrim", { opacity: 0, duration: 0.5 }, 0)
-          .fromTo(
-            ".opening-frame",
-            { clipPath: "inset(0% 0% 0% 0% round 0px)" },
-            { clipPath: () => `inset(${insetY()}% 5% ${insetY()}% 5% round 14px)`, duration: 1 },
-            0,
-          )
-          .fromTo(".opening-caption", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
-      });
-
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
+  const paused = useMotionPaused();
+  const go = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (scrollToSection(id)) e.preventDefault();
+  };
 
   return (
     <section
       id="top"
-      ref={root}
       data-marker="Opening"
       aria-label="Introduction"
-      className="relative h-svh motion-safe:h-[200svh] max-md:motion-safe:h-[170svh]"
+      className="mx-auto grid min-h-svh max-w-6xl items-center gap-8 px-5 pt-[calc(env(safe-area-inset-top)+6.5rem)] pb-14 md:grid-cols-[5fr_6fr] md:gap-14 md:px-8 md:pt-28"
     >
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <div className="opening-frame absolute inset-0 origin-center overflow-hidden will-change-transform">
-          <VideoSurface
-            label="Showreel"
-            note="10 to 15 second silent clip, uploaded in the admin later"
-            animated
-            className="h-full w-full"
-          />
-          <div className="opening-scrim absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
+      <div className="wipe-in relative mx-auto aspect-[742/902] w-full max-w-[22rem] overflow-hidden rounded-[var(--radius-card)] border border-cream/10 bg-panel shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] md:max-w-none">
+        <Image
+          src={photo}
+          alt={opening.name}
+          priority
+          placeholder="blur"
+          sizes="(min-width: 768px) 40vw, 22rem"
+          className="h-full w-full object-cover"
+        />
+      </div>
+
+      <div className="flex flex-col gap-5">
+        <p className="text-lg font-semibold text-aqua">{opening.name}</p>
+        <LetterHeadline
+          text={opening.headline}
+          className="text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.9] font-extrabold tracking-[-0.055em]"
+        />
+        <p className="max-w-md text-xl leading-snug text-cream md:text-2xl">{opening.line}</p>
+        <p className="text-sm text-muted">{opening.tools}</p>
+
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <Link href="/#work" onClick={go("work")} className="btn btn-primary">
+            {opening.primary}
+          </Link>
+          <Link href="/#hire" onClick={go("hire")} className="btn btn-ghost">
+            {opening.secondary}
+          </Link>
         </div>
 
-        <div className="opening-copy relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end gap-5 px-[max(1.25rem,env(safe-area-inset-left))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1.5rem))] md:px-8 md:pb-16">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-cream/15 bg-ink/50 px-3 py-1.5 text-sm backdrop-blur">
-            <span className="relative flex size-2">
-              <span className="absolute inset-0 animate-ping rounded-full bg-aqua/60 motion-reduce:hidden" />
-              <span className="relative size-2 rounded-full bg-aqua" />
-            </span>
-            Availability badge
-            <span className="placeholder-tag">Placeholder</span>
-          </p>
-
-          <div className="flex flex-col gap-2">
-            <LetterHeadline
-              text="Headline goes here"
-              className="max-w-4xl text-[clamp(2.75rem,9vw,7.5rem)] leading-[0.92] font-semibold tracking-[-0.04em]"
-            />
-            <span className="placeholder-tag w-fit">Placeholder headline</span>
-          </div>
-
-          <p className="max-w-xl text-base text-cream/75 md:text-lg">
-            One-line description of Akinola&apos;s editing.{" "}
-            <span className="placeholder-tag">Placeholder</span>
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/work" className="btn btn-primary">
-              View work
-              <span aria-hidden="true">→</span>
-            </Link>
-            <ul aria-label="Social links (placeholders)" className="flex items-center gap-2">
-              {["Social 1", "Social 2", "Social 3"].map((s) => (
-                <li key={s}>
-                  <span
-                    aria-label={`${s}: placeholder, link not supplied yet`}
-                    role="img"
-                    className="grid size-11 place-items-center rounded-full border border-dashed border-[#ffb347]/70 font-mono text-[0.6rem] text-[#ffcf8a]"
-                  >
-                    ?
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <p
-          aria-hidden="true"
-          className="opening-caption absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-10 flex justify-center gap-3 font-mono text-xs tracking-widest text-cream/60 opacity-0 max-md:bottom-[18svh]"
+        <button
+          type="button"
+          aria-pressed={paused}
+          onClick={() => setMotionPaused(!paused)}
+          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-1 text-sm text-muted transition-colors hover:text-cream aria-pressed:text-aqua"
         >
-          <span className="text-aqua">●</span> SHOWREEL <span className="placeholder-tag">Placeholder</span>
-        </p>
+          <span aria-hidden="true" className="grid size-7 place-items-center rounded-full border border-current">
+            {paused ? (
+              <svg viewBox="0 0 10 10" className="size-2.5 fill-current">
+                <path d="M2 1l7 4-7 4z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 10 10" className="size-2.5 fill-current">
+                <path d="M2 1h2v8H2zM6 1h2v8H6z" />
+              </svg>
+            )}
+          </span>
+          {opening.pause}
+        </button>
       </div>
     </section>
   );

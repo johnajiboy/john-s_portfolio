@@ -39,6 +39,12 @@ export function scrollToSection(id: string | null) {
   return true;
 }
 
+/** Stops desktop smooth scrolling behind a pop-up. */
+export function setScrollLocked(locked: boolean) {
+  if (locked) lenis?.stop();
+  else lenis?.start();
+}
+
 /** Scrolls to an exact page position (used by the timeline layer list). */
 export function scrollToY(y: number) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

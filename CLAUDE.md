@@ -23,16 +23,39 @@ Animated, dark-themed portfolio for a video editor, with a private admin page.
 
 ## Design
 
-- Background `#0B0F10`, panels `#151B1D`, text cream `#F5EBD7`, accent aqua `#5FE0D6`
+- Dark version of John's light design. All text comes from `CONTENT.md`, word for word, kept in `src/lib/content.ts`; hide any section with no text there
+- Background `#07131D`, cards `#10273A`, raised panels `#17364C`
+- Text `#F3F8F9`, secondary text `#A9C0CC`, accent and links `#9FE0EA`
+- Main button `#A9E3E8` with `#10273A` text
+- Contact card: radial gradient, `#1D6A86` top right to `#10273A`
+- Soft moving glows behind the page: aqua `#A9E3E8`, sand `#FFE9C6`, blue `#B5D3F0`, mint `#BFEED4`; aqua and sand clearly visible
+- Inter; large, tight, bold headings; floating frosted dark menu; 36px rounded cards; pill buttons
+- Logo: crop `jhn-logo.webp` to its emblem with CSS and blend out the black; never redraw it
+- Videos: YouTube thumbnails with a fallback size; play in a pop-up that loads YouTube only on click
 - The site should feel like an editing timeline: cuts, wipes, zooms and a playhead
+
+## Sections
+
+Home, in order:
+1. Opening: photo in a rounded frame left (first on phones), text right
+2. Client names: moving row
+3. Selected work: stacked scroll scene with the 3 featured videos
+4. More edits: filtered grid
+5. From raw footage to final cut: editing timeline, playhead lights up Story, Cut, Sound, Finish
+6. About: text lights up word by word
+7. Contact: gradient card, Email John (prefilled) and Copy email, no form
+
+Also a Work page with all 14 videos and the same filters. Keep the site hidden from search until launch is approved.
 - `jumpcut.framer.website` is a reference for section order only; do not copy its design, wording or code
-- Logo: `public/brand/`. Photo of Akinola: `public/images/`. Use both as supplied; do not redraw or alter them
+- Logo: `public/brand/`. Photo of Akinola: `public/images/`. Use the files as supplied; do not redraw or edit them (the CSS crop and blend of the logo is allowed)
 
 ## Animation
 
 - Animate transform and opacity where possible, for smooth motion on iPhone
 - Clean up every GSAP animation when its component unmounts
 - Respect Reduce Motion, and stop moving rows when they are off screen
+- "Pause motion" stops every moving row and glow, and the choice is remembered
+- Opening: headline letter by letter, photo revealed by a wipe; Selected work keeps the stacked scroll
 - Text and buttons must work before and without animation
 
 ## Security
