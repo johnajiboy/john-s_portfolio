@@ -7,14 +7,15 @@ Final wording for John Akinola's portfolio. Use it exactly as written, in this o
 - John Akinola (goes to the top of Home)
 - Work
 - About
-- Hire me
+- Start your edit
 
 ## Opening
 
 - Headline: Video Editor.
-- Line: Brand, corporate and promotional edits.
+- Line: I turn raw footage into stories that inspire, educate and hold attention.
+- Description: Adverts, brand films, event highlights, logo animation and documentaries, for clients including Teesside Karting, FATE Foundation and the Lagos State Employment Trust Fund.
 - Tools: Premiere Pro / After Effects / DaVinci Resolve
-- Buttons: See my work / Hire me
+- Buttons: See my work / Start your edit
 
 ## Client names (moving row)
 
@@ -61,13 +62,13 @@ Filters: All / Commercial / Motion / Film / Music
 
 ## About
 
-Heading: Five years of telling stories through video.
+Heading: Hello, I'm John.
 
-I'm John, a video editor and documentary filmmaker. I make films that inspire, educate and hold attention.
+I'm a video editor and documentary filmmaker. My work is driven by a love for people, nature, adventure and purpose. I draw inspiration from David Attenborough, and I made a short nature documentary to celebrate his 99th birthday.
 
-I studied Mass Communication, then took a Master's in Producing for Film and TV.
+I studied Mass Communication, focusing on broadcast journalism, then took a Master's in Producing for Film and TV. I've spent five years telling stories through video, in Premiere Pro, After Effects, DaVinci Resolve, Audition, Final Cut and CapCut.
 
-I also work in Audition, Final Cut and CapCut.
+Away from the edit, I love a good adventure and a good film. The Godfather, Pride & Prejudice and The Lord of the Rings are favourites, and I'm a huge fan of Severance, Black Mirror, Brassic and The Office.
 
 ## Contact
 
@@ -76,7 +77,21 @@ Heading, on two lines:
 Got footage?
 Let's talk.
 
-- Buttons: Email John / Copy email
+Line: Tell me what you're making. Your message is written for you, ready to send.
+
+Form fields:
+
+- Your name
+- What do you need? Advert / Brand film / Event highlight / Logo animation / Documentary / Something else
+- When do you need it? (optional)
+- Link to your footage or an example (optional)
+- Tell me about it
+
+Buttons: Send on WhatsApp / Send by email
+
+Small link: Copy email address
+
+- WhatsApp number: +44 7562 926497 (link: https://wa.me/447562926497)
 - Email: olubiyiakinola@gmail.com
 - Instagram: https://www.instagram.com/johnolubiyi.mp4/
 - LinkedIn: https://www.linkedin.com/in/limitlessjohn120
@@ -85,22 +100,22 @@ Let's talk.
 ## Footer
 
 - Logo and line: Brand, corporate and promotional edits.
-- Menu column: Home / Work / About / Hire me
+- Menu column: Home / Work / About / Start your edit
 - Icons, no visible text: Email, YouTube, Instagram, LinkedIn (links as in Contact)
 - Bottom line: © [current year] John Olubiyi Akinola. All rights reserved.
 
-## Email that opens from "Email John"
+## Message the form writes
 
-To: olubiyiakinola@gmail.com
-Subject: Video project
+Used for WhatsApp and email. Leave out any line the visitor didn't fill in. Email subject: Video project
 
 ```
-Hi John,
+Hi John, I'm [name].
 
-What I need:
-How long it should be:
-When I need it:
-Budget:
+What I need: [choice]
+When I need it: [date]
+Link: [link]
+
+[message]
 ```
 
 ## For Google (not shown on the page)

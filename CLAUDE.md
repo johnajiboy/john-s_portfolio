@@ -26,7 +26,7 @@ Animated, dark-themed portfolio for a video editor, with a private admin page.
 - Dark version of John's light design. All text comes from `CONTENT.md`, word for word, kept in `src/lib/content.ts`; hide any section with no text there
 - Background `#07131D`, cards `#10273A`, raised panels `#17364C`
 - Text `#F3F8F9`, secondary text `#A9C0CC`, accent and links `#9FE0EA`
-- Main button `#A9E3E8` with `#10273A` text
+- Main button `#A9E3E8` with `#10273A` text: "Start your edit" (never "Hire me"), an aqua pill with an arrow in a dark circle (`StartButton.tsx`, `.btn-start`); arrow slides through, slight pull to the cursor and aqua glow on hover, presses in on tap; smaller in the menu, one line at 360px
 - Contact card: radial gradient, `#1D6A86` top right to `#10273A`
 - Soft moving glows behind the page: aqua `#A9E3E8`, sand `#FFE9C6`, blue `#B5D3F0`, mint `#BFEED4`; aqua and sand clearly visible
 - Inter; large, tight, bold headings; floating frosted dark menu; 36px rounded cards; pill buttons
@@ -40,12 +40,12 @@ Spacing: one container (`.container-site`: max-w-6xl, 20px sides on phones, 32px
 
 
 Home, in order:
-1. Opening: text left; 16:9 rounded frame right cycling the 3 Selected work thumbnails (jump cut every 2.5s, click plays). Phones: text and buttons first, visible without scrolling
+1. Opening: headline, line, smaller muted description, tools, buttons (text max about 34rem) left; 16:9 rounded frame right cycling the 3 Selected work thumbnails (jump cut every 2.5s, click plays). Phones: text and buttons first, visible without scrolling
 2. Client names: moving row
 3. Selected work: stacked scroll scene with the 3 featured videos
 4. More edits: filter pills (sliding aqua pill); desktop 3-column grid with the first card 2x2 and no holes, phones a snapping swipe row; cards wipe in from alternating sides with a playhead sweep, glide on filter change
 5. From raw footage to final cut: editing timeline, playhead lights up Story, Cut, Sound, Finish
-6. About: photo left in a rounded frame (max 380px, wipe on scroll), text right; photo above on phones. Text lights up word by word
+6. About: photo left in a rounded frame (max 380px, wipe on scroll), heading and three paragraphs right; photo above on phones. Text lights up word by word on scroll (`LightUpText.tsx`, opacity only)
 7. Contact: gradient card, Email John (prefilled) and Copy email, no form
 
 Footer on every page (`Footer.tsx` in the layout): logo and line, menu, and Email, YouTube, Instagram and LinkedIn icons; then the copyright with the current year.

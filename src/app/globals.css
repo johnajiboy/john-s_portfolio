@@ -124,6 +124,94 @@ html.lenis body {
   color: var(--color-panel);
 }
 
+/* Main button ("Start your edit" and the send buttons): aqua pill with an
+   arrow in a dark circle. Hover: arrow slides through, soft glow, slight
+   pull towards the cursor (--mx/--my, set by MagneticButton). Tap: presses in. */
+.btn-start {
+  --mx: 0px;
+  --my: 0px;
+  --press: 1;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 999px;
+  padding: 4px 4px 4px 1.25rem;
+  background: var(--color-button);
+  color: var(--color-panel);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transform: translate3d(var(--mx), var(--my), 0) scale(var(--press));
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-start::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 32px 2px rgb(169 227 232 / 0.55);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-start:active {
+  --press: 0.95;
+  transition-duration: 0.1s;
+}
+.btn-start-arrow {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-panel);
+  color: var(--color-button);
+}
+.btn-start-arrow svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.btn-start-arrow svg + svg {
+  transform: translate3d(-170%, 0, 0);
+}
+@media (hover: hover) {
+  .btn-start:hover::before {
+    opacity: 1;
+  }
+  .btn-start:hover .btn-start-arrow svg:first-child {
+    transform: translate3d(170%, 0, 0);
+  }
+  .btn-start:hover .btn-start-arrow svg + svg {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.btn-start:focus-visible::before {
+  opacity: 1;
+}
+.btn-start-sm {
+  min-height: 40px;
+  gap: 0.5rem;
+  padding-left: 0.875rem;
+  font-size: 0.8125rem;
+}
+.btn-start-sm .btn-start-arrow {
+  width: 32px;
+  height: 32px;
+}
+.btn-start-sm .btn-start-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
 /* Opening headline: letters rise in one by one. Pure CSS, so the text
    never waits for JavaScript. */
 .letter {
@@ -208,6 +296,13 @@ html.lenis body {
   .glow,
   .marquee-track {
     animation: none;
+  }
+  .btn-start,
+  .btn-start-arrow svg {
+    transition: none;
+  }
+  .btn-start-arrow svg + svg {
+    display: none;
   }
 }
 @keyframes fade-in {

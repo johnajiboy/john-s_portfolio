@@ -6,7 +6,8 @@ import { CopyEmail } from "@/components/CopyEmail";
 import Image from "next/image";
 import { RevealWipe } from "@/components/RevealWipe";
 import photo from "../../public/images/john-photo.jpg";
-import { about, contact, mailtoHref, menu } from "@/lib/content";
+import { about, contact, menu } from "@/lib/content";
+import { LightUpText } from "@/components/LightUpText";
 
 export default function Home() {
   return (
@@ -31,11 +32,10 @@ export default function Home() {
             <h2 id="about-title" className="heading-gap text-[clamp(2rem,4.5vw,3.75rem)] leading-[0.98] font-extrabold tracking-[-0.05em]">
               {about.heading}
             </h2>
-            <div className="flex flex-col gap-5 text-lg leading-relaxed text-muted md:text-xl">
-              {about.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
+            <LightUpText
+              paragraphs={about.paragraphs}
+              className="flex flex-col gap-5 text-lg leading-relaxed text-cream md:text-xl"
+            />
           </div>
         </div>
       </section>
@@ -47,12 +47,8 @@ export default function Home() {
             <br />
             {contact.heading[1]}
           </h2>
-          <div className="flex flex-wrap items-center gap-3">
-            <a href={mailtoHref} className="btn btn-primary">
-              {contact.emailButton}
-            </a>
-            <CopyEmail />
-          </div>
+          <p className="mb-6 max-w-[34rem] text-lg text-muted">{contact.line}</p>
+          <CopyEmail />
         </div>
       </section>
     </>

@@ -31,8 +31,15 @@ export function CopyEmail() {
   };
 
   return (
-    <button type="button" onClick={copy} className="btn btn-ghost min-w-[8.5rem]">
-      <span aria-live="polite">{copied ? contact.copied : contact.copyButton}</span>
+    <button
+      type="button"
+      onClick={copy}
+      className="inline-flex min-h-11 items-center gap-2 text-sm text-muted underline decoration-cream/30 underline-offset-4 transition-colors hover:text-aqua"
+    >
+      {contact.copyLink}
+      <span aria-live="polite" className={`text-aqua transition-opacity duration-300 ${copied ? "opacity-100" : "opacity-0"}`}>
+        {copied ? contact.copied : ""}
+      </span>
     </button>
   );
 }

@@ -10,15 +10,17 @@ export const menu = {
   home: "John Akinola",
   work: "Work",
   about: "About",
-  hire: "Hire me",
+  start: "Start your edit",
 };
 
 export const opening = {
   headline: "Video Editor.",
-  line: "Brand, corporate and promotional edits.",
+  line: "I turn raw footage into stories that inspire, educate and hold attention.",
+  description:
+    "Adverts, brand films, event highlights, logo animation and documentaries, for clients including Teesside Karting, FATE Foundation and the Lagos State Employment Trust Fund.",
   tools: "Premiere Pro / After Effects / DaVinci Resolve",
   primary: "See my work",
-  secondary: "Hire me",
+  secondary: "Start your edit",
 };
 
 export const clients = [
@@ -69,28 +71,73 @@ export const processSteps = {
 };
 
 export const about = {
-  heading: "Five years of telling stories through video.",
+  heading: "Hello, I'm John.",
   paragraphs: [
-    "I'm John, a video editor and documentary filmmaker. I make films that inspire, educate and hold attention.",
-    "I studied Mass Communication, then took a Master's in Producing for Film and TV.",
-    "I also work in Audition, Final Cut and CapCut.",
+    "I'm a video editor and documentary filmmaker. My work is driven by a love for people, nature, adventure and purpose. I draw inspiration from David Attenborough, and I made a short nature documentary to celebrate his 99th birthday.",
+    "I studied Mass Communication, focusing on broadcast journalism, then took a Master's in Producing for Film and TV. I've spent five years telling stories through video, in Premiere Pro, After Effects, DaVinci Resolve, Audition, Final Cut and CapCut.",
+    "Away from the edit, I love a good adventure and a good film. The Godfather, Pride & Prejudice and The Lord of the Rings are favourites, and I'm a huge fan of Severance, Black Mirror, Brassic and The Office.",
   ],
 };
 
 export const contact = {
   heading: ["Got footage?", "Let's talk."],
+  line: "Tell me what you're making. Your message is written for you, ready to send.",
+  fields: {
+    name: "Your name",
+    need: "What do you need?",
+    when: "When do you need it?",
+    link: "Link to your footage or an example",
+    message: "Tell me about it",
+    optional: "(optional)",
+  },
+  needs: ["Advert", "Brand film", "Event highlight", "Logo animation", "Documentary", "Something else"],
+  whatsappButton: "Send on WhatsApp",
+  emailButton: "Send by email",
+  copyLink: "Copy email address",
+  copied: "Copied",
+  whatsapp: "https://wa.me/447562926497",
   email: "olubiyiakinola@gmail.com",
-  emailButton: "Email John",
-  copyButton: "Copy email",
   instagram: "https://www.instagram.com/johnolubiyi.mp4/",
   linkedin: "https://www.linkedin.com/in/limitlessjohn120",
   youtube: "https://www.youtube.com/@johnolubiyi",
-  copied: "Copied",
-  mail: {
+  // "Message the form writes". Lines the visitor left empty are dropped.
+  message: {
     subject: "Video project",
-    body: "Hi John,\n\nWhat I need:\nHow long it should be:\nWhen I need it:\nBudget:\n",
+    greeting: (name: string) => `Hi John, I'm ${name}.`,
+    need: "What I need:",
+    when: "When I need it:",
+    link: "Link:",
+  },
+  // NOT IN CONTENT.md: error wording for the required fields. Replace once John supplies it.
+  errors: {
+    name: "Please add your name.",
+    need: "Please choose what you need.",
+    message: "Please tell me about it.",
   },
 };
+
+export type Enquiry = { name: string; need: string; when: string; link: string; message: string };
+
+/** Builds the message from CONTENT.md's template, leaving out empty lines. */
+export function writeMessage(f: Enquiry) {
+  const m = contact.message;
+  const details = [
+    f.need && `${m.need} ${f.need}`,
+    f.when.trim() && `${m.when} ${f.when.trim()}`,
+    f.link.trim() && `${m.link} ${f.link.trim()}`,
+  ].filter(Boolean);
+  return [
+    f.name.trim() ? m.greeting(f.name.trim()) : "",
+    details.join("\n"),
+    f.message.trim(),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+export const whatsappHref = (text: string) => `${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+export const emailHref = (text: string) =>
+  `mailto:${contact.email}?subject=${encodeURIComponent(contact.message.subject)}&body=${encodeURIComponent(text)}`;
 
 export const footer = {
   line: "Brand, corporate and promotional edits.",
@@ -98,7 +145,7 @@ export const footer = {
     { label: "Home", href: "/", section: null },
     { label: "Work", href: "/#work", section: "work" },
     { label: "About", href: "/#about", section: "about" },
-    { label: "Hire me", href: "/#hire", section: "hire" },
+    { label: "Start your edit", href: "/#hire", section: "hire" },
   ],
   // Screen reader labels for the icon links.
   icons: { email: "Email", youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn" },
@@ -111,6 +158,6 @@ export const seo = {
   description: "John Akinola is a video editor making brand, corporate and promotional edits.",
 };
 
-export const mailtoHref = `mailto:${contact.email}?subject=${encodeURIComponent(contact.mail.subject)}&body=${encodeURIComponent(contact.mail.body)}`;
+export const mailtoHref = `mailto:${contact.email}?subject=${encodeURIComponent(contact.message.subject)}`;
 
 export const youtubeUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;

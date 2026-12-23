@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type MouseEvent } from "react";
 import { Logo } from "./Logo";
+import { StartButton } from "./StartButton";
 import { scrollToSection } from "@/lib/scroll";
 import { menu } from "@/lib/content";
 
@@ -44,7 +45,8 @@ export function Nav() {
           className="flex min-h-11 items-center gap-2.5 rounded-full pr-2 text-[0.95rem] font-semibold tracking-tight"
         >
           <Logo />
-          {menu.home}
+          {/* On very narrow phones the name is read out but hidden, so the button fits on one line. */}
+          <span className="max-[400px]:sr-only">{menu.home}</span>
         </Link>
 
         <div className="flex items-center gap-1 md:gap-2">
@@ -62,9 +64,7 @@ export function Nav() {
             ))}
           </ul>
 
-          <Link href="/#hire" onClick={go("hire")} className="btn btn-primary">
-            {menu.hire}
-          </Link>
+          <StartButton small onNavigate={() => setOpen(false)} />
 
           <button
             type="button"
