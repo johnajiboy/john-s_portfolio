@@ -5,13 +5,17 @@ import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import type { Video } from "@/lib/content";
 import { setScrollLocked } from "@/lib/scroll";
 
-/** YouTube thumbnail: full size first, then the smaller size YouTube always has. */
+// Best first. YouTube always has the last one.
+const THUMB_SIZES = ["maxresdefault", "sddefault", "hqdefault"];
+
+/** YouTube thumbnail: full size first, then the next size down that exists. */
 export function YouTubeThumb({ id, sizes }: { id: string; sizes: string }) {
-  const [fallback, setFallback] = useState(false);
-  const src = `https://i.ytimg.com/vi/${id}/${fallback ? "hqdefault" : "maxresdefault"}.jpg`;
-  // A missing full-size thumbnail can come back as a tiny grey stand-in.
+  const [size, setSize] = useState(0);
+  const src = `https://i.ytimg.com/vi/${id}/${THUMB_SIZES[size]}.jpg`;
+  const next = () => setSize((s) => Math.min(s + 1, THUMB_SIZES.length - 1));
+  // A missing thumbnail can come back as a tiny grey stand-in.
   const onLoad = (e: SyntheticEvent<HTMLImageElement>) => {
-    if (!fallback && e.currentTarget.naturalWidth <= 120) setFallback(true);
+    if (e.currentTarget.naturalWidth <= 120) next();
   };
   return (
     <Image
@@ -21,7 +25,7 @@ export function YouTubeThumb({ id, sizes }: { id: string; sizes: string }) {
       unoptimized
       sizes={sizes}
       onLoad={onLoad}
-      onError={() => setFallback(true)}
+      onError={next}
       className="object-cover"
     />
   );

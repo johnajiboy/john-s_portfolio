@@ -28,7 +28,7 @@ Animated, dark-themed portfolio for a video editor, with a private admin page.
 - Text `#F3F8F9`, secondary text `#A9C0CC`, accent and links `#9FE0EA`
 - Main button `#A9E3E8` with `#10273A` text: "Start your edit" (never "Hire me"), an aqua pill with an arrow in a dark circle (`StartButton.tsx`, `.btn-start`); arrow slides through, slight pull to the cursor and aqua glow on hover, presses in on tap; smaller in the menu, one line at 360px
 - Contact card: radial gradient, `#1D6A86` top right to `#10273A`
-- Soft moving glows behind the page: aqua `#A9E3E8`, sand `#FFE9C6`, blue `#B5D3F0`, mint `#BFEED4`; aqua and sand clearly visible
+- Flat `#07131D` page background: no gradient or glows behind the page
 - Inter; large, tight, bold headings; floating frosted dark menu; 36px rounded cards; pill buttons
 - Logo: crop `jhn-logo.webp` to its emblem with CSS and blend out the black; never redraw it
 - Videos: YouTube thumbnails with a fallback size; play in a pop-up that loads YouTube only on click
@@ -36,11 +36,11 @@ Animated, dark-themed portfolio for a video editor, with a private admin page.
 
 ## Sections
 
-Spacing: one container (`.container-site`: max-w-6xl, 20px sides on phones, 32px on desktop) for menu, sections, contact card and footer. 112px between sections on desktop, 72px on phones; heading to content 48px / 32px.
+Spacing: one container (`.container-site`: max-w-6xl, 20px sides on phones, 32px on desktop) for menu, sections, contact card and footer; only the opening runs the full width. 112px between sections on desktop, 72px on phones; heading to content 48px / 32px.
 
 
 Home, in order:
-1. Opening: headline, line, smaller muted description, tools, buttons (text max about 34rem) left; 16:9 rounded frame right cycling the 3 Selected work thumbnails (jump cut every 2.5s, click plays). Phones: text and buttons first, visible without scrolling
+1. Opening (`Opening.tsx`, `HeroReel.tsx`, `.hero-*`): full-width headline, "Video" left and "Editor." right, 16:9 rounded frame beside "Video" cycling the 3 Selected work thumbnails (jump cut every 2.5s, click plays), line left of "Editor.", description, tools and buttons along the bottom. Phones and upright tablets: stacked, text and buttons first, visible without scrolling, then the frame
 2. Client names: moving row
 3. Selected work: stacked scroll scene with the 3 featured videos
 4. More edits: filter pills (sliding aqua pill); desktop 3-column grid with the first card 2x2 and no holes, phones a snapping swipe row; cards wipe in from alternating sides with a playhead sweep, glide on filter change
@@ -60,7 +60,7 @@ Also a Work page with all 14 videos and the same filters. Keep the site hidden f
 - Clean up every GSAP animation when its component unmounts
 - Respect Reduce Motion, and stop moving rows when they are off screen
 - Moving rows stop when off screen and while hovered or touched
-- Opening: headline letter by letter, thumbnails switch by jump cut (first only with Reduce Motion); Selected work keeps the stacked scroll
+- Opening: headline letters rise from behind a mask; on wide screens the stage holds (CSS sticky) while scroll parts the words, grows the frame to full screen (laid out full size, scaled down, transforms only) and picks the shot, ending on the sharpest still; stacked layout scrubs without holding; first thumbnail only with Reduce Motion. Selected work keeps the stacked scroll
 - Text and buttons must work before and without animation
 - Contact form plays like a timeline: heading wipes in, fields cut in once; a clip per field fills with aqua as it is completed and the playhead moves on; floating labels, glow and drawn underline on the active field; pills pop in and bounce when chosen; live chat bubble of the message; errors shake once; one light sweep over the send buttons when ready; on tap press, arrow flies off, bubble lifts, app opens within 0.4s; no "Sent"
 - Cursor (`CameraCursor.tsx`, in the layout): desktop mouse only, never touch or Reduce Motion; SVG camera whose lens tip is the click point, position set straight from the event (only tilt and size smoothed), grows over links, viewfinder over videos, snap on click; in the top layer above the video pop-up, never blocks clicks; normal cursor hidden only once it shows, and kept for fields, paragraphs, YouTube players and /admin

@@ -62,7 +62,7 @@ Home follows the general flow of [Jumpcut](https://jumpcut.framer.website/), a F
 
 | Order | Section | What it shows |
 | --- | --- | --- |
-| 1 | Opening | Headline, line, description, tools, See my work and Start your edit on the left (about 34rem wide, buttons visible without scrolling on an iPhone 13); a 16:9 frame on the right switching between the Selected work thumbnails |
+| 1 | Opening | Oversized headline across the full width with a 16:9 frame set into it, switching between the Selected work thumbnails; line beside the second word; description, tools, See my work and Start your edit along the bottom (buttons visible without scrolling on an iPhone 13) |
 | 2 | Client names | Moving row of client names |
 | 3 | Selected work | Three featured YouTube videos, stacked on scroll |
 | 4 | More edits | Filters and the other 11 videos: a grid with a large first card on desktop, a swipe row on phones |
@@ -113,7 +113,7 @@ The film sits behind a cover in the background colour with "John" cut out of it 
 
 ## Design
 
-The look is dark and cinematic: deep navy surfaces, soft moving glows and pale aqua accents.
+The look is dark and cinematic: flat deep navy surfaces and pale aqua accents, with no gradient or glow behind the page.
 
 | Use | Colour |
 | --- | --- |
@@ -125,11 +125,10 @@ The look is dark and cinematic: deep navy surfaces, soft moving glows and pale a
 | Accent and links | `#9FE0EA` |
 | Main button | `#A9E3E8` with `#10273A` text |
 | Contact card | Radial gradient, `#1D6A86` top right to `#10273A` |
-| Background glows | Aqua `#A9E3E8`, sand `#FFE9C6`, blue `#B5D3F0`, mint `#BFEED4` |
 
 - **Font:** Inter, with large, tight, bold headings
 - **Shapes:** 36px rounded cards and pill-shaped buttons
-- **Width:** one shared container for the menu, sections, contact card and footer; 20px sides on phones, 32px on desktop
+- **Width:** one shared container for the menu, sections, contact card and footer (the opening alone runs the full width); 20px sides on phones, 32px on desktop
 - **Space between sections:** 112px on desktop, 72px on phones
 - **Heading to content:** 48px on desktop, 32px on phones
 
@@ -140,7 +139,7 @@ The whole site moves like an editing timeline: scrolling plays it forward, and s
 | Where | Animation |
 | --- | --- |
 | Whole page | Aqua playhead line at the top tracks scrolling, with a marker for each section |
-| Opening | Headline appears letter by letter; the frame jump-cuts between thumbnails every 2.5 seconds |
+| Opening | Headline fills the first screen, one word per line, letters rising from behind a mask, with the 16:9 frame set beside "Video". Scrolling holds the stage, parts the two words, grows the frame to full screen and cuts through the three shots (GSAP ScrollTrigger on Lenis). Before scrolling the frame jump-cuts every 2.5 seconds. Phones and upright tablets: native scrolling, words part and the frame opens to the screen edges. Reduce Motion: the same layout, still |
 | Client names | Names drift sideways in a row |
 | Selected work | The section holds in place while videos stack over each other like timeline layers |
 | More edits | Cards wipe in from alternating sides with a playhead sweep, then glide to new places when the filter changes |
@@ -156,7 +155,7 @@ Scrolling: on desktop, Lenis glides without feeling slow or floaty, and menu lin
 Rules:
 
 - Text and buttons work straight away; no animation blocks scrolling or tapping
-- Entrance animations play once and last no more than 0.8 seconds
+- Entrance animations play once and last no more than 0.8 seconds (each headline letter, one after another)
 - Moving rows stop when off screen, and while hovered or touched
 - There is no Pause motion button
 - Visitors with Reduce Motion turned on see simple fades and no automatic movement

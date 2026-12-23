@@ -90,7 +90,7 @@ export function Footer({ reel }: { reel: string | null }) {
   return (
     <footer
       ref={root}
-      className="relative overflow-x-clip bg-ink pt-4 text-[0.9375rem] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-40 before:bg-gradient-to-b before:from-transparent before:to-ink"
+      className="relative overflow-x-clip bg-ink pt-4 text-[0.9375rem]"
     >
       <div className="container-site">
         <FooterName reel={reel} />
