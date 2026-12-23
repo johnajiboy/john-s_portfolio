@@ -92,20 +92,20 @@ export function Footer({ reel, contact, videos }: Props) {
       <div className="container-full pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-8">
         <span aria-hidden="true" className="footer-rule block h-px origin-left bg-cream/20" />
 
-        <div className="grid grid-cols-[1fr_auto] gap-x-8 gap-y-10 pt-8 pb-14 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-x-[6vw] md:pt-12 md:pb-16">
+        <div className="grid grid-cols-[1fr_auto] gap-x-8 gap-y-10 pt-8 pb-14 md:pt-12 md:pb-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-x-[6vw]">
           <Link href="/" onClick={go(null)} aria-label="Home" className="footer-item self-start justify-self-start">
             <Logo size={64} />
           </Link>
 
-          <div className="contents md:flex md:items-start md:justify-between md:gap-12">
-            <nav aria-label="Footer" className="order-3 col-span-2 md:order-none">
-              <ul className="flex flex-col md:grid md:grid-cols-[auto_auto] md:gap-x-16">
+          <div className="contents lg:flex lg:items-start lg:justify-between lg:gap-12">
+            <nav aria-label="Footer" className="order-3 col-span-2 lg:order-none">
+              <ul className="flex flex-col lg:grid lg:grid-cols-[auto_auto] lg:gap-x-10 xl:gap-x-16">
                 {footer.menu.map((l) => (
                   <li key={l.label} className="footer-item">
                     <Link
                       href={l.href}
                       onClick={go(l.section)}
-                      className="inline-flex min-h-11 items-center text-3xl leading-tight font-bold tracking-[-0.035em] transition-colors hover:text-aqua md:text-4xl"
+                      className="inline-flex min-h-11 items-center text-3xl leading-tight font-bold tracking-[-0.035em] whitespace-nowrap transition-colors hover:text-aqua xl:text-4xl"
                     >
                       {l.label}
                     </Link>

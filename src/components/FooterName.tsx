@@ -16,6 +16,7 @@ const CUT_MS = 1500;
 const W = 2276;
 const H = 744;
 const BASE = 734;
+const COVER = { x: -24, y: -24, width: W + 48, height: H + 48 };
 const LETTERS = [
   { ch: "J", x: -27, adv: 590 },
   { ch: "o", x: 523, adv: 619 },
@@ -125,7 +126,6 @@ export function FooterName({ reel, videos }: { reel: string | null; videos: Vide
       <p className="sr-only">{footer.name}</p>
 
       <div aria-hidden="true">
-        {/* Inset by a pixel so no edge peeks out around the cover. */}
         <div className="absolute inset-px overflow-hidden bg-cream">
           {near && (
             <div ref={film} className="fj-film absolute inset-0" data-running={running || undefined}>
@@ -157,12 +157,13 @@ export function FooterName({ reel, videos }: { reel: string | null; videos: Vide
             </div>
           )}
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full">
-          <mask id="footer-name-cut" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-            <rect width={W} height={H} fill="white" />
+        {/* The cover reaches past the film on every side, so its soft edge never lets a line of it through. */}
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
+          <mask id="footer-name-cut" maskUnits="userSpaceOnUse" {...COVER}>
+            <rect {...COVER} fill="white" />
             <Word />
           </mask>
-          <rect width={W} height={H} fill="#07131D" mask="url(#footer-name-cut)" />
+          <rect {...COVER} fill="#07131D" mask="url(#footer-name-cut)" />
         </svg>
       </div>
     </div>
