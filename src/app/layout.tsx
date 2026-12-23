@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Glows } from "@/components/Glows";
 import { Footer } from "@/components/Footer";
+import { CameraCursor } from "@/components/CameraCursor";
 import { Nav } from "@/components/Nav";
 import { Playhead } from "@/components/Playhead";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <main id="main" className="section-stack">{children}</main>
         <Footer reel={hasFooterReel ? FOOTER_REEL : null} />
+        <CameraCursor />
       </body>
     </html>
   );

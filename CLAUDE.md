@@ -63,6 +63,7 @@ Also a Work page with all 14 videos and the same filters. Keep the site hidden f
 - Opening: headline letter by letter, thumbnails switch by jump cut (first only with Reduce Motion); Selected work keeps the stacked scroll
 - Text and buttons must work before and without animation
 - Contact form plays like a timeline: heading wipes in, fields cut in once; a clip per field fills with aqua as it is completed and the playhead moves on; floating labels, glow and drawn underline on the active field; pills pop in and bounce when chosen; live chat bubble of the message; errors shake once; one light sweep over the send buttons when ready; on tap press, arrow flies off, bubble lifts, app opens within 0.4s; no "Sent"
+- Cursor (`CameraCursor.tsx`, in the layout): desktop mouse only, never touch or Reduce Motion; SVG camera whose lens tip is the click point, position set straight from the event (only tilt and size smoothed), grows over links, viewfinder over videos, snap on click; in the top layer above the video pop-up, never blocks clicks; normal cursor hidden only once it shows, and kept for fields, paragraphs, YouTube players and /admin
 - Scrolling: desktop Lenis (lerp 0.12), menu links take about 1s and land headings clear of the menu; iPhone keeps native scrolling, no snapping or scroll-jacking. Avoid backdrop blur over moving content
 
 ## Security

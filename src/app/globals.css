@@ -631,3 +631,148 @@ textarea.cf-input {
     transition: none;
   }
 }
+
+/* Camera cursor (desktop with a mouse only). The normal cursor is hidden only
+   once the camera is showing (html.cc-on), and comes back for typing, reading,
+   and YouTube players. */
+html.cc-on,
+html.cc-on * {
+  cursor: none !important;
+}
+html.cc-on :is(input:not([type="radio"]):not([type="checkbox"]), textarea, [contenteditable=""], [contenteditable="true"]),
+html.cc-on :is(p, p *) {
+  cursor: text !important;
+}
+html.cc-on select,
+html.cc-on iframe {
+  cursor: auto !important;
+}
+html.cc-on :is(a, button, label, summary, [role="button"]) :is(p, p *) {
+  cursor: none !important;
+}
+
+.cc {
+  position: fixed;
+  inset: auto;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+.cc[data-shown="true"]:not([data-mode="native"]) {
+  opacity: 1;
+}
+/* Only tilt and size are smoothed; the position never lags. */
+.cc-cam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transform: rotate(var(--tilt, 0deg)) scale(var(--s, 1));
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.15s;
+}
+.cc-cam svg {
+  transform-origin: 6px 6px;
+  overflow: visible;
+}
+.cc-glow {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(159 224 234 / 0.85), rgb(159 224 234 / 0));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cc-rec {
+  animation: cc-blink 1.8s steps(1) infinite;
+}
+@keyframes cc-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+.cc[data-mode="link"] .cc-cam {
+  --s: 1.2;
+}
+.cc[data-mode="link"] .cc-glow {
+  opacity: 1;
+}
+/* Over videos: a viewfinder with a play icon. */
+.cc-vf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.cc-bracket {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  transform-origin: 0 0;
+  transform: rotate(var(--r)) translate3d(-22px, -22px, 0);
+}
+.cc-bracket svg {
+  display: block;
+}
+.cc-play {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+}
+.cc[data-mode="video"] .cc-cam {
+  opacity: 0;
+  --s: 0.6;
+}
+.cc[data-mode="video"] .cc-vf {
+  opacity: 1;
+}
+.cc:not([data-mode="video"]) .cc-play {
+  opacity: 0;
+}
+/* Click: shutter snap, brackets close in for a moment. */
+.cc[data-snap="true"] .cc-cam svg {
+  animation: cc-shutter 0.24s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.cc[data-snap="true"] .cc-bracket {
+  animation: cc-close 0.32s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.cc[data-snap="true"]:not([data-mode="video"]) .cc-vf {
+  animation: cc-flash 0.32s ease-out;
+}
+@keyframes cc-shutter {
+  35% {
+    transform: scale(0.82);
+  }
+}
+@keyframes cc-close {
+  40% {
+    transform: rotate(var(--r)) translate3d(-13px, -13px, 0);
+  }
+}
+@keyframes cc-flash {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
