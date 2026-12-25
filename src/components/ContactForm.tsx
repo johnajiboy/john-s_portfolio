@@ -35,7 +35,8 @@ function Letter({ fields }: { fields: Enquiry }) {
   ];
   return (
     <div aria-hidden="true" className="cf-letter">
-      <p className="font-semibold text-cream">{contact.letterLabel}</p>
+      <p className="cf-letter-label">{contact.letterLabel}</p>
+      <div className="cf-bubble">
       <p>
         {before}
         <Blank value={fields.name} />
@@ -51,6 +52,7 @@ function Letter({ fields }: { fields: Enquiry }) {
       <p className="whitespace-pre-wrap">
         <Blank value={fields.message} wide />
       </p>
+      </div>
     </div>
   );
 }
@@ -104,6 +106,19 @@ export function ContactForm({ details }: { details: SiteContent["contact"] }) {
           .timeline({ scrollTrigger: { trigger: ".cf-form", start: "top 82%", once: true } })
           .from(".cf-rule", { scaleX: 0, duration: 0.8, ease: "expo.out", stagger: 0.07 }, 0)
           .from(".cf-rise", { opacity: 0, y: 24, duration: 0.7, ease: "power3.out", stagger: 0.07 }, 0.05);
+        gsap.from(".cf-bubble", {
+          scale: 0.6,
+          opacity: 0,
+          duration: 0.6,
+          ease: "back.out(1.5)",
+          scrollTrigger: { trigger: ".cf-bubble", start: "top 88%", once: true },
+        });
+        // The panel opens to the full width as it arrives.
+        gsap.fromTo(
+          ".hire-panel",
+          { scaleX: () => 1 - 64 / window.innerWidth },
+          { scaleX: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 35%", scrub: true, invalidateOnRefresh: true } },
+        );
       });
       return () => mm.revert();
     },
@@ -148,7 +163,8 @@ export function ContactForm({ details }: { details: SiteContent["contact"] }) {
   };
 
   return (
-    <div ref={root}>
+    <div ref={root} className="hire container-full">
+      <span aria-hidden="true" className="hire-panel" />
       <MaskHeading id="hire-title" lines={details.heading} className="mb-[var(--h2-gap)]" />
 
       <div className="grid gap-x-[6vw] gap-y-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">

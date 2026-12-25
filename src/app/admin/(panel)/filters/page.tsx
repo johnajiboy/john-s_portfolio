@@ -1,8 +1,17 @@
 import { saveFilters } from "@/app/admin/actions";
 import { ListForm } from "@/components/admin/ListForm";
+import { Loading } from "@/components/admin/Loading";
 import { requireAdmin } from "@/lib/admin";
 
-export default async function FiltersPage() {
+export default function FiltersPage() {
+  return (
+    <Loading>
+      <Filters />
+    </Loading>
+  );
+}
+
+async function Filters() {
   const { db } = await requireAdmin();
   const [filters, videos] = await Promise.all([
     db.from("filters").select("id, name").order("position"),

@@ -5,7 +5,7 @@ import { createContext, use, useCallback, useEffect, useState, type ReactNode } 
 type Note = { text: string; bad: boolean; at: number };
 const Context = createContext<(text: string, bad?: boolean) => void>(() => {});
 
-/** Says what just happened ("Published. Live now.") in one line at the bottom of the screen. */
+/** Says what just happened ("Published. Live now.") in one line at the top of the screen. */
 export const useNotice = () => use(Context);
 
 export function NoticeProvider({ children }: { children: ReactNode }) {
@@ -24,6 +24,10 @@ export function NoticeProvider({ children }: { children: ReactNode }) {
       <div role="status" className="ad-notice-area">
         {note && (
           <p key={note.at} className="ad-notice" data-bad={note.bad || undefined}>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d={note.bad ? "M12 7v6M12 16.500v.01" : "m7.500 12.500 3 3 6-6.500"} />
+            </svg>
             {note.text}
           </p>
         )}

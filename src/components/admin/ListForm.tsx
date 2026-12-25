@@ -82,6 +82,7 @@ export function ListForm({ items, save, one, videos }: Props) {
         submit();
       }}
     >
+      {!videos && <FilterPreview names={list.map((i) => i.name.trim()).filter(Boolean)} />}
       <fieldset disabled={busy}>
         <div ref={ul}>
           <Sortable label={`Every ${one}`} items={list} onChange={setList}>
@@ -139,22 +140,36 @@ export function ListForm({ items, save, one, videos }: Props) {
   );
 }
 
+/** The buttons as visitors will see them, changing while you type and drag. */
+function FilterPreview({ names }: { names: string[] }) {
+  return (
+    <div aria-hidden="true" className="seg ad-sample">
+      <div className="seg-track">
+        {["All", ...names].map((n, i) => (
+          <span key={`${n}-${i}`} className={`seg-item${i ? "" : " ad-sample-on"}`}>
+            {n}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Slides up from the bottom of the form as soon as something is unsaved, and away again once it is saved. */
 export function SaveBar({ changed, busy, error, onUndo }: { changed: boolean; busy: boolean; error?: string; onUndo: () => void }) {
   return (
-    <div className="ad-actions">
-      <button type="submit" disabled={!changed || busy} className="btn btn-primary min-h-12">
-        {busy ? "Saving…" : "Save"}
-      </button>
-      {changed && !busy && (
-        <button type="button" onClick={onUndo} className="ad-quiet">
-          Undo changes
-        </button>
-      )}
-      {error && (
-        <p role="alert" className="ad-form-error">
-          {error}
+    <div className="ad-dock">
+      <div inert={!changed} data-open={changed || undefined} className="ad-dock-bar">
+        <p className={error ? "ad-form-error" : ""} role={error ? "alert" : undefined}>
+          {error || "Not saved yet"}
         </p>
-      )}
+        <button type="button" disabled={busy} onClick={onUndo} className="ad-quiet">
+          Undo
+        </button>
+        <button type="submit" disabled={!changed || busy} className="btn btn-primary min-h-12">
+          {busy ? "Saving…" : "Save"}
+        </button>
+      </div>
     </div>
   );
 }

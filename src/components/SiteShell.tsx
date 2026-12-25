@@ -5,6 +5,7 @@ import { getSite } from "@/lib/site";
 import { CameraCursor } from "./CameraCursor";
 import { Footer } from "./Footer";
 import { Nav } from "./Nav";
+import { PlayerProvider } from "./Player";
 import { Playhead } from "./Playhead";
 import { SmoothScroll } from "./SmoothScroll";
 
@@ -16,7 +17,7 @@ const hasFooterReel = existsSync(path.join(process.cwd(), "public", FOOTER_REEL)
 export async function SiteShell({ children }: { children: ReactNode }) {
   const site = await getSite();
   return (
-    <>
+    <PlayerProvider>
       <Playhead />
       <Nav />
       <SmoothScroll />
@@ -25,6 +26,6 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       </main>
       <Footer reel={hasFooterReel ? FOOTER_REEL : null} contact={site.contact} videos={[...site.selected, ...site.more]} />
       <CameraCursor />
-    </>
+    </PlayerProvider>
   );
 }

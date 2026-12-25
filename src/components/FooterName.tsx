@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { footer, type Video } from "@/lib/content";
-import { YouTubeThumb } from "./VideoPlayer";
+import type { Shot as ShotType } from "@/lib/shots";
+import { Shot } from "./Shot";
 
 // Thumbnails too dark to read through the letters (average brightness under
 // 60 of 255 when measured): Teesside Karting, META x AEP, Playstack, Trust The Process.
@@ -48,7 +49,10 @@ function Word() {
 export function FooterName({ reel, videos }: { reel: string | null; videos: Video[] }) {
   const ids = videos.map((v) => v.id);
   const bright = ids.filter((id) => !DARK.has(id));
-  const shots = bright.length ? bright : ids;
+  const shots = (bright.length ? bright : ids).flatMap((id, i): ShotType[] => [
+    { id, frame: 0 },
+    { id, frame: i % 2 ? 1 : 3 },
+  ]);
   const count = shots.length;
   const box = useRef<HTMLDivElement>(null);
   const film = useRef<HTMLDivElement>(null);
@@ -97,7 +101,7 @@ export function FooterName({ reel, videos }: { reel: string | null; videos: Vide
 
   const running = near && onScreen && !still;
 
-  // Hard cut to the next thumbnail every 1.5 seconds.
+  // Hard cut to the next picture every 1.5 seconds.
   useEffect(() => {
     if (!running || reel || count < 2) return;
     const t = window.setInterval(() => setCuts((c) => c + 1), CUT_MS);
@@ -142,13 +146,13 @@ export function FooterName({ reel, videos }: { reel: string | null; videos: Vide
                 />
               ) : (
                 // Only the pictures already shown and the next two are fetched.
-                shots.slice(0, still ? 1 : cuts + 3).map((id, i) => (
+                shots.slice(0, still ? 1 : cuts + 3).map((shot, i) => (
                   <div
-                    key={id}
+                    key={`${shot.id}-${shot.frame}`}
                     className={`fj-frame absolute inset-0 ${i === (still ? 0 : cuts % count) ? "is-on" : ""}`}
                     style={{ "--pan": i % 2 ? "-1" : "1" } as CSSProperties}
                   >
-                    <YouTubeThumb id={id} sizes="100vw" />
+                    <Shot shot={shot} />
                   </div>
                 ))
               )}

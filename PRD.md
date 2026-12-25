@@ -12,10 +12,10 @@ All starting wording comes from `CONTENT.md`. If the two files disagree about te
 | --- | --- |
 | Opening, client names, Selected work, More edits | Built |
 | About photo and text (lights up word by word), contact form, footer | Built |
-| From raw footage to final cut | To build |
+| From raw footage to final cut | Built; its text is not in the admin yet |
 | Work page | To build |
 | Page title and description from `CONTENT.md` | To build |
-| Admin page with YouTube links | Built and tested against a local stand-in; waiting for a Supabase project (README, "Connect the admin") |
+| Admin page with YouTube links | Built and connected to Supabase |
 | Video file uploads | To build |
 | Loading sequence and final polish | To build |
 
@@ -49,12 +49,12 @@ Version 1 succeeds when:
 
 ### Menu
 
-A floating, frosted menu stays at the top of every page, centred and only as wide as its contents: the logo emblem, then Work, About and the main "Start your edit" button.
+A floating, solid menu stays at the top of every page, centred and only as wide as its contents: the logo emblem, then Work, About and the main "Start your edit" button. A pill marks the section on screen.
 
 - **Logo:** goes to the top of Home. There is no separate Home button in the menu.
 - **Work:** opens the Work page. Until that is built, it scrolls to Selected work.
 - **About and Start your edit:** scroll to those sections on Home, from any page
-- **On phones:** the logo and Start your edit stay visible; the other links sit in a menu
+- **On phones:** the logo and Start your edit stay visible; the menu button opens the other links in place
 
 ### Home
 
@@ -62,16 +62,16 @@ Home follows the general flow of [Jumpcut](https://jumpcut.framer.website/), a F
 
 | Order | Section | What it shows |
 | --- | --- | --- |
-| 1 | Opening | Oversized headline across the full width with a 16:9 frame set into it, switching between the Selected work thumbnails; line beside the second word; description, tools, See my work and Start your edit along the bottom (buttons visible without scrolling on an iPhone 13) |
-| 2 | Client names | Moving row of client names |
-| 3 | Selected work | Three featured YouTube videos on a film strip that runs sideways on scroll; a list on phones and upright tablets |
-| 4 | More edits | Filters and the other 11 videos: a grid with a large first card on desktop, a swipe row on phones |
+| 1 | Opening | John's edits as three timeline layers sliding under a fixed playhead, with a 16:9 monitor cutting through the Selected work videos; the name edge to edge below; line, description, tools, See my work and Start your edit (buttons visible without scrolling on phones) |
+| 2 | Client names | Moving row of client names; pointing at one shows frames of its video, clicking plays it |
+| 3 | Selected work | Titles beside one large monitor that moves through each video on scroll; a list on phones and upright tablets |
+| 4 | More edits | Filters and the other 11 videos: a grid with a large first card on desktop, a swipe row on phones; moving the mouse across a card skims through its frames |
 | 5 | From raw footage to final cut | Editing timeline with four steps: Story, Cut, Sound, Finish |
 | 6 | About | Photo beside the heading and three paragraphs |
-| 7 | Contact | Flat, full width: heading, then the line and the letter the form writes on the left, a ruled form on the right (stacked on phones) |
+| 7 | Contact | Flat aqua panel, full width: heading, then the line and the letter the form writes on the left, a ruled form on the right (stacked on phones) |
 
 - The name is the opening headline. It is not shown in the menu.
-- On phones, the opening text and buttons come before the video frame and are visible without scrolling
+- On phones, the timeline and monitor come first, kept short so the name, line and both buttons are visible without scrolling
 - A section with no text in `CONTENT.md` is not shown
 
 ### Work page
@@ -82,7 +82,7 @@ Home follows the general flow of [Jumpcut](https://jumpcut.framer.website/), a F
 ### Videos
 
 - Show the YouTube thumbnail, with a smaller size as a fallback
-- Play in a pop-up on the site; YouTube loads only after a click
+- Play in a pop-up that grows out of the clicked picture, with previous and next; YouTube loads only after a click
 - Only one video plays at a time
 - A video that cannot be embedded links to YouTube instead
 - Titles are never cut off
@@ -123,7 +123,8 @@ The look is dark and cinematic: flat deep navy surfaces and pale aqua accents, w
 | Secondary text | `#A9C0CC` |
 | Accent and links | `#9FE0EA` |
 | Main button | `#A9E3E8` with `#10273A` text |
-| Contact and footer | Flat page background, no gradient |
+| Contact | Flat aqua `#A9E3E8` panel with navy text |
+| Footer | Flat page background, no gradient |
 
 - **Font:** Inter, with large, tight, bold headings
 - **Shapes:** 16px rounded pictures and pill-shaped buttons
@@ -137,12 +138,12 @@ The whole site moves like an editing timeline: scrolling plays it forward, and s
 | Where | Animation |
 | --- | --- |
 | Whole page | Aqua playhead line at the top tracks scrolling, with a marker for each section |
-| Opening | Headline fills the first screen, one word per line, letters rising from behind a mask, with the 16:9 frame set beside "John". Scrolling holds the stage, parts the two words, grows the frame to full screen and cuts through the three shots (GSAP ScrollTrigger on Lenis). Before scrolling the frame jump-cuts every 2.5 seconds. Phones and upright tablets: native scrolling, words part and the frame opens to the screen edges. Reduce Motion: the same layout, still |
-| Client names | Large names drift sideways in a row, faster while the page scrolls |
-| Selected work | The stage holds while a film strip runs sideways: heading, then each video. Frames grow towards the middle, pictures drift inside them and titles rise letter by letter. Phones: frames grow as they scroll up |
-| More edits | Pictures wipe in as they arrive, then cards glide to new places when the filter changes |
-| From raw footage to final cut | A playhead moves on scroll and lights up Story, Cut, Sound and Finish |
-| About | Photo is revealed by a wipe and drifts slightly on scroll; text lights up word by word on scroll |
+| Opening | Letters rise from behind a mask and the monitor opens outwards from the playhead. The timeline slides under it, faster while scrolling. On wide screens scrolling holds the stage and grows the monitor to full screen while it cuts through the shots. Phones and upright tablets: native scrolling, no hold. Reduce Motion: the same layout, still |
+| Client names | Large names drift sideways in a row, faster while the page scrolls; frames of the video follow the cursor |
+| Selected work | The stage holds: scrolling moves through frames of each video, then an aqua line leads a wipe to the next, and a line fills under its title. Phones: frames grow as they scroll up |
+| More edits | Pictures wipe in as they arrive, skim under the mouse, then glide to new places when the filter changes |
+| From raw footage to final cut | A playhead moves on scroll and finishes each layer: the tangled thread straightens, loose clips join, the sound wave fills, the title and colour arrive |
+| About | Photo is revealed by a wipe while the corners of a camera frame close on it, and drifts slightly on scroll; text lights up word by word on scroll |
 | Contact | Heading letters rise, lines draw across and rows fade up (once). An aqua line draws under the row in use. The letter beside the form has ruled blanks that fill in as the visitor types. Errors turn the line coral. Rows never move or resize while someone types |
 | Cursor | Desktop with a mouse: a small original video camera (cream body, aqua lens, blinking red light, lens tip is the click point) follows the mouse exactly and tilts as it moves; grows with an aqua lens glow over buttons and links; becomes a viewfinder with a play icon over videos; snaps with closing brackets on click; fades out when leaving the window. Normal cursor in form fields, over paragraphs, over YouTube players and on /admin; none on touch screens or with Reduce Motion |
 | Footer | The line draws across and details fade up; the letters of "John" rise one after another with the last of the scroll, with the edits always playing inside them. Reduce Motion: one still image inside the letters |
@@ -163,10 +164,10 @@ Rules:
 
 The admin lives at `/admin`, needs a login and works on a phone. It is not linked from the public site. There is no public sign-up: accounts are created by invitation only, in the Supabase dashboard.
 
-It has three pages, Videos, Filters and Home text, in the same style as the contact form: flat background, thin ruled lines, large plain headings and pill buttons, with no boxes, gradients or glows.
+It has three pages, Videos, Filters and Home text, with a sidebar on computers and a tab bar at the bottom on phones: flat background, thin ruled lines, large plain headings and pill buttons, with no gradients or glows. A save bar appears only when something is unsaved.
 
 - **Order:** drag a row by its handle, or focus the handle and use the arrow keys. It saves at once.
-- **Selected work:** 1 to 6 videos. The opening and the film strip adjust to the number.
+- **Selected work:** 1 to 6 videos. The opening and the Selected work stage adjust to the number.
 - **Headline:** exactly two words. The size adjusts to their length.
 - **A filter that is removed:** its videos stay on the site, under All only.
 - **Leaving with unsaved changes:** the admin asks first.
@@ -174,7 +175,7 @@ It has three pages, Videos, Filters and Home text, in the same style as the cont
 
 ### Add a YouTube video
 
-1. Paste a YouTube link: standard, `youtu.be` or Shorts.
+1. Paste a YouTube link in the box at the top of Videos: standard, `youtu.be` or Shorts.
 2. The admin fetches the title and thumbnail and shows a playable preview.
 3. Edit the title and type, and choose the filter.
 4. Save as a draft or publish.
@@ -198,7 +199,7 @@ Files must be H.264 video with AAC audio, because iPhone HEVC recordings do not 
 | Videos | Add, edit, replace, drag to reorder, unpublish and delete |
 | Selected work | Choose which videos are featured, and their order |
 | Filters | Add, rename, reorder and remove |
-| Home text | Opening, client names, About and contact. Process text joins when that section is built |
+| Home text | Opening, client names, About and contact. Process text is still to be added |
 | Photo and links | About photo, email address and social links |
 
 Acceptance rules:
@@ -244,7 +245,7 @@ Phase 4 adds the upload fields to `videos` (source, file and cover), and phase 2
 | Smoothness | Animations hold 60 frames a second on a recent iPhone |
 | Devices | Current and previous versions of Safari, Chrome, Edge and Firefox; widths from 360px |
 | Accessibility | Keyboard use, visible focus, readable contrast and image descriptions |
-| Admin security | Every admin action checked on the server; access rules on every table |
+| Admin security | Every admin action checked on the server; access rules on every table; changing an address or an id never shows anything to someone without access |
 | Login security | Invitation-only accounts, limited login attempts, password reset by email |
 | Secrets | Supabase and R2 secret keys stay in `.env.local` and Vercel's settings, never in the repository |
 | Search | Page title and description from `CONTENT.md`; site hidden from Google until launch is approved; admin always hidden |
@@ -255,13 +256,13 @@ Phase 4 adds the upload fields to `videos` (source, file and cover), and phase 2
 | --- | --- | --- |
 | Photo of Akinola | Ready | `public/images/john-photo.jpg` |
 | YouTube links | Ready | 14 videos in `CONTENT.md` |
-| Logo | Larger file needed | `public/brand/jhn-logo.webp` is 110 by 110 pixels; ask for an SVG or a PNG at least 1,000 pixels wide |
+| Logo | Ready | Redrawn as SVG and approved on 25 December 2026: the eagle shield alone, without "BLVD". Versions and rules are in `BRAND.md` |
 
 ## Build phases
 
 1. **Home, top half:** done. Menu, opening, client names, Selected work, More edits, contact card and footer.
-2. **Home, the rest:** process timeline, About text animation, Work page, page title and description.
-3. **Admin with YouTube:** built; still to be tried with a real Supabase project. Login, videos and Home text. Done when a pasted link becomes a published video, and a signed-out visitor cannot open or use any admin feature.
+2. **Home, the rest:** process timeline and About text animation done; Work page, page title and description still to build.
+3. **Admin with YouTube:** done. Login, videos and Home text.
 4. **Video uploads:** done when a 500 MB MP4 uploads and plays on iPhone and Windows.
 5. **Polish and launch:** loading sequence, timing, Reduce Motion, speed and accessibility.
 
@@ -270,7 +271,7 @@ Phase 4 adds the upload fields to `videos` (source, file and cover), and phase 2
 - [ ] All 14 videos open and play in the pop-up
 - [ ] Permission to show client work and names
 - [ ] Text, photo and social links approved by Akinola
-- [ ] Larger logo added, and the "BLVD" wording confirmed as his
+- [x] Logo redrawn as SVG, without the "BLVD" wording
 - [ ] Email John and Copy email tested on a phone
 - [ ] Tested on a real iPhone in Safari
 - [ ] Domain connected

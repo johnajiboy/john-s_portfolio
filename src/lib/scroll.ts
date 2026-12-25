@@ -44,9 +44,8 @@ export function setScrollLocked(locked: boolean) {
   else lenis?.start();
 }
 
-/** Scrolls to an exact page position (used by the timeline layer list). */
+/** Jumps to an exact page position. For keyboard focus, which should never have to wait for the page. */
 export function scrollToY(y: number) {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (lenis) lenis.scrollTo(y);
-  else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  if (lenis) lenis.scrollTo(y, { immediate: true });
+  else window.scrollTo(0, y);
 }

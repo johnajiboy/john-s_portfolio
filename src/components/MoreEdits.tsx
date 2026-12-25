@@ -2,10 +2,9 @@
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { moreEdits, type FilteredVideo, type Video } from "@/lib/content";
+import { moreEdits, type FilteredVideo } from "@/lib/content";
 import { MaskHeading } from "./MaskHeading";
-import { RevealWipe } from "./RevealWipe";
-import { VideoModal, YouTubeThumb } from "./VideoPlayer";
+import { SkimCard } from "./SkimCard";
 
 const ALL = moreEdits.filters[0];
 
@@ -22,14 +21,15 @@ function spanFor(i: number, n: number) {
   return "md:col-span-2";
 }
 
-/** Section 4: filtered grid (desktop) / swipe row (phones) of the other edits. */
+/** Section 4: the other edits, filtered. A grid on desktop and a swipe row on phones; every card can be skimmed. */
 export function MoreEdits({ videos: every, filters: names }: { videos: FilteredVideo[]; filters: string[] }) {
   const listRef = useRef<HTMLUListElement>(null);
   const [filter, setFilter] = useState(ALL);
-  const [playing, setPlaying] = useState<Video | null>(null);
+  const [centre, setCentre] = useState(-1); // phones: the card in the middle of the row
 
   const videos = filter === ALL ? every : every.filter((v) => v.filter === filter);
-  const filters = [ALL, ...names.filter((f) => every.some((v) => v.filter === f))];
+  const countOf = (f: string) => (f === ALL ? every.length : every.filter((v) => v.filter === f).length);
+  const filters = [ALL, ...names.filter(countOf)];
 
   // Phones: the centre card is full size and bright, its neighbours smaller and dimmer.
   useEffect(() => {
@@ -40,18 +40,23 @@ export function MoreEdits({ videos: every, filters: names }: { videos: FilteredV
     const update = () => {
       raf = 0;
       const items = ul.querySelectorAll<HTMLElement>(".me-focus");
-      const centre = ul.scrollLeft + ul.clientWidth / 2;
-      items.forEach((el) => {
+      const middle = ul.scrollLeft + ul.clientWidth / 2;
+      let nearest = -1;
+      let best = Infinity;
+      items.forEach((el, i) => {
         if (!mq.matches) {
           el.style.transform = "";
           el.style.opacity = "";
           return;
         }
         const li = el.parentElement as HTMLElement;
-        const d = Math.min(1, Math.abs(li.offsetLeft + li.offsetWidth / 2 - centre) / li.offsetWidth);
+        const away = Math.abs(li.offsetLeft + li.offsetWidth / 2 - middle);
+        if (away < best) [best, nearest] = [away, i];
+        const d = Math.min(1, away / li.offsetWidth);
         el.style.transform = `scale(${1 - 0.08 * d})`;
         el.style.opacity = String(1 - 0.45 * d);
       });
+      setCentre(nearest);
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -83,26 +88,19 @@ export function MoreEdits({ videos: every, filters: names }: { videos: FilteredV
           <div
             role="group"
             aria-label={moreEdits.heading}
-            className="-mx-5 flex max-w-[100vw] gap-1 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0 md:pb-2 [&::-webkit-scrollbar]:hidden"
+            className="seg -mx-5 max-w-[100vw] px-5 md:mx-0 md:px-0"
           >
-            {filters.map((f) => (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={filter === f}
-                onClick={() => choose(f)}
-                className="relative min-h-11 shrink-0 rounded-full px-4 font-semibold text-muted transition-colors hover:text-cream aria-pressed:text-panel md:px-5"
-              >
-                {filter === f && (
-                  <motion.span
-                    layoutId="more-edits-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 38 }}
-                    className="absolute inset-0 rounded-full bg-button"
-                  />
-                )}
-                <span className="relative">{f}</span>
-              </button>
-            ))}
+            <div className="seg-track">
+              {filters.map((f) => (
+                <button key={f} type="button" aria-pressed={filter === f} onClick={() => choose(f)} className="seg-item">
+                  {filter === f && (
+                    <motion.span layoutId="more-edits-pill" transition={{ type: "spring", stiffness: 420, damping: 36 }} className="seg-pill" />
+                  )}
+                  <span className="relative">{f}</span>
+                  <span className="seg-count">{countOf(f)}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -124,34 +122,7 @@ export function MoreEdits({ videos: every, filters: names }: { videos: FilteredV
                   className={`w-[82%] shrink-0 snap-center md:w-auto ${spanFor(i, videos.length)}`}
                 >
                   <h3 className="me-focus h-full origin-center">
-                    <button
-                      type="button"
-                      onClick={() => setPlaying(v)}
-                      aria-label={`Play ${v.title}, ${v.type}`}
-                      className="group flex h-full w-full flex-col text-left"
-                    >
-                      <RevealWipe
-                        delay={(i % 3) * 0.08}
-                        className={`relative aspect-video w-full overflow-hidden rounded-[var(--radius-card)] bg-panel ${large ? "md:aspect-auto md:flex-1" : ""}`}
-                      >
-                        <span className="wipe-zoom absolute inset-0">
-                          <span className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
-                            <YouTubeThumb id={v.id} sizes={large ? "(min-width: 768px) 66vw, 82vw" : "(min-width: 768px) 50vw, 82vw"} />
-                          </span>
-                        </span>
-                        <span aria-hidden="true" className="play-dot absolute right-3 bottom-3 size-11 md:right-4 md:bottom-4 md:size-12">
-                          <svg viewBox="0 0 10 10">
-                            <path d="M2 1l7 4-7 4z" />
-                          </svg>
-                        </span>
-                      </RevealWipe>
-                      <span
-                        className={`flex flex-col gap-x-6 gap-y-0.5 pt-3.5 leading-snug md:pt-4 ${large ? "md:flex-row md:items-baseline md:justify-between" : ""}`}
-                      >
-                        <span className="me-name">{v.title}</span>
-                        <span className="text-[0.9375rem] text-muted">{v.type}</span>
-                      </span>
-                    </button>
+                    <SkimCard video={v} all={videos} large={large} delay={(i % 3) * 0.08} centred={i === centre} />
                   </h3>
                 </motion.li>
               );
@@ -159,8 +130,6 @@ export function MoreEdits({ videos: every, filters: names }: { videos: FilteredV
           </AnimatePresence>
         </ul>
       </MotionConfig>
-
-      <VideoModal video={playing} onClose={() => setPlaying(null)} />
     </section>
   );
 }

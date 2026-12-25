@@ -6,6 +6,7 @@ import { opening as fixed, type SiteContent, type Video } from "@/lib/content";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK, WIDE } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/scroll";
 import { HeroReel } from "./HeroReel";
+import { Timeline } from "./Timeline";
 import { StartButton } from "./StartButton";
 import { LetterHeadline } from "./LetterHeadline";
 
@@ -13,7 +14,7 @@ const RATIO = 16 / 9;
 
 /** Which shot the wide scene shows at a point in the scroll (null: the timer decides). */
 const cutAt = (p: number, shots: number) =>
-  p < 0.015 ? null : p < 0.36 && shots > 1 ? 1 + Math.floor((p / 0.36) * (shots - 1)) : 0;
+  p < 0.015 ? null : p < 0.5 && shots > 1 ? 1 + Math.floor((p / 0.5) * (shots - 1)) : 0;
 
 // Width of each letter in the headline's type (Inter 800, tight), in hundredths of an em.
 const SMALL = [53, 58, 54, 58, 55, 35, 58, 58, 23, 23, 54, 23, 87, 58, 56, 58, 58, 36, 52, 33, 58, 56, 81, 54, 56, 53];
@@ -25,24 +26,28 @@ const ems = (word: string) =>
   );
 
 /**
- * Shrinks a headline that is longer than "John Akinola", which the sizes in
- * globals.css are set for: 3.05em leaves room for the frame beside the first
- * word, and 3.38em fills the width.
+ * How much a headline must shrink. The sizes in globals.css are set for "John
+ * Akinola": 5.95em on one line (wide screens), 3.4em for the longer word when
+ * the words are stacked.
  */
 const fitFor = (headline: string) => {
   const [first = "", second = ""] = headline.split(" ");
-  return Math.max(1, ems(first) / 3.05, ems(second) / 3.38);
+  return {
+    "--fit-line": Math.max(1, (ems(first) + ems(second) + 0.28) / 5.95).toFixed(3),
+    "--fit-stack": Math.max(1, ems(first) / 3.4, ems(second) / 3.4).toFixed(3),
+  } as CSSProperties;
 };
 
 /**
- * Section 1. Wide screens: the headline fills the screen with the video frame set
- * into its first line. The stage holds (CSS sticky) while scrolling parts the
- * two words and grows the frame to full screen. Phones and upright tablets: text and buttons first,
- * then the frame, which opens to the screen edges as it scrolls up. Reduce
- * Motion: the same layout, still.
+ * Section 1. John's footage runs along the top as an editing timeline, with a
+ * monitor on the playhead, and his name fills the width underneath. Wide
+ * screens: the stage holds (CSS sticky) while scrolling parts the name and
+ * opens the monitor to full screen. Phones and upright tablets: the same parts
+ * stacked, everything but the small print on the first screen. Reduce Motion:
+ * the same layout, still.
  */
-export function Opening({ opening, shots }: { opening: SiteContent["opening"]; shots: Video[] }) {
-  const count = shots.length;
+export function Opening({ opening, shots, videos }: { opening: SiteContent["opening"]; shots: Video[]; videos: Video[] }) {
+  const count = shots.length * 3; // the cover and two frames from each
   const root = useRef<HTMLElement>(null);
   const [cut, setCut] = useState<number | null>(null);
 
@@ -55,8 +60,7 @@ export function Opening({ opening, shots }: { opening: SiteContent["opening"]; s
       const slot = find(".hero-slot");
       const frame = find(".hero-frame");
       const zoom = find(".hero-zoom");
-      const play = find(".hero-play");
-      const caption = find(".hero-caption");
+      const tag = find(".hero-tag");
       const [first, second] = Array.from(el.querySelectorAll<HTMLElement>(".hero-word"));
 
       const mm = gsap.matchMedia();
@@ -69,9 +73,16 @@ export function Opening({ opening, shots }: { opening: SiteContent["opening"]; s
           return { w, h: w / RATIO, vw: stage.clientWidth, vh: stage.clientHeight };
         };
         const small = () => slot.offsetWidth / size().w;
+        // Where the slot sits on the stage.
+        const place = () => {
+          const a = slot.getBoundingClientRect();
+          const b = stage.getBoundingClientRect();
+          return { x: a.left - b.left, y: a.top - b.top };
+        };
         const layOut = () => {
           const { w, h, vw, vh } = size();
-          gsap.set(frame, { width: w, height: h, transformOrigin: "0 0", "--crop-x": `${(w - vw) / 2}px`, "--crop-y": `${(h - vh) / 2}px` });
+          // Rounded: a stray 1e-14 from the division would not be valid CSS.
+          gsap.set(frame, { width: w, height: h, transformOrigin: "0 0", "--crop-x": `${Math.round((w - vw) / 2)}px`, "--crop-y": `${Math.round((h - vh) / 2)}px` });
         };
         layOut();
         ScrollTrigger.addEventListener("refreshInit", layOut);
@@ -91,23 +102,34 @@ export function Opening({ opening, shots }: { opening: SiteContent["opening"]; s
           })
           .fromTo(
             frame,
-            { x: 0, y: 0, scale: small, borderRadius: () => 16 / small() },
+            { x: 0, y: 0, scale: small, borderRadius: () => 14 / small() },
             {
-              x: () => (size().vw - size().w) / 2 - slot.offsetLeft,
-              y: () => (size().vh - size().h) / 2 - slot.offsetTop,
+              x: () => (size().vw - size().w) / 2 - place().x,
+              y: () => (size().vh - size().h) / 2 - place().y,
               scale: 1,
               borderRadius: 0,
               ease: "power1.inOut",
-              duration: 0.76,
+              duration: 0.8,
             },
             0,
           )
-          .fromTo(zoom, { scale: 1.3 }, { scale: 1, duration: 1 }, 0)
-          .fromTo(play, { scale: () => 0.6 / small() }, { scale: 1, ease: "power2.out", duration: 0.76 }, 0)
-          .to(first, { x: () => -size().vw * 0.7, ease: "power1.in", duration: 0.7 }, 0)
-          .to(second, { x: () => size().vw * 0.8, ease: "power1.in", duration: 0.7 }, 0)
-          .to(".hero-copy", { autoAlpha: 0, y: -48, duration: 0.2 }, 0.02)
-          .fromTo(caption, { autoAlpha: 0, y: 32 }, { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.12 }, 0.76);
+          .fromTo(zoom, { scale: 1.16 }, { scale: 1, duration: 1 }, 0)
+          // The label keeps its size on screen while the frame around it grows.
+          .fromTo(
+            tag,
+            {
+              scale: () => 1 / small(),
+              // Closer to the corner while the frame is small.
+              x: () => (size().vw - size().w) / 2 - 32 + 12 / small(),
+              y: () => (size().h - size().vh) / 2 + 32 - 12 / small(),
+            },
+            { scale: 1.35, x: 0, y: 0, ease: "power1.inOut", duration: 0.8 },
+            0,
+          )
+          .to(first, { x: () => -size().vw * 0.62, ease: "power1.in", duration: 0.62 }, 0)
+          .to(second, { x: () => size().vw * 0.75, ease: "power1.in", duration: 0.62 }, 0)
+          .to(".tl-layer", { x: (i) => (i % 2 ? 1 : -1) * size().vw * 0.16, ease: "power1.in", duration: 0.6 }, 0)
+          .to(".hero-copy", { autoAlpha: 0, y: -40, duration: 0.2 }, 0.02);
 
         return () => {
           ScrollTrigger.removeEventListener("refreshInit", layOut);
@@ -119,29 +141,11 @@ export function Opening({ opening, shots }: { opening: SiteContent["opening"]; s
         gsap
           .timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: el, start: "top top", end: "+=420", scrub: true, invalidateOnRefresh: true },
+            scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
           })
-          .to(first, { x: () => -stage.clientWidth * 0.35 }, 0)
-          .to(second, { x: () => stage.clientWidth * 0.35 }, 0);
-
-        gsap
-          .timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: slot,
-              start: "clamp(top bottom)",
-              end: "center center",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          })
-          .fromTo(
-            frame,
-            { scale: 0.88, borderRadius: 28 },
-            { scale: () => stage.clientWidth / slot.offsetWidth, borderRadius: 0 },
-            0,
-          )
-          .fromTo(zoom, { scale: 1.3 }, { scale: 1 }, 0);
+          .to(first, { x: () => -stage.clientWidth * 0.3 }, 0)
+          .to(second, { x: () => stage.clientWidth * 0.3 }, 0)
+          .to(zoom, { scale: 1.25 }, 0);
       };
 
       mm.add({ wide: WIDE, motion: MOTION_OK }, (context) => {
@@ -160,24 +164,26 @@ export function Opening({ opening, shots }: { opening: SiteContent["opening"]; s
 
   return (
     <section id="top" ref={root} data-marker="Opening" aria-label="Introduction" className="hero">
-      <div className="hero-stage">
-        <div className="hero-grid" style={{ "--fit": fitFor(opening.headline).toFixed(3) } as CSSProperties}>
-          <LetterHeadline text={opening.headline} className="hero-title" />
+      <div className="hero-stage" style={fitFor(opening.headline)}>
+        <div className="hero-tracks">
+          <Timeline videos={videos} />
+          <span aria-hidden="true" className="hero-playhead" />
+        </div>
+        <div className="hero-slot">
+          <HeroReel videos={shots} cut={cut} />
+        </div>
+        <LetterHeadline text={opening.headline} className="hero-title" />
+        <div className="hero-foot">
           <p className="hero-copy hero-line">{opening.line}</p>
-          <div className="hero-copy hero-foot">
-            <div className="flex max-w-[40rem] flex-col gap-2.5">
-              <p className="text-[0.9375rem] leading-relaxed text-muted">{opening.description}</p>
-              <p className="text-sm text-muted">{opening.tools}</p>
-            </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
-              <Link href="/#work" onClick={go("work")} className="btn btn-ghost min-h-12">
-                {fixed.primary}
-              </Link>
-              <StartButton>{fixed.secondary}</StartButton>
-            </div>
+          <div className="hero-copy hero-small">
+            <p>{opening.description}</p>
+            <p>{opening.tools}</p>
           </div>
-          <div className="hero-slot">
-            <HeroReel shots={shots} cut={cut} />
+          <div className="hero-copy hero-actions">
+            <Link href="/#work" onClick={go("work")} className="btn btn-ghost min-h-12">
+              {fixed.primary}
+            </Link>
+            <StartButton>{fixed.secondary}</StartButton>
           </div>
         </div>
       </div>

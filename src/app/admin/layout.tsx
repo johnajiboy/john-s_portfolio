@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Logo } from "@/components/Logo";
+import { menu } from "@/lib/content";
 import { supabaseEnv } from "@/lib/supabase";
 import "./admin.css";
 
@@ -18,7 +19,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
 function NotConnected() {
   return (
     <main id="main" className="container-full ad-open">
-      <Logo size={48} />
+      <Logo size={48} label={menu.home} />
       <h1 className="ad-title">Almost ready</h1>
       <div className="max-w-[36rem] text-lg leading-relaxed text-muted">
         <p>The admin needs its database before anyone can sign in. The steps are in README.md, under “Connect the admin”.</p>

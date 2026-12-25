@@ -1,12 +1,22 @@
 import type { ReactNode } from "react";
 import { saveClients } from "@/app/admin/actions";
 import { ListForm } from "@/components/admin/ListForm";
+import { SectionNav } from "@/components/admin/SectionNav";
 import { PhotoForm } from "@/components/admin/PhotoForm";
 import { TextForm } from "@/components/admin/TextForm";
+import { Loading } from "@/components/admin/Loading";
 import { requireAdmin } from "@/lib/admin";
 import { photoUrl } from "@/lib/supabase";
 
-export default async function TextPage() {
+export default function TextPage() {
+  return (
+    <Loading>
+      <Text />
+    </Loading>
+  );
+}
+
+async function Text() {
   const { db } = await requireAdmin();
   const [content, clients, videos] = await Promise.all([
     db.from("site_content").select("*").single(),
@@ -23,6 +33,7 @@ export default async function TextPage() {
       <div className="ad-top">
         <h1 className="ad-title">Home text</h1>
       </div>
+      <SectionNav sections={["Opening", "Client names", "About", "Contact"]} />
       <Section title="Opening" note="The first thing visitors see.">
         <TextForm section="opening" values={values} />
       </Section>
@@ -51,9 +62,9 @@ export default async function TextPage() {
 function Section({ title, note, children }: { title: string; note: string; children: ReactNode }) {
   const id = title.toLowerCase().replaceAll(" ", "-");
   return (
-    <section aria-labelledby={id} className="ad-group">
+    <section id={id} data-part={title} aria-labelledby={`${id}-title`} className="ad-group">
       <div className="ad-group-side">
-        <h2 id={id} className="ad-h2">
+        <h2 id={`${id}-title`} className="ad-h2">
           {title}
         </h2>
         <p className="ad-hint">{note}</p>

@@ -16,10 +16,10 @@
 
 :root {
   /* Heading scale. h1: the name (--h, in the opening). h2: every section heading.
-     h3: video titles, large in Selected work and small on the cards. */
-  --h2: max(min(14.5vw, 6rem), min(12.5vw, 18rem));
+     h3: video titles and steps, large in Selected work and small on the cards. */
+  --h2: clamp(3.25rem, 8.4vw, 9rem);
   --h2-gap: 40px; /* under every section heading; 64px from 768px */
-  --h3: clamp(1.75rem, 3.2vw, 4rem);
+  --h3: clamp(1.75rem, 2.8vw, 3.5rem);
   --h3-small: 1.25rem;
   --nav-h: 5.75rem; /* menu (68px) plus 24px, so headings land clear of it */
   color-scheme: dark;
@@ -94,12 +94,112 @@ html.lenis body {
     padding-bottom: 176px;
   }
 }
+/* The contact panel runs straight into the footer. */
+.section-stack:has(#hire) {
+  padding-bottom: 0;
+}
+.section-stack:has(#hire) + footer .footer-rule {
+  visibility: hidden;
+}
+
+/* Menu: a solid pill. On phones it opens downwards into large links. */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 12px) 12px 0;
+  pointer-events: none;
+}
+.nav-pill {
+  width: 100%;
+  border-radius: 28px;
+  background: var(--color-panel);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-cream) 10%, transparent);
+  pointer-events: auto;
+}
+.nav-pill nav {
+  justify-content: space-between;
+}
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: color 0.2s;
+}
+.nav-link:hover,
+.nav-link[aria-current] {
+  color: var(--color-cream);
+}
+.nav-here {
+  position: absolute;
+  inset: 4px 0;
+  border-radius: 999px;
+  background: var(--color-raised);
+}
+.nav-sheet {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.4s;
+}
+.nav-sheet > ul {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 1.25rem;
+}
+.nav-pill[data-open] .nav-sheet {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.nav-big {
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  transform: translate3d(0, 40%, 0);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s;
+}
+.nav-pill[data-open] .nav-big {
+  transform: none;
+  opacity: 1;
+}
+.nav-pill[data-open] li:nth-child(1) .nav-big {
+  transition-delay: 0.06s;
+}
+.nav-pill[data-open] li:nth-child(2) .nav-big {
+  transition-delay: 0.12s;
+}
+.nav-sheet li:last-child {
+  padding-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  .nav-pill {
+    width: auto;
+  }
+}
 
 /* Section headings (h2), set like the opening. One size everywhere. */
 .display {
   font-size: var(--h2);
   font-weight: 800;
-  line-height: 0.86;
+  line-height: 0.92;
   letter-spacing: -0.06em;
 }
 /* Letters rise from behind a mask. The padding gives the letters room (tails,
@@ -114,6 +214,15 @@ html.lenis body {
 }
 .mask-letter {
   display: inline-block;
+}
+
+/* A square film in a wide frame (Shot.tsx). */
+.square-back {
+  transform: scale(2);
+  filter: brightness(0.3) blur(14px);
+}
+.square-front {
+  clip-path: inset(0 21.9%);
 }
 
 /* Play button on a thumbnail. */
@@ -262,23 +371,113 @@ html.lenis body {
   height: 14px;
 }
 
-/* Opening. --h is the headline size. Stacked (phones, upright tablets):
-   "Akinola" (3.38em) fills the width. Wide: "Akinola" and the line beside it
-   do (4.5em), unless the window is short. --fit is above 1 when an admin
-   writes a longer headline. The wide query is repeated in Opening.tsx. */
-.hero-stage {
-  position: relative;
-  overflow: clip;
-  container-type: inline-size;
+/* Editing timeline: layers of clips under a fixed playhead (Timeline.tsx).
+   --fh is the height of one picture, set from the height of the whole thing. */
+.tl {
+  --gap: 6px;
+  --label: 20px;
+  --fh: calc((100cqh - 2 * var(--gap)) / 3 - var(--label));
+  display: grid;
+  gap: var(--gap);
+  width: max-content;
 }
-.hero-grid {
+.tl-run,
+.tl-half {
+  display: flex;
+  width: max-content;
+}
+.tl-layer:nth-child(2) {
+  margin-left: -9rem;
+}
+.tl-layer:nth-child(3) {
+  margin-left: -4rem;
+}
+.tl-clip {
+  display: block;
+  margin-right: var(--gap);
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-panel);
+  text-align: left;
+  transition: background-color 0.25s;
+}
+.tl-name {
+  display: block;
+  contain: inline-size; /* a long title never stretches its clip */
+  overflow: hidden;
+  height: var(--label);
+  padding: 0 8px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: var(--label);
+  color: var(--color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tl-frames {
+  display: flex;
+}
+.tl-frame {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: calc(var(--fh) * 16 / 9);
+  height: var(--fh);
+  opacity: 0.5;
+  transition: opacity 0.25s;
+}
+@media (hover: hover) {
+  .tl-clip:hover {
+    background: var(--color-button);
+  }
+  .tl-clip:hover .tl-name {
+    color: var(--color-panel);
+  }
+  .tl-clip:hover .tl-frame {
+    opacity: 1;
+  }
+}
+
+/* Opening. --h is the name's size. Stacked (phones, upright tablets): one word
+   on each line, the longer one filling the width. Wide: both words on one line,
+   edge to edge. --fit-* goes above 1 when an admin writes a longer headline.
+   The wide query is repeated in lib/gsap.ts. */
+.hero-stage {
   --pad: 20px;
-  --h: min((100cqw - 2 * var(--pad)) / (3.38 * var(--fit, 1)), 34svh / var(--fit, 1));
+  --h: min((100cqw - 2 * var(--pad)) / (3.4 * var(--fit-stack, 1)), 24svh);
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding: calc(env(safe-area-inset-top) + 6.25rem) var(--pad) 0;
+  overflow: clip;
+  container-type: inline-size;
+  padding-top: calc(env(safe-area-inset-top) + 5.75rem);
+}
+.hero-tracks {
+  position: relative;
+  grid-area: 1 / 1;
+  height: clamp(190px, 31svh, 420px);
+  overflow: clip;
+  overflow-clip-margin: 12px;
+  container-type: size;
+  animation: fade-in 0.8s ease both;
+}
+/* The fixed playhead the clips slide under, behind the monitor. */
+.hero-playhead {
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 1px);
+  width: 2px;
+  background: var(--color-aqua);
+}
+.hero-slot {
+  position: relative;
+  z-index: 2;
+  grid-area: 1 / 1;
+  place-self: center;
+  width: min(74cqw, 31svh * 0.78 * 16 / 9, 420px * 0.78 * 16 / 9);
+  aspect-ratio: 16 / 9;
 }
 .hero-title {
+  padding: 1.25rem var(--pad) 0;
   font-size: var(--h);
   line-height: 0.8;
   font-weight: 800;
@@ -298,23 +497,44 @@ html.lenis body {
 .hero-word[data-tail]:not(:last-child) {
   margin-bottom: -0.1em;
 }
+.hero-foot {
+  display: grid;
+  gap: 1rem;
+  padding: 1.125rem var(--pad) 0;
+}
 .hero-line {
-  margin-top: 1.25rem;
+  max-width: 26rem;
   font-size: 1.125rem;
-  line-height: 1.35;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.hero-foot {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 0.75rem;
+.hero-small {
+  order: 1;
+  display: grid;
+  gap: 0.25rem;
+  color: var(--color-muted);
 }
-.hero-slot {
-  position: relative;
-  z-index: 1;
-  aspect-ratio: 16 / 9;
-  margin-top: 2.25rem;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+/* The smallest phones: both buttons on one line, in view without scrolling. */
+@media (max-width: 374px) {
+  .hero-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .hero-actions > * {
+    white-space: nowrap;
+    padding-inline-start: 1rem;
+  }
+  .hero-actions > :not(.btn-start) {
+    padding-inline-end: 1rem;
+  }
 }
 .hero-frame {
   position: absolute;
@@ -324,18 +544,20 @@ html.lenis body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 14px;
   background: var(--color-panel);
+  text-align: left;
 }
 .hero-media {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  animation: hero-wipe 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.25s backwards;
+  animation: hero-open 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.15s backwards;
 }
-@keyframes hero-wipe {
+/* Opens outwards from the playhead. */
+@keyframes hero-open {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 50%);
   }
   to {
     clip-path: inset(0);
@@ -345,118 +567,109 @@ html.lenis body {
   position: absolute;
   inset: 0;
 }
-.hero-play {
+/* Play and title, in the corner so no face is covered. */
+.hero-tag {
   position: absolute;
-  top: calc(50% - 32px);
-  left: calc(50% - 32px);
-  width: 64px;
-  height: 64px;
+  z-index: 2;
+  bottom: calc(var(--crop-y, 0px) + 10px);
+  left: calc(var(--crop-x, 0px) + 10px);
+  display: flex;
+  max-width: calc(100% - 20px);
+  align-items: center;
+  gap: 0.625rem;
   border-radius: 999px;
+  background: var(--color-ink);
+  padding: 4px 1rem 4px 4px;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  transform-origin: 0 100%;
+  white-space: nowrap;
 }
-/* The frame changes size, so the focus ring goes on the play button. */
+.hero-tag-text {
+  display: flex;
+  min-width: 0;
+  gap: 0.5rem;
+}
+.hero-tag-text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The frame changes size, so the focus ring goes on its label. */
 .hero-frame:focus-visible {
   outline: none;
 }
-.hero-frame:focus-visible .hero-play {
+.hero-frame:focus-visible .hero-tag {
   outline: 3px solid var(--color-cream);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
-.hero-caption {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.5rem;
-  max-width: calc(100% - 28px);
-  border-radius: 999px;
-  background: var(--color-ink);
-  padding: 0.4rem 0.9rem;
-  font-size: 0.8125rem;
-  text-align: left;
+@media (max-width: 767px) {
+  .hero-tag-text > :last-child {
+    display: none;
+  }
 }
 @media (min-width: 768px) {
-  .hero-grid {
+  .hero-stage {
     --pad: 32px;
   }
   .hero-line {
     font-size: 1.5rem;
   }
-  .hero-foot {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2.5rem;
-  }
 }
 @media (min-width: 768px) and (min-height: 560px) and (min-aspect-ratio: 11/10) {
   .hero-stage {
-    min-height: 100svh;
+    --h: min((100cqw - 2 * var(--pad)) / (5.95 * var(--fit-line, 1)), 34svh);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    height: 100svh;
+    min-height: 560px;
   }
-  .hero-grid {
-    --h: min((100cqw - 2 * var(--pad)) / (4.5 * var(--fit, 1)), (100svh - 285px) / 1.72);
-    min-height: 100svh;
-    grid-template-rows: auto 1fr;
-    padding: 7rem var(--pad) 2.25rem;
+  .hero-tracks {
+    height: auto;
   }
-  .hero-title,
-  .hero-line,
+  /* A little shorter than the timeline, so the playhead shows above and below it. */
   .hero-slot {
-    grid-column: 1;
-    grid-row: 1;
+    width: auto;
+    height: calc(100% - 36px);
   }
-  .hero-word:nth-of-type(3) {
-    margin-left: auto;
+  .hero-title {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1.5rem;
   }
-  /* In the gap to the left of the second word. */
-  .hero-line {
-    align-self: end;
-    max-width: calc(var(--h) * 1.02);
-    margin: 0 0 calc(var(--h) * 0.05);
-    font-size: clamp(0.9375rem, var(--h) * 0.078, 1.5rem);
-    line-height: 1.25;
-    text-wrap: pretty;
+  .hero-word,
+  .hero-word[data-tail]:not(:last-child) {
+    margin-bottom: -0.21em;
   }
   .hero-foot {
-    align-self: end;
-    margin-top: 2rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+    align-items: end;
+    gap: 2.5rem;
+    padding-block: 1.25rem 1.75rem;
   }
-  /* As tall as the capital J beside it. */
-  .hero-slot {
-    align-self: start;
-    justify-self: end;
-    height: calc(var(--h) * 0.73);
-    margin-top: calc(var(--h) * 0.066);
+  .hero-line {
+    max-width: 24rem;
+    font-size: clamp(1.125rem, 1.6vw, 1.625rem);
   }
-  .hero-frame {
-    border-radius: 16px;
+  .hero-small {
+    order: 0;
+    max-width: 34rem;
+    font-size: 0.9375rem;
   }
-  .hero-caption {
-    display: none;
+  .hero-actions {
+    flex-wrap: nowrap;
   }
 }
 /* Desktop scene: the stage holds while the rest of the section scrolls past. */
 @media (min-width: 768px) and (min-height: 560px) and (min-aspect-ratio: 11/10) and (prefers-reduced-motion: no-preference) {
   .hero {
-    height: 270svh;
+    height: 250svh;
   }
   .hero-stage {
     position: sticky;
     top: 0;
-    height: 100svh;
   }
-  .hero-play {
-    top: calc(50% - 48px);
-    left: calc(50% - 48px);
-    width: 96px;
-    height: 96px;
-  }
-  .hero-caption {
-    display: flex;
-    bottom: calc(var(--crop-y, 0px) + 2.25rem);
+  .hero-tag {
+    bottom: calc(var(--crop-y, 0px) + 2rem);
     left: calc(var(--crop-x, 0px) + 2rem);
-    padding: 0.75rem 1.5rem;
-    font-size: 1.125rem;
   }
 }
 
@@ -500,7 +713,10 @@ html.lenis body {
   }
 }
 
-/* Opening frame: a quick jump cut between thumbnails. */
+/* A hard cut: the new picture lands a little too large and settles. */
+.cut-in {
+  animation: jump-cut 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
 @keyframes jump-cut {
   from {
     transform: scale(1.06);
@@ -522,13 +738,47 @@ html.lenis body {
   opacity: 0.25;
 }
 
+/* Frames beside the cursor while it points at a client's name. */
+.cr-peek {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: none;
+  width: clamp(240px, 23vw, 380px);
+  pointer-events: none;
+}
+.cr-peek-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-panel);
+  transform: scale(0.7) rotate(-5deg);
+  opacity: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.2s;
+}
+.cr-peek[data-on] .cr-peek-frame {
+  transform: none;
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cr-peek {
+    display: block;
+  }
+}
+
 /* Selected work. A list by default (phones, upright tablets, Reduce Motion). */
 .sw-stage {
   overflow: clip;
-  padding-inline: 20px;
 }
 .sw-heading {
   margin-bottom: var(--h2-gap);
+}
+.sw-desk {
+  position: relative;
 }
 .sw-list {
   display: grid;
@@ -537,6 +787,7 @@ html.lenis body {
 .sw-frame {
   position: relative;
   display: block;
+  width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-card);
@@ -546,93 +797,523 @@ html.lenis body {
   position: absolute;
   inset: 0;
 }
-.sw-caption {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem 2rem;
+.sw-text {
   padding-top: 1rem;
 }
-/* Video titles (h3). */
+.sw-type {
+  margin-top: 0.375rem;
+  color: var(--color-muted);
+}
+.sw-line,
+.sw-lead {
+  display: none;
+}
+/* Video titles and steps (h3). */
 .sw-name,
-.me-name {
+.me-name,
+.pr-name {
   font-weight: 800;
 }
-.sw-name {
+.sw-name,
+.pr-name {
   font-size: var(--h3);
   line-height: 1;
   letter-spacing: -0.045em;
+}
+.sw-name {
+  text-align: left;
 }
 .me-name {
   font-size: var(--h3-small);
   line-height: 1.25;
   letter-spacing: -0.03em;
 }
-@media (min-width: 768px) {
-  .sw-stage {
-    padding-inline: 32px;
-  }
-  .sw-caption {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-}
-/* Film strip: the stage holds while the strip runs sideways. The section is as
-   tall as the strip is long, so it moves about as far as the page scrolls. */
+/* The monitor: the stage holds while scrolling scrubs through the videos. */
 @media (min-width: 768px) and (min-height: 560px) and (min-aspect-ratio: 11/10) and (prefers-reduced-motion: no-preference) {
   .sw {
-    height: calc(100svh + 165vw + var(--extra, 0) * 68vw); /* 3 videos, plus or minus */
-    margin-top: -6rem; /* the stage has its own room above the heading */
+    height: calc(100svh * (1 + var(--n) * 0.8));
+    margin-top: -5.75rem; /* the stage has its own room above the heading */
     scroll-margin-top: 0;
   }
   .sw-stage {
+    --mw: min(66vw, (100svh - 11.5rem - var(--h2)) * 16 / 9);
+    --row: calc((100svh - 11.5rem - var(--h2)) / var(--n)); /* room for each title */
     position: sticky;
     top: 0;
+    display: grid;
     height: 100svh;
-    padding: 0;
-  }
-  .sw-strip {
-    display: flex;
-    align-items: center;
-    gap: 7vw;
-    width: max-content;
-    height: 100%;
-    padding: 80px 32px 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-block: 7rem 2rem;
   }
   .sw-heading {
-    flex: none;
-    margin: 0;
-    font-size: min(var(--h2), 38svh); /* two lines still fit a short window */
+    margin-bottom: 2.25rem;
+  }
+  .sw-desk {
+    display: grid;
+    align-items: end;
+    overflow: clip;
+    overflow-clip-margin: 6px;
   }
   .sw-list {
-    display: flex;
-    align-items: center;
-    gap: 9vw;
+    display: grid;
+    gap: min(clamp(1.25rem, 3.4svh, 2.5rem), var(--row) * 0.16);
+    width: calc(100% - var(--mw) - 3.5vw);
+  }
+  .sw-name {
+    font-size: clamp(1.25rem, var(--row) * 0.34, var(--h3));
+  }
+  /* All the frames sit on the same spot, the later ones on top. */
+  .sw-frame,
+  .sw-lead {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--mw);
+  }
+  .sw-lead {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-card);
+    pointer-events: none;
+  }
+  .sw-edge {
+    position: absolute;
+    inset: 0;
+    border-left: 3px solid var(--color-aqua);
+    visibility: hidden;
+  }
+  .sw-text {
+    padding: 0;
+    opacity: 0.38;
+    transition: opacity 0.35s;
+  }
+  .sw-item[data-on="true"] .sw-text,
+  .sw-text:hover,
+  .sw-text:focus-within {
+    opacity: 1;
+  }
+  /* The aqua line under a title fills while its video is on the monitor. */
+  .sw-line {
+    display: block;
+    height: 2px;
+    margin-top: min(clamp(0.75rem, 2svh, 1.25rem), var(--row) * 0.12);
+    background: color-mix(in srgb, var(--color-cream) 22%, transparent);
+  }
+  .sw-bar {
+    display: block;
     height: 100%;
+    background: var(--color-aqua);
+    transform-origin: left;
   }
-  .sw-card {
-    --w: calc(var(--fh) * 16 / 9);
-    flex: none;
-    width: var(--w);
+}
+
+/* Filters: one track with an aqua pill that slides to the chosen one. */
+.seg {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg::-webkit-scrollbar {
+  display: none;
+}
+.seg-track {
+  display: inline-flex;
+  border-radius: 999px;
+  background: var(--color-panel);
+  padding: 4px;
+}
+.seg-item {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.seg-item:active {
+  transform: scale(0.96);
+}
+.seg-item[aria-pressed="true"],
+.seg-item[aria-current] {
+  color: var(--color-panel);
+}
+.seg-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-button);
+}
+.seg-count {
+  position: relative;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+
+/* Skimming a card: a playhead under the cursor. */
+.sk-track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.sk-track[data-on] {
+  opacity: 1;
+}
+.sk-line {
+  position: absolute;
+  inset: 0;
+  border-left: 2px solid var(--color-aqua);
+}
+
+/* From raw footage to final cut (Process.tsx). --x is where the playhead is,
+   0 to 1; everything behind it is finished. Finished by default. */
+.pr {
+  --x: 1;
+}
+.pr-heading {
+  margin-bottom: var(--h2-gap);
+}
+.pr-rows {
+  display: grid;
+  gap: 40px;
+}
+.pr-row {
+  --from: 0;
+  --part: clamp(0, (var(--x) - var(--from)) / (1 - var(--from)), 1);
+}
+.pr-text {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.pr-text p {
+  max-width: 28rem;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+.pr-lane {
+  position: relative;
+  height: 112px;
+}
+.pr-layer {
+  position: absolute;
+  inset: 0 0 0 calc(var(--from) * 100%);
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-panel);
+}
+.pr-raw,
+.pr-done {
+  position: absolute;
+  inset: 0;
+}
+.pr-done {
+  background: var(--color-panel);
+  clip-path: inset(0 calc((1 - var(--part)) * 100%) 0 0);
+}
+.pr-head {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--x) * (100% - 2px));
+  width: 2px;
+  background: var(--color-aqua);
+}
+.pr-thread,
+.pr-wave {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-aqua);
+  stroke-linecap: round;
+}
+.pr-thread {
+  stroke-width: 3px;
+}
+.pr-wave {
+  stroke-width: 3px;
+}
+.pr-raw :is(.pr-thread, .pr-wave) {
+  stroke: color-mix(in srgb, var(--color-muted) 45%, transparent);
+}
+.pr-raw .pr-wave {
+  transform: scaleY(0.35);
+}
+.pr-clips {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.pr-clip {
+  position: relative;
+  flex-basis: 0;
+  overflow: hidden;
+}
+/* As they came in: apart, uneven and dull. */
+.pr-clips[data-raw] {
+  gap: 14px;
+}
+.pr-clips[data-raw] .pr-clip {
+  margin-block: 10px;
+  border-radius: 6px;
+}
+.pr-clips[data-raw] .pr-clip:nth-child(even) {
+  margin-block: 24px 4px;
+}
+.pr-raw .pr-clip {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+.pr-done .pr-clips:not([data-raw]) .pr-clip + .pr-clip {
+  box-shadow: -2px 0 0 var(--color-ink);
+}
+.pr-title {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.875rem;
+  max-width: calc(100% - 1.75rem);
+  font-size: clamp(1rem, 1.7vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 1px 12px rgb(7 19 29 / 0.7);
+}
+@media (min-width: 768px) {
+  .pr-row {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+    align-items: center;
+    column-gap: 4vw;
   }
-  .sw-card:nth-child(odd) {
-    --fh: min(58svh, 38vw);
+  .pr-text {
+    margin: 0;
   }
-  .sw-card:nth-child(even):not(:last-child) {
-    --fh: min(42svh, 28vw);
-    align-self: flex-end;
-    padding-bottom: 7svh;
+}
+@media (min-width: 768px) and (min-height: 560px) and (min-aspect-ratio: 11/10) {
+  .pr-row {
+    --from: var(--s);
   }
-  /* Room after the last one, so the strip ends with it in the middle. */
-  .sw-card:last-child {
-    --fh: min(62svh, 41vw);
-    margin-right: calc((100vw - var(--w)) / 2 - 32px);
+}
+@media (min-width: 768px) and (min-height: 560px) and (min-aspect-ratio: 11/10) and (prefers-reduced-motion: no-preference) {
+  .pr {
+    height: 300svh;
+    margin-top: -5.75rem;
+    scroll-margin-top: 0;
   }
-  .sw-image {
-    inset: 0 -8%;
+  .pr-stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    height: 100svh;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-block: 7rem 2rem;
+    overflow: clip;
   }
-  .sw-caption {
-    padding-top: 1.25rem;
+  .pr-heading {
+    margin-bottom: clamp(1.25rem, 4svh, 2.75rem);
+    font-size: min(var(--h2), 15svh);
+  }
+  .pr-rows {
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+  .pr-row {
+    align-items: stretch;
+  }
+  .pr-text {
+    align-content: center;
+    opacity: 0.38;
+    transition: opacity 0.35s;
+  }
+  .pr-row[data-on] .pr-text {
+    opacity: 1;
+  }
+  .pr-lane {
+    height: auto;
+  }
+  .pr-layer {
+    top: 5px;
+    bottom: 5px;
+  }
+}
+/* Short laptop screens: the heading on one line and tighter rows, so nothing meets. */
+@media (min-width: 768px) and (min-height: 560px) and (max-height: 860px) and (min-aspect-ratio: 11/10) and (prefers-reduced-motion: no-preference) {
+  .pr-heading {
+    font-size: min(6.4vw, 11svh);
+    white-space: nowrap;
+  }
+  .pr-heading > .block {
+    display: inline-block;
+  }
+  .pr-heading > .block + .block {
+    margin-left: 0.24em;
+  }
+  .pr-text {
+    gap: 0.25rem;
+  }
+  .pr-name {
+    font-size: min(var(--h3), 4.6svh);
+  }
+  .pr-text p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+}
+
+/* About: the corners of a camera frame around the photo. */
+.about-photo {
+  position: relative;
+  margin: 10px;
+}
+.about-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 0 solid var(--color-aqua);
+}
+.about-corner:nth-of-type(2) {
+  top: -14px;
+  left: -14px;
+  border-width: 3px 0 0 3px;
+}
+.about-corner:nth-of-type(3) {
+  top: -14px;
+  right: -14px;
+  border-width: 3px 3px 0 0;
+}
+.about-corner:nth-of-type(4) {
+  bottom: -14px;
+  left: -14px;
+  border-width: 0 0 3px 3px;
+}
+.about-corner:nth-of-type(5) {
+  right: -14px;
+  bottom: -14px;
+  border-width: 0 3px 3px 0;
+}
+
+/* Pop-up player (Player.tsx). */
+.pl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  background: transparent;
+  color: var(--color-cream);
+}
+.pl[open] {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+}
+.pl::backdrop {
+  background: var(--color-ink);
+  transition: opacity 0.35s;
+}
+.pl[open]::backdrop {
+  animation: fade-in 0.35s ease both;
+}
+.pl-screen,
+.pl-bar {
+  width: min(100vw - 24px, (100svh - 11rem) * 16 / 9, 90rem);
+}
+.pl-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-panel);
+}
+.pl-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  transition: opacity 0.2s;
+  animation: fade-in 0.4s ease 0.2s both;
+}
+.pl-title {
+  font-size: clamp(1.125rem, 2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.pl-about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  color: var(--color-muted);
+}
+.pl-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-aqua);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.pl-btn {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-raised);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.15s;
+}
+.pl-btn:active {
+  transform: scale(0.92);
+}
+.pl-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .pl-btn:hover {
+    background: var(--color-button);
+    color: var(--color-panel);
+  }
+}
+.pl[data-closing] .pl-bar {
+  animation: none;
+  opacity: 0;
+}
+.pl[data-closing]::backdrop {
+  animation: none;
+  opacity: 0;
+}
+/* A phone on its side: the bar sits over the bottom of the page, the video takes the height. */
+@media (max-height: 480px) {
+  .pl[open] {
+    gap: 0.5rem;
+  }
+  .pl-screen,
+  .pl-bar {
+    width: min(100vw - 24px, (100svh - 5.5rem) * 16 / 9);
   }
 }
 
@@ -642,6 +1323,17 @@ html.lenis body {
   }
   .hero-media {
     animation: fade-in 0.4s ease both;
+  }
+  .cut-in {
+    animation: none;
+  }
+  .pr-head {
+    display: none;
+  }
+  .nav-sheet,
+  .nav-big,
+  .cr-peek-frame {
+    transition: none;
   }
   [data-wipe] {
     clip-path: none;
@@ -728,13 +1420,13 @@ html.lenis body {
 }
 .cf-row:not(:focus-within):has([aria-invalid="true"]) .cf-rule::after,
 .cf-row[aria-invalid="true"]:not(:focus-within) .cf-rule::after {
-  background: #ffb4a3;
+  background: var(--error, #ffb4a3);
 }
 /* Beside or under the label, where there is always room, so rows never move. */
 .cf-error {
   flex: none;
   font-size: 0.8125rem;
-  color: #ffb4a3;
+  color: var(--error, #ffb4a3);
   animation: fade-in 0.3s ease both;
 }
 @media (max-width: 389px) {
@@ -788,17 +1480,29 @@ html.lenis body {
   }
 }
 
-/* The letter the form writes. */
+/* The message the form writes, as the bubble John will receive. */
 .cf-letter {
-  display: flex;
   width: 100%;
   max-width: 30rem;
+}
+.cf-letter-label {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.cf-bubble {
+  --color-cream: #f3f8f9;
+  --color-muted: #a9c0cc;
+  display: flex;
   flex-direction: column;
   gap: 1.1em;
+  border-radius: 26px 26px 26px 6px;
+  background: #07131d;
+  padding: 1.5rem 1.625rem 1.625rem;
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--color-muted);
   overflow-wrap: anywhere;
+  transform-origin: 0 100%;
 }
 .cf-filled {
   color: var(--color-cream);
@@ -812,6 +1516,55 @@ html.lenis body {
 }
 .cf-blank-wide {
   width: 100%;
+}
+
+/* Contact sits on one flat aqua panel, with dark text. The colours swap here,
+   so everything inside keeps its own rules. */
+.hire {
+  --color-cream: #07131d;
+  --color-muted: #23475c;
+  --color-aqua: #07131d;
+  --error: #96210f;
+  position: relative;
+  isolation: isolate;
+  padding-block: 88px 96px;
+  color: #07131d;
+}
+.hire-panel {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 28px;
+  background: #a9e3e8;
+}
+.hire .btn-start:not(.btn-start-ghost) {
+  background: #07131d;
+  color: #f3f8f9;
+}
+.hire .btn-start:not(.btn-start-ghost) .btn-start-arrow {
+  background: #a9e3e8;
+  color: #07131d;
+}
+.hire .btn-start::before {
+  box-shadow: none;
+}
+.hire .cf-choice:has(:checked) {
+  background: #07131d;
+  color: #f3f8f9;
+}
+.hire ::selection {
+  background: #07131d;
+  color: #f3f8f9;
+}
+@media (hover: hover) {
+  .hire .cf-choice:not(:has(:checked)):hover {
+    background: rgb(7 19 29 / 0.1);
+  }
+}
+@media (min-width: 768px) {
+  .hire {
+    padding-block: 128px 136px;
+  }
 }
 
 /* Footer name: the film behind the cut-out letters. Only the shown frame is

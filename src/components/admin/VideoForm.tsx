@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { checkVideo, deleteVideo, saveVideo, type VideoInput } from "@/app/admin/actions";
 import { youtubeId, youtubeUrl } from "@/lib/youtube";
-import { YouTubeThumb } from "../VideoPlayer";
+import { Shot } from "../Shot";
 import { useNotice } from "./Notice";
 import { Row } from "./Row";
 import { useUnsaved } from "./useUnsaved";
@@ -14,6 +14,8 @@ type Filter = { id: string; name: string };
 type Draft = Omit<VideoInput, "id" | "publish">;
 type Props = {
   video: (Draft & { id: string; published: boolean }) | null;
+  /** A link pasted on the Videos page. */
+  pasted?: string;
   filters: Filter[];
   types: string[];
 };
@@ -21,14 +23,14 @@ type Props = {
 const EMPTY: Draft = { link: "", title: "", type: "", filterId: null, featured: false };
 
 /** Add or edit a video: paste a link, check the preview, fill in the details, then save a draft or publish. */
-export function VideoForm({ video, filters, types }: Props) {
+export function VideoForm({ video, pasted = "", filters, types }: Props) {
   const router = useRouter();
   const notice = useNotice();
   const start: Draft = video ?? EMPTY;
-  const [draft, setDraft] = useState<Draft>(start);
+  const [draft, setDraft] = useState<Draft>(video ? start : { ...EMPTY, link: pasted });
   const [saved, setSaved] = useState<Draft>(start);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [checking, setChecking] = useState(false);
+  const [checking, setChecking] = useState(!!pasted);
   const [playing, setPlaying] = useState(false);
   const [found, setFound] = useState(video ? youtubeId(video.link) : null);
   const [busy, startSaving] = useTransition();
@@ -46,19 +48,8 @@ export function VideoForm({ video, filters, types }: Props) {
     setErrors((e) => ({ ...e, [key === "filterId" || key === "featured" ? "filter" : key]: "" }));
   };
 
-  const onLink = async (link: string) => {
-    set("link", link);
-    const id = youtubeId(link);
-    latest.current = id ?? "";
-    if (!id) {
-      setFound(null);
-      setChecking(false);
-      if (link.trim()) setErrors((e) => ({ ...e, link: "That isn't a YouTube video link." }));
-      return;
-    }
-    if (id === found) return;
-    setChecking(true);
-    setPlaying(false);
+  const check = async (link: string, id: string) => {
+    latest.current = id;
     const answer = await checkVideo(link).catch(() => ({ error: "Couldn't check the link. Check your connection." }));
     if (latest.current !== id) return; // a newer link has been pasted since
     setChecking(false);
@@ -72,6 +63,31 @@ export function VideoForm({ video, filters, types }: Props) {
     suggested.current = answer.title;
     setDraft((d) => (!d.title.trim() || d.title === before ? { ...d, title: answer.title } : d));
     setErrors((e) => ({ ...e, title: "" }));
+  };
+
+  // A link that came with the page is looked up once.
+  const looked = useRef(false);
+  useEffect(() => {
+    const id = youtubeId(pasted);
+    if (!id || looked.current) return;
+    looked.current = true;
+    void check(pasted, id);
+  });
+
+  const onLink = async (link: string) => {
+    set("link", link);
+    const id = youtubeId(link);
+    latest.current = id ?? "";
+    if (!id) {
+      setFound(null);
+      setChecking(false);
+      if (link.trim()) setErrors((e) => ({ ...e, link: "That isn't a YouTube video link." }));
+      return;
+    }
+    if (id === found) return;
+    setChecking(true);
+    setPlaying(false);
+    await check(link, id);
   };
 
   const save = (publish: boolean, button: string) => {
@@ -96,7 +112,7 @@ export function VideoForm({ video, filters, types }: Props) {
         setPlaying(false);
       }
       notice(result.message!);
-      router.push("/admin");
+      router.push(`/admin?show=${!publish ? "drafts" : draft.featured ? "selected" : "more"}`);
     });
   };
 
@@ -147,7 +163,7 @@ export function VideoForm({ video, filters, types }: Props) {
             />
           ) : found ? (
             <button type="button" onClick={() => setPlaying(true)} aria-label="Play the preview" className="group absolute inset-0">
-              <YouTubeThumb key={found} id={found} sizes="(min-width: 1024px) 40vw, 100vw" />
+              <Shot key={found} shot={{ id: found, frame: 0 }} />
               <span aria-hidden="true" className="play-dot absolute right-4 bottom-4 size-14">
                 <svg viewBox="0 0 10 10">
                   <path d="M2 1l7 4-7 4z" />
@@ -157,6 +173,11 @@ export function VideoForm({ video, filters, types }: Props) {
           ) : (
             <p className="ad-screen-note">{checking ? "Checking with YouTube…" : "The video shows here once you paste its link."}</p>
           )}
+        </div>
+        {/* The words under the picture, as visitors will read them. */}
+        <div aria-hidden="true" className="ad-card">
+          <p className={draft.featured ? "sw-name" : "me-name"}>{draft.title.trim() || "Title"}</p>
+          <p className="text-muted">{draft.type.trim() || "Type"}</p>
         </div>
         {found && (
           <p className="ad-hint mt-4">
@@ -216,28 +237,30 @@ export function VideoForm({ video, filters, types }: Props) {
           />
         </Row>
 
-        <div className="ad-actions">
-          {video?.published ? (
-            <>
-              {button("Save changes", true, true)}
-              {button("Unpublish", false, false)}
-            </>
-          ) : (
-            <>
-              {button("Publish", true, true)}
-              {button(video ? "Save draft" : "Save as draft", false, false)}
-            </>
-          )}
-          {video ? (
-            <button type="button" disabled={busy} onClick={() => dialog.current?.showModal()} className="ad-danger">
-              Delete
-            </button>
-          ) : (
-            <Link href="/admin" className="ad-quiet ml-auto">
-              Cancel
-            </Link>
-          )}
+        <div className="ad-dock">
+          <div data-open className="ad-dock-bar">
+            {video?.published ? (
+              <>
+                {button("Save changes", true, true)}
+                {button("Unpublish", false, false)}
+              </>
+            ) : (
+              <>
+                {button("Publish", true, true)}
+                {button(video ? "Save draft" : "Save as draft", false, false)}
+              </>
+            )}
+          </div>
         </div>
+        {video ? (
+          <button type="button" disabled={busy} onClick={() => dialog.current?.showModal()} className="ad-danger mt-4">
+            Delete this video
+          </button>
+        ) : (
+          <Link href="/admin" className="ad-quiet mt-4">
+            Cancel
+          </Link>
+        )}
       </form>
 
       {video && (

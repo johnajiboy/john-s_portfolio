@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import { useEffect, useState, type MouseEvent } from "react";
 import { Logo } from "./Logo";
 import { StartButton } from "./StartButton";
@@ -10,12 +10,29 @@ import { scrollToSection } from "@/lib/scroll";
 import { menu } from "@/lib/content";
 
 const LINKS = [
-  { label: menu.work, href: "/#work", section: "work" },
-  { label: menu.about, href: "/#about", section: "about" },
+  { label: menu.work, href: "/#work", section: "work", within: ["work", "more-edits"] },
+  { label: menu.about, href: "/#about", section: "about", within: ["about"] },
 ] as const;
+
+/** The section across the middle of the screen. */
+function useSection() {
+  const [section, setSection] = useState("");
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (list) => {
+        for (const e of list) if (e.isIntersecting) setSection(e.target.id);
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+    document.querySelectorAll("section[data-marker]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return section;
+}
 
 export function Nav() {
   const pathname = usePathname();
+  const section = useSection();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -25,91 +42,66 @@ export function Nav() {
   }, [open]);
 
   /** On Home, glide to the section; from other pages, the link loads /#id. */
-  const go = (section: string | null) => (e: MouseEvent<HTMLAnchorElement>) => {
+  const go = (to: string | null) => (e: MouseEvent<HTMLAnchorElement>) => {
     setOpen(false);
     if (pathname !== "/") return;
-    if (scrollToSection(section)) e.preventDefault();
+    if (scrollToSection(to)) e.preventDefault();
   };
+  const current = LINKS.find((l) => (l.within as readonly string[]).includes(section))?.label;
 
   return (
-    <header
-      data-site-nav
-      className="fixed inset-x-0 top-0 z-50 pt-[calc(env(safe-area-inset-top)+0.75rem)]"
-    >
-      <div className="container-site">
-      <div className="mx-auto w-fit rounded-[28px] border border-cream/10 bg-panel/85 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.6)] backdrop-blur-md md:backdrop-blur-xl md:backdrop-saturate-150">
-      <nav aria-label="Main" className="flex h-14 items-center gap-4 px-2 md:gap-6">
-        <Link
-          href="/"
-          onClick={go(null)}
-          aria-label={menu.home}
-          className="grid size-11 place-items-center rounded-full"
-        >
-          <Logo />
-        </Link>
+    <header data-site-nav className="nav">
+      <div className="nav-pill" data-open={open || undefined}>
+        <nav aria-label="Main" className="flex h-14 items-center gap-3 px-2 md:gap-5">
+          <Link href="/" onClick={go(null)} aria-label={menu.home} className="grid size-11 place-items-center rounded-full">
+            <Logo />
+          </Link>
 
-        <div className="flex items-center gap-1 md:gap-2">
-          <ul className="hidden items-center gap-1 md:flex">
+          <div className="flex items-center gap-1 md:gap-2">
+            <MotionConfig reducedMotion="user">
+              <ul className="hidden items-center md:flex">
+                {LINKS.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} onClick={go(l.section)} aria-current={current === l.label ? "true" : undefined} className="nav-link">
+                      {/* Slides to whichever section is on screen. */}
+                      {current === l.label && (
+                        <motion.span layoutId="nav-pill" transition={{ type: "spring", stiffness: 420, damping: 36 }} className="nav-here" />
+                      )}
+                      <span className="relative">{l.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </MotionConfig>
+
+            <StartButton small onNavigate={() => setOpen(false)} />
+
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="relative grid size-11 place-items-center rounded-full bg-raised md:hidden"
+            >
+              <span className={`absolute h-0.5 w-4 rounded-full bg-cream transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3px]"}`} />
+              <span className={`absolute h-0.5 w-4 rounded-full bg-cream transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[3px]"}`} />
+            </button>
+          </div>
+        </nav>
+
+        {/* Phones: the menu itself opens up, and the links rise into it. */}
+        <div id="mobile-menu" inert={!open} className="nav-sheet md:hidden">
+          <ul>
             {LINKS.map((l) => (
               <li key={l.label}>
-                <Link
-                  href={l.href}
-                  onClick={go(l.section)}
-                  className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-muted transition-colors hover:text-cream"
-                >
+                <Link href={l.href} onClick={go(l.section)} className="nav-big">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
-
-          <StartButton small onNavigate={() => setOpen(false)} />
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="relative grid size-11 place-items-center rounded-full border border-cream/20 md:hidden"
-          >
-            <span
-              className={`absolute h-px w-4 bg-cream transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1"}`}
-            />
-            <span
-              className={`absolute h-px w-4 bg-cream transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-1"}`}
-            />
-          </button>
         </div>
-      </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="border-t border-cream/10 md:hidden"
-          >
-            <ul className="flex flex-col px-5 py-2">
-              {LINKS.map((l) => (
-                <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    onClick={go(l.section)}
-                    className="flex min-h-12 items-center text-lg text-cream/90"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      </div>
       </div>
     </header>
   );
